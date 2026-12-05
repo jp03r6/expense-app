@@ -6,3 +6,19 @@
 if (window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches) {
   document.documentElement.classList.add('is-phone', 'show-home');
 }
+// Theme before the first paint, so a dark-mode landing page doesn't flash light.
+// Same rule as app.js initTheme().
+try {
+  var savedTheme = localStorage.getItem('expensesnap_theme');
+  if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+} catch (e) {}
+// Signed out: paint the sign-in page first. A saved account id means this
+// device is already signed in. app.js removes the class if accounts are not set up.
+// On a phone this can sit next to show-home; the CSS hides the app until you sign in.
+try {
+  if (!localStorage.getItem('expensesnap_account_uid')) {
+    document.documentElement.classList.add('show-sign-in');
+  }
+} catch (e) {}

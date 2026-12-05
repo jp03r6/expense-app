@@ -2346,7 +2346,7 @@ html.show-home .phone-home {
   display: flex;
 }
 /* While home is showing, hide the full app (modals and toasts still work) */
-html.show-home body > :not(#phoneHome):not(.mobile-nav-bar):not(.modal-overlay):not(.toast-container):not(script) {
+html.show-home body > :not(#phoneHome):not(#accountSignedOut):not(.mobile-nav-bar):not(.modal-overlay):not(.toast-container):not(script) {
   display: none !important;
 }
 html.show-home body {
@@ -4105,4 +4105,123 @@ html[data-theme="dark"]:not(.is-phone) .pdf-preview-panel { background: #27211d;
 html:not(.is-phone) .pdf-preview-toolbar { color: var(--text-main); font-weight: 500; }
 html:not(.is-phone) .pdf-canvas-container {
   box-shadow: 0 1px 2px rgba(70, 45, 25, 0.06), 0 16px 40px rgba(70, 45, 25, 0.16);
+}
+
+/* ==========================================================================
+   Signed-out landing. Warm paper, one white card, the same pills and type
+   as the rest of the app. Orange appears only as the keyboard focus ring.
+   ========================================================================== */
+#accountSignedOut { display: none; }
+html.show-sign-in #accountSignedOut:not([hidden]) {
+  display: flex !important;
+}
+html:not(.show-sign-in) #accountSignedOut { display: none !important; }
+html.show-sign-in body > :not(#accountSignedOut):not(script) { display: none !important; }
+html.show-sign-in body {
+  background: var(--paper);
+  min-height: 100dvh;
+}
+
+.sign-in-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+  background: var(--paper);
+  color: var(--text-main);
+}
+.sign-in-card {
+  width: min(100%, 420px);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--card-shadow, 0 1px 2px rgba(70, 45, 25, 0.05), 0 12px 32px rgba(70, 45, 25, 0.08));
+  padding: 32px 28px;
+  animation: sign-in-enter 0.45s ease both;
+}
+@keyframes sign-in-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.sign-in-title {
+  font-size: clamp(1.65rem, 1.1rem + 2vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+}
+.sign-in-lead {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  max-width: 34em;
+}
+.sign-in-form {
+  margin-top: 28px;
+  gap: 0;
+}
+.sign-in-field + .sign-in-field { margin-top: 16px; }
+.sign-in-page .field-label { margin: 0 0 6px; }
+.sign-in-page .form-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  font-size: 16px;
+  border-radius: 12px;
+  background: var(--bg-input);
+}
+.sign-in-page .form-input:focus,
+.sign-in-page .form-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+  box-shadow: none;
+}
+.sign-in-submit {
+  width: 100%;
+  margin-top: 24px;
+  min-height: 48px;
+}
+.sign-in-page .sign-in-submit:hover { transform: translateY(-1px); }
+.sign-in-page .sign-in-submit:active { transform: translateY(1px) scale(0.98); }
+.sign-in-submit:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  transform: none;
+}
+.sign-in-page .account-link {
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 10px 2px;
+  color: var(--text-main);
+  font-size: 0.9375rem;
+  text-underline-offset: 3px;
+}
+.sign-in-page .account-link:hover { text-decoration-thickness: 2px; }
+.sign-in-page .account-message {
+  margin-top: 8px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.sign-in-invite {
+  margin: 28px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 420px) {
+  .sign-in-page { padding-left: 16px; padding-right: 16px; }
+  .sign-in-card { padding: 28px 20px; border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sign-in-card { animation: none; }
+  .sign-in-page .sign-in-submit:hover,
+  .sign-in-page .sign-in-submit:active { transform: none; }
 }
