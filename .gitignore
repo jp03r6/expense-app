@@ -13,3 +13,7 @@ download_vendors.py
 # System files
 .DS_Store
 Thumbs.db
+
+# Firebase CLI / emulator files
+.firebase/
+*-debug.log

@@ -9,14 +9,15 @@
 // - When a new version of this file installs, it takes over right away,
 //   deletes the old saved copies, and reloads any open ExpenseSnap tabs once
 //   so old code never runs against the new page.
-const APP_VERSION = '24';
-const CACHE_NAME = 'expensesnap-v24';
+const APP_VERSION = '25';
+const CACHE_NAME = 'expensesnap-v25';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './icons/icon.svg',
   `./css/app.css?v=${APP_VERSION}`,
+  `./js/boot.js?v=${APP_VERSION}`,
   `./js/store.js?v=${APP_VERSION}`,
   `./js/receipt-manager.js?v=${APP_VERSION}`,
   `./js/pdf-compiler.js?v=${APP_VERSION}`,
@@ -30,7 +31,7 @@ const ASSETS_TO_CACHE = [
   './vendor/xlsx.full.min.js',
   './vendor/qrcode.min.js',
   './vendor/jsqr.min.js',
-  './vendor/fonts/plus-jakarta-sans-latin.woff2',
+  './vendor/fonts/figtree-latin.woff2',
   './vendor/mqttws31.min.js' // saved for offline use; only loaded when Sync is on
 ];
 

@@ -6,7 +6,7 @@
   <title>ExpenseSnap - Receipt Compiler & Tracker</title>
   
   <!-- PWA Meta Tags -->
-  <meta name="theme-color" content="#4f46e5">
+  <meta name="theme-color" content="#f4efea">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ExpenseSnap">
@@ -14,8 +14,8 @@
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
   <link rel="apple-touch-icon" href="icons/icon.svg">
   
-  <link rel="stylesheet" href="css/app.css?v=24">
-  <script src="js/boot.js?v=24"></script>
+  <link rel="stylesheet" href="css/app.css?v=25">
+  <script src="js/boot.js?v=25"></script>
 
   <!-- Self-contained Vendor Libraries -->
   <script src="vendor/pdf-lib.min.js"></script>
@@ -45,7 +45,6 @@
     <button id="phSnap" class="ph-snap" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
       <span class="ph-snap-title">Snap a receipt</span>
-      <span class="ph-snap-sub">Opens the camera</span>
     </button>
     <!-- Camera capture (photo) and PDF picker for the home screen -->
     <input type="file" id="phCameraInput" accept="image/*" capture="environment" hidden>
@@ -147,11 +146,11 @@
       <h3 id="mPdfDetTitle" class="ph-sheet-title">Report details</h3>
       <div class="ph-field">
         <label for="mPdfName">Your name</label>
-        <input type="text" id="mPdfName" placeholder="e.g. Alex Johnson" autocomplete="name">
+        <input type="text" id="mPdfName" autocomplete="name" maxlength="300">
       </div>
       <div class="ph-field">
-        <label for="mPdfDept">Department / cost center</label>
-        <input type="text" id="mPdfDept" placeholder="e.g. Sales">
+        <label for="mPdfDept">Department or cost center</label>
+        <input type="text" id="mPdfDept" maxlength="300">
       </div>
       <label class="ph-switch-row" for="mPdfCover">
         <span class="ph-sheet-text"><b>Summary cover sheet</b><small>First page lists every receipt and the total</small></span>
@@ -191,31 +190,25 @@
   <header class="app-header">
     <div class="header-left">
       <a href="#" class="brand">
-        <div class="brand-icon">🧾</div>
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l2.5-1.5L10 21l2-1.5 2 1.5 2.5-1.5L19 21V3l-2.5 1.5L14 3l-2 1.5L10 3 7.5 4.5z"/><path d="M8.5 9h7M8.5 13h7"/></svg></span>
         <span>ExpenseSnap</span>
       </a>
     </div>
 
     <div class="header-right">
-      <!-- Dark/Light Mode Toggle -->
-      <button id="btnThemeToggle" class="btn-icon" title="Toggle Dark/Light Mode" aria-label="Toggle theme">
-        <span id="themeIcon">🌙</span>
+      <!-- Sync / account status (click opens Settings) -->
+      <button id="syncBadge" class="sync-badge" type="button" aria-label="Sync status. Open Settings">
+        <span class="sync-indicator" aria-hidden="true"></span>
+        <span id="syncText">Local Mode</span>
       </button>
 
-      <!-- Live Sync Status -->
-      <div id="syncBadge" class="sync-badge" title="Multi-Device Cloud Sync Status">
-        <span class="sync-indicator"></span>
-        <span id="syncText">Local Mode</span>
-      </div>
+      <button id="btnThemeToggle" class="btn-icon btn-round" type="button" aria-label="Use dark mode">
+        <span id="themeIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+      </button>
 
-      <!-- Expense Summary Pill -->
-      <div class="stats-pill">
-        <span>Total:</span>
-        <span id="headerTotal">$0.00</span>
-      </div>
-
-      <button id="btnAddReceiptHeader" class="btn btn-primary">
-        <span>📁 Add Receipt</span>
+      <button id="btnAddReceiptHeader" class="btn btn-primary" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Add receipt</span>
       </button>
     </div>
   </header>
@@ -224,18 +217,18 @@
   <main class="app-container">
     <!-- Desktop Navigation Tabs -->
     <nav class="nav-tabs">
-      <button class="tab-btn active" data-tab="tab-receipts">
-        <span>📷 Receipts</span>
+      <button class="tab-btn active" data-tab="tab-receipts" type="button">
+        <span>Receipts</span>
         <span id="badgeReceiptCount" class="badge-count">0</span>
       </button>
-      <button class="tab-btn" data-tab="tab-ledger">
-        <span>📊 Spreadsheet Ledger</span>
+      <button class="tab-btn" data-tab="tab-ledger" type="button">
+        <span>Ledger</span>
       </button>
-      <button class="tab-btn" data-tab="tab-pdf">
-        <span>📄 Compile Single PDF</span>
+      <button class="tab-btn" data-tab="tab-pdf" type="button">
+        <span>PDF report</span>
       </button>
-      <button class="tab-btn" data-tab="tab-settings">
-        <span>⚙️ Multi-Device & Backup</span>
+      <button class="tab-btn" data-tab="tab-settings" type="button">
+        <span>Settings</span>
       </button>
     </nav>
 
@@ -287,20 +280,13 @@
 
       <div class="view-header d-only">
         <div class="view-title-group">
-          <h2>All Receipts</h2>
-          <p>Every receipt you've saved, newest first. To build a report, open the PDF tab and pick a date range.</p>
-        </div>
-        <div class="view-actions">
-          <button id="btnQuickSample" class="btn btn-secondary btn-sm">✨ Add Demo Receipts</button>
-          <button id="btnAddReceipt" class="btn btn-primary">
-            <span>＋ Add Receipt or PDF</span>
-          </button>
+          <h1 class="page-title">Receipts</h1>
         </div>
       </div>
 
       <div class="report-hero d-only" id="reportHero">
         <div class="report-hero-copy">
-          <span class="report-hero-label">All receipts total</span>
+          <span class="report-hero-label">Total</span>
           <span class="report-hero-total" id="heroTotal">$0.00</span>
         </div>
         <div class="report-hero-count">
@@ -311,10 +297,12 @@
 
       <!-- Empty State -->
       <div id="emptyReceipts" class="empty-state d-only" style="display: none;">
-        <div class="empty-icon">🧾</div>
         <h3>No receipts yet</h3>
-        <p>Snap a picture of a paper receipt from your phone, or upload a digital PDF (such as an Uber or airline receipt).</p>
-        <button id="btnEmptyAdd" class="btn btn-primary">📸 Add Your First Receipt</button>
+        <p>Add a photo of a paper receipt or a PDF, such as an Uber or airline receipt.</p>
+        <div class="empty-actions">
+          <button id="btnEmptyAdd" class="btn btn-primary" type="button">Add receipt</button>
+          <button id="btnQuickSample" class="btn btn-secondary" type="button">Add demo receipts</button>
+        </div>
       </div>
 
       <!-- Receipts Grid -->
@@ -350,27 +338,11 @@
       <div class="range-slot d-only" data-range-slot="tab-ledger"></div>
       <div class="ledger-container d-only">
         <div class="ledger-toolbar">
-          <div class="ledger-stats">
-            <div class="stat-box">
-              <span class="stat-label">Receipts</span>
-              <span id="ledgerCount" class="stat-value">0</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-label">Total Expenses</span>
-              <span id="ledgerTotal" class="stat-value highlight">$0.00</span>
-            </div>
-          </div>
-
+          <h2 class="card-title">Spreadsheet</h2>
           <div class="view-actions">
-            <button id="btnCopyExcel" class="btn btn-success" title="Copy table formatted for Excel">
-              <span>📋 Copy Table for Excel</span>
-            </button>
-            <button id="btnExportXlsx" class="btn btn-secondary" title="Download Excel .xlsx file">
-              <span>📥 Export .xlsx</span>
-            </button>
-            <button id="btnExportCsv" class="btn btn-secondary" title="Download CSV file">
-              <span>📄 Export CSV</span>
-            </button>
+            <button id="btnCopyExcel" class="btn btn-primary" type="button">Copy for Excel</button>
+            <button id="btnExportXlsx" class="btn btn-secondary" type="button">Download .xlsx</button>
+            <button id="btnExportCsv" class="btn btn-secondary" type="button">Download CSV</button>
           </div>
         </div>
 
@@ -379,13 +351,13 @@
             <thead>
               <tr>
                 <th style="width: 50px;">#</th>
-                <th style="width: 60px;">Image</th>
+                <th style="width: 60px;">Photo</th>
                 <th style="width: 140px;">Date</th>
                 <th style="width: 180px;">Category</th>
                 <th style="width: 160px;">Payment Method</th>
                 <th style="width: 120px;">Amount ($)</th>
-                <th>Notes / Business Purpose</th>
-                <th style="width: 60px;"></th>
+                <th>Notes</th>
+                <th style="width: 60px;"><span class="sr-only">Delete</span></th>
               </tr>
             </thead>
             <tbody id="ledgerTableBody">
@@ -403,7 +375,6 @@
         <div class="mt-top">
           <div>
             <h1>Make report</h1>
-            <div class="mt-sub">Pick receipts, a layout, then create the PDF</div>
           </div>
         </div>
         <div class="mt-px">
@@ -450,7 +421,6 @@
       <div class="range-slot d-only" data-range-slot="tab-pdf">
       <div class="date-range-card" id="dateRangeCard">
         <div class="date-range-head">
-          <span class="date-range-step">1</span>
           <h3 id="rangeLabel">Which receipts?</h3>
         </div>
         <div class="range-presets" role="group" aria-labelledby="rangeLabel">
@@ -479,7 +449,7 @@
 
       <div class="pdf-layout-picker d-only">
         <div class="form-group">
-          <label id="pdfLayoutLabel">Receipt Layout on Pages</label>
+          <label id="pdfLayoutLabel">Layout</label>
           <div class="layout-options" role="radiogroup" aria-labelledby="pdfLayoutLabel">
             <label class="layout-card">
               <input type="radio" name="pdfLayout" value="full" class="layout-radio" checked>
@@ -487,8 +457,8 @@
                 <span class="ld-page"><span class="ld-slot"></span></span>
               </span>
               <span class="layout-details">
-                <span class="layout-title">Full Page per Receipt</span>
-                <span class="layout-desc">High resolution, preserves vector text of Uber/digital PDFs</span>
+                <span class="layout-title">Full page</span>
+                <span class="layout-desc">One receipt per page, sharpest</span>
               </span>
               <span class="layout-check" aria-hidden="true"></span>
             </label>
@@ -501,8 +471,8 @@
                 </span>
               </span>
               <span class="layout-details">
-                <span class="layout-title">2 Receipts per Page</span>
-                <span class="layout-desc">Stacked top and bottom with clean metadata headers</span>
+                <span class="layout-title">2 per page</span>
+                <span class="layout-desc">Stacked top and bottom</span>
               </span>
               <span class="layout-check" aria-hidden="true"></span>
             </label>
@@ -517,8 +487,8 @@
                 </span>
               </span>
               <span class="layout-details">
-                <span class="layout-title">Compact Grid (4 per page)</span>
-                <span class="layout-desc">Best for short slips, parking &amp; coffee receipts</span>
+                <span class="layout-title">4 per page</span>
+                <span class="layout-desc">For short slips like parking</span>
               </span>
               <span class="layout-check" aria-hidden="true"></span>
             </label>
@@ -529,28 +499,29 @@
       <div class="pdf-view-layout d-only" id="pdfPreviewHome">
         <!-- Settings Column -->
         <div class="pdf-settings-panel">
-          <h3 class="settings-section-title">PDF Compilation Options</h3>
+          <h3 class="settings-section-title">Report details</h3>
 
           <div class="form-group">
             <label class="toggle-label">
               <input type="checkbox" id="chkAddCover" class="toggle-checkbox" checked>
-              <span>Include Summary Cover Sheet</span>
+              <span>Cover sheet</span>
             </label>
-            <small style="color: var(--text-muted); font-size: 0.75rem;">Adds a professional first page with an itemized table and total matching your company's spreadsheet.</small>
+            <small class="field-hint">First page lists every receipt and the total.</small>
           </div>
 
           <div class="form-group">
-            <label for="pdfSubmitterName">Employee / Submitter Name</label>
-            <input type="text" id="pdfSubmitterName" class="form-input" placeholder="e.g. Alex Johnson">
+            <label for="pdfSubmitterName">Your name</label>
+            <input type="text" id="pdfSubmitterName" class="form-input" autocomplete="name" maxlength="300">
           </div>
 
           <div class="form-group">
-            <label for="pdfDepartment">Department / Cost Center</label>
-            <input type="text" id="pdfDepartment" class="form-input" placeholder="e.g. Sales / Marketing">
+            <label for="pdfDepartment">Department or cost center</label>
+            <input type="text" id="pdfDepartment" class="form-input" maxlength="300">
           </div>
 
-          <button id="btnCompilePdf" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
-            <span>⚡ Compile &amp; Download Single PDF</span>
+          <button id="btnCompilePdf" class="btn btn-primary btn-block" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
+            <span>Create PDF</span>
           </button>
         </div>
 
@@ -559,8 +530,8 @@
           <div class="pdf-preview-toolbar">
             <span id="previewPageIndicator">Page 1 of 1</span>
             <div style="display: flex; gap: 8px;">
-              <button id="btnPrevPage" class="btn btn-secondary btn-sm" disabled>◀ Prev</button>
-              <button id="btnNextPage" class="btn btn-secondary btn-sm" disabled>Next ▶</button>
+              <button id="btnPrevPage" class="btn btn-secondary btn-sm btn-icon" type="button" aria-label="Previous page" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button id="btnNextPage" class="btn btn-secondary btn-sm btn-icon" type="button" aria-label="Next page" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
             </div>
           </div>
           <div class="pdf-canvas-container">
@@ -586,29 +557,11 @@
           <h2 class="mt-section" id="mSecSync">Sync between devices</h2>
           <div class="mt-card mt-group mt-sync" id="mSyncSlot" role="group" aria-labelledby="mSecSync"></div>
 
-          <h2 class="mt-section" id="mSecDetails">My details</h2>
-          <div class="mt-card mt-group" role="group" aria-labelledby="mSecDetails">
-            <label class="mt-li mt-li-field" for="mSetName">
-              <span class="mt-li-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg></span>
-              <span class="mt-li-main"><span class="mt-li-label">Your name</span><input type="text" id="mSetName" placeholder="e.g. Alex Johnson" autocomplete="name"></span>
-            </label>
-            <label class="mt-li mt-li-field" for="mSetDept">
-              <span class="mt-li-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg></span>
-              <span class="mt-li-main"><span class="mt-li-label">Department / cost center</span><input type="text" id="mSetDept" placeholder="e.g. Sales"></span>
-            </label>
-            <label class="mt-li" for="mSetCover">
-              <span class="mt-li-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
-              <span class="mt-li-main"><b>Summary cover sheet</b><small>First PDF page lists every receipt and the total</small></span>
-              <input type="checkbox" id="mSetCover" class="sync-switch" role="switch">
-            </label>
-          </div>
-          <p class="mt-foot">Used on your PDF reports. You can also change these on the PDF tab.</p>
-
           <h2 class="mt-section" id="mSecLook">Appearance</h2>
           <div class="mt-card mt-group" role="group" aria-labelledby="mSecLook">
             <label class="mt-li" for="mThemeToggle">
               <span class="mt-li-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
-              <span class="mt-li-main"><b>Dark mode</b><small>Easier on the eyes at night</small></span>
+              <span class="mt-li-main"><b>Dark mode</b></span>
               <input type="checkbox" id="mThemeToggle" class="sync-switch" role="switch">
             </label>
           </div>
@@ -637,7 +590,7 @@
             <div class="mt-li mt-li-static">
               <span class="mt-li-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
               <span class="mt-li-main"><b>Version</b></span>
-              <span class="mt-li-value" id="mAppVersion">v24</span>
+              <span class="mt-li-value" id="mAppVersion">v25</span>
             </div>
             <div class="mt-li mt-li-static">
               <span class="mt-li-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
@@ -649,14 +602,16 @@
       <div class="d-only" style="max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
         <!-- Account: sign in to keep receipts in your own private cloud account.
              This one panel moves into #mAccountSlot on phones (like Sync). -->
-        <div id="accountDeskHome" class="account-desk" hidden style="background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 24px;">
-          <h3 style="font-size: 1.25rem;">👤 Account</h3>
+        <div id="accountDeskHome" class="account-desk settings-card" hidden>
+          <h3 class="card-title">Account</h3>
           <div id="accountPanel" class="account-panel">
             <div id="accountSignedOut">
               <p class="account-intro">Sign in to save your receipts to your own private account and see them on your phone and laptop.</p>
               <form id="accountForm" class="account-form" novalidate>
-                <input type="email" id="accountEmail" class="form-input" placeholder="Email" autocomplete="username" aria-label="Email">
-                <input type="password" id="accountPassword" class="form-input" placeholder="Password (at least 6 characters)" autocomplete="current-password" aria-label="Password">
+                <label class="field-label" for="accountEmail">Email</label>
+                <input type="email" id="accountEmail" class="form-input" autocomplete="username" maxlength="254">
+                <label class="field-label" for="accountPassword">Password</label>
+                <input type="password" id="accountPassword" class="form-input" autocomplete="current-password" maxlength="128">
                 <div class="account-actions">
                   <button type="submit" id="btnSignIn" class="btn btn-primary">Sign in</button>
                   <button type="button" id="btnSignUp" class="btn btn-secondary">Create account</button>
@@ -674,17 +629,14 @@
           </div>
         </div>
         <!-- Multi-Device Pairing Box -->
-        <div id="syncDeskHome" style="background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 24px;">
-          <h3 style="font-size: 1.25rem;">📱 Multi-Device Sync</h3>
-          <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 12px;">
-            Send receipts between your phone and laptop.
-          </p>
+        <div id="syncDeskHome" class="settings-card">
+          <h3 class="card-title">Sync between devices</h3>
 
           <!-- Sync on/off switch. Nothing connects to the relay until this is on. -->
           <label class="sync-toggle-row" for="toggleSync">
             <span class="mt-li-ic m-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></span>
             <span class="sync-toggle-text">
-              <span class="sync-toggle-title">Sync between devices</span>
+              <span class="sync-toggle-title">Live sync</span>
               <span id="syncToggleHint" class="sync-toggle-hint">Off. Nothing is sent anywhere.</span>
             </span>
             <input type="checkbox" id="toggleSync" class="sync-switch" role="switch">
@@ -698,7 +650,7 @@
             <div class="sync-main sync-only-phone">
               <button id="btnScanLaptopQr" class="btn btn-primary sync-scan-big">
                 <svg class="m-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
-                <span><span class="emo">📷</span> Scan laptop QR code</span>
+                <span>Scan laptop QR code</span>
               </button>
               <p class="sync-main-help">Turn on Sync on your laptop to show its QR code.</p>
             </div>
@@ -709,7 +661,7 @@
               <p class="sync-main-help sync-main-help-strong">On your phone, open ExpenseSnap &gt; Settings &gt; Sync, then scan this.</p>
             </div>
 
-            <p id="syncWarning" class="sync-warning"><svg class="m-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span><span class="emo">⚠️</span> Uses a public relay, not encrypted yet.</span></p>
+            <p id="syncWarning" class="sync-warning"><svg class="m-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span>Goes through a free public relay. Messages are encrypted end to end.</span></p>
 
             <details id="syncOtherWays" class="sync-other">
               <summary>Other ways to connect</summary>
@@ -721,16 +673,16 @@
                 <!-- Room code lives only here, on both phone and laptop -->
                 <p class="sync-room-small sync-room-line">Room code: <span id="displayRoomCode" class="js-room-code">EXP-XXXXXX</span></p>
                 <!-- Laptop: scan another device's QR code with this one -->
-                <button id="btnOpenQrScanner" class="btn btn-secondary btn-sm sync-only-laptop">
-                  <span>📷 Scan a QR code with this device</span>
+                <button id="btnOpenQrScanner" class="btn btn-secondary btn-sm sync-only-laptop" type="button">
+                  <span>Scan a QR code with this device</span>
                 </button>
                 <div class="join-room-row">
-                  <input type="text" id="inputJoinRoom" class="form-input" placeholder="Enter room code (e.g. EXP-W7K9)">
-                  <button id="btnJoinRoom" class="btn btn-primary btn-sm">Join</button>
+                  <input type="text" id="inputJoinRoom" class="form-input" placeholder="EXP-XXXXX-XXXXX-XXXXX-XXXXX" aria-label="Room code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40">
+                  <button id="btnJoinRoom" class="btn btn-primary btn-sm" type="button">Join</button>
                 </div>
                 <div class="sync-other-actions">
-                  <button id="btnCopyPairLink" class="btn btn-secondary btn-sm"><svg class="m-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span><span class="emo">📋</span> Copy sync link</span></button>
-                  <button id="btnNewRoomCode" class="btn btn-secondary btn-sm" title="Make a fresh room code"><svg class="m-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg><span class="emo">🔄</span> New room code</button>
+                  <button id="btnCopyPairLink" class="btn btn-secondary btn-sm"><svg class="m-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copy sync link</span></button>
+                  <button id="btnNewRoomCode" class="btn btn-secondary btn-sm" type="button"><svg class="m-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg><span>New room code</span></button>
                 </div>
               </div>
             </details>
@@ -738,17 +690,15 @@
         </div>
 
         <!-- Backup & Restore Box -->
-        <div style="background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 24px;">
-          <h3 style="margin-bottom: 8px; font-size: 1.25rem;">💾 Data Backup & Offline Portability</h3>
-          <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 20px;">
-            Export all reports, receipts, and images into a single portable backup file, or restore data anytime.
-          </p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <button id="btnExportBackup" class="btn btn-secondary">
-              <span>📤 Export Full JSON Backup</span>
+        <div class="settings-card">
+          <h3 class="card-title">Backup</h3>
+          <p class="card-sub">Save every receipt and photo to one file, or load one back.</p>
+          <div class="card-actions-row">
+            <button id="btnExportBackup" class="btn btn-secondary" type="button">
+              <span>Export backup</span>
             </button>
             <label class="btn btn-secondary" style="cursor: pointer;">
-              <span>📥 Restore Backup</span>
+              <span>Restore backup</span>
               <input type="file" id="inputRestoreBackup" accept=".json,application/json" style="display: none;">
             </label>
           </div>
@@ -758,7 +708,7 @@
   </main>
 
   <!-- Mobile Floating Action Button -->
-  <button id="fabAddReceipt" class="fab-btn" title="Add Receipt">📸</button>
+  <button id="fabAddReceipt" class="fab-btn" type="button" aria-label="Add receipt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 
   <!-- Mobile Bottom Navigation Bar -->
   <nav class="mobile-nav-bar">
@@ -780,7 +730,7 @@
     </button>
     <button class="mobile-nav-item" data-tab="tab-settings">
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
-      <span class="nav-label-desk">Sync</span><span class="nav-label-phone">Settings</span>
+      <span>Settings</span>
     </button>
   </nav>
 
@@ -788,27 +738,27 @@
   <div id="modalAddReceipt" class="modal-overlay">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="modalReceiptTitle">Add Receipt or PDF</h3>
-        <button class="btn-icon modal-close">✕</button>
+        <h3 id="modalReceiptTitle">Add a receipt</h3>
+        <button class="btn-icon btn-round modal-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="modal-body">
         <!-- Dropzone / Mobile Camera Trigger -->
         <div id="dropzone" class="dropzone">
-          <div class="dropzone-icon">📷</div>
-          <div class="dropzone-title">Take Photo or Upload Receipt / PDF</div>
-          <div class="dropzone-hint">Supports Camera photos, JPG, PNG, HEIC, and digital PDFs (e.g. Uber receipts)</div>
+          <div class="dropzone-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+          <div class="dropzone-title">Take a photo or choose a file</div>
+          <div class="dropzone-hint">Photo (JPG, PNG, HEIC) or PDF</div>
           <!-- Real Mobile Rear Camera / File selector -->
           <input type="file" id="fileInput" accept="image/*,application/pdf" capture="environment" style="display: none;">
         </div>
 
         <!-- Preview Thumbnail & Quick Rotate / Enhance Filters -->
         <div id="uploadPreviewSection" style="display: none; flex-direction: column; gap: 10px;">
-          <div style="position: relative; max-height: 220px; background: #0f172a; border-radius: var(--radius-md); overflow: hidden; display: flex; align-items: center; justify-content: center;">
-            <img id="uploadPreviewImg" style="max-height: 220px; max-width: 100%; object-fit: contain;">
+          <div class="upload-preview-frame">
+            <img id="uploadPreviewImg" alt="Receipt preview">
           </div>
           <div style="display: flex; gap: 8px; justify-content: center;">
-            <button id="btnModalRotate" class="btn btn-secondary btn-sm" type="button">🔄 Rotate 90°</button>
-            <button id="btnModalEnhance" class="btn btn-secondary btn-sm" type="button">✨ Boost Thermal Contrast</button>
+            <button id="btnModalRotate" class="btn btn-secondary btn-sm" type="button">Rotate</button>
+            <button id="btnModalEnhance" class="btn btn-secondary btn-sm" type="button">Boost contrast</button>
           </div>
         </div>
 
@@ -836,7 +786,7 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="inputPayment">Payment Method</label>
+            <label for="inputPayment">Paid with</label>
             <select id="inputPayment" class="form-input">
               <option value="Corporate Card" selected>Corporate Card</option>
               <option value="Personal Card">Personal Card</option>
@@ -846,13 +796,13 @@
         </div>
 
         <div class="form-group">
-          <label for="inputNotes">Notes / Business Purpose</label>
-          <input type="text" id="inputNotes" class="form-input" placeholder="e.g. Ride to client meeting with Acme Corp">
+          <label for="inputNotes">Notes</label>
+          <input type="text" id="inputNotes" class="form-input" placeholder="What was it for?" maxlength="2000">
         </div>
       </div>
       <div class="modal-footer">
         <button class="btn btn-secondary modal-close" type="button">Cancel</button>
-        <button id="btnSaveReceipt" class="btn btn-primary" type="button">Save to Report</button>
+        <button id="btnSaveReceipt" class="btn btn-primary" type="button">Save receipt</button>
       </div>
     </div>
   </div>
@@ -861,11 +811,11 @@
   <div id="modalZoom" class="modal-overlay">
     <div class="modal-card" style="max-width: 800px;">
       <div class="modal-header">
-        <h3 id="zoomTitle">Receipt Preview</h3>
-        <button class="btn-icon modal-close">✕</button>
+        <h3 id="zoomTitle">Receipt</h3>
+        <button class="btn-icon btn-round modal-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
-      <div class="modal-body" style="align-items: center; justify-content: center; background: #0f172a; min-height: 400px; padding: 10px;">
-        <img id="zoomImg" style="max-width: 100%; max-height: 70vh; object-fit: contain;">
+      <div class="modal-body zoom-body">
+        <img id="zoomImg" alt="Receipt, full size">
       </div>
     </div>
   </div>
@@ -874,8 +824,8 @@
   <div id="modalQrScanner" class="modal-overlay">
     <div class="modal-card" style="max-width: 440px;">
       <div class="modal-header">
-        <h3>📷 Scan Pairing QR Code</h3>
-        <button class="btn-icon modal-close" id="btnCloseQrScanner">✕</button>
+        <h3>Scan the pairing QR code</h3>
+        <button class="btn-icon btn-round modal-close" id="btnCloseQrScanner" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="modal-body" style="align-items: center; padding: 20px;">
         <div class="scanner-viewport-wrapper">
@@ -883,13 +833,13 @@
           <div class="scanner-laser"></div>
           <div class="scanner-reticle"></div>
         </div>
-        <p style="font-size: 0.875rem; color: var(--text-muted); text-align: center; margin-top: 14px;">
-          Hold your phone's camera up to the QR code on your laptop screen.
+        <p class="card-sub" style="text-align: center; margin-top: 14px;">
+          Point the camera at the QR code on your other device.
         </p>
         <canvas id="qrScannerCanvas" style="display: none;"></canvas>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-secondary" id="btnCancelScan">Cancel</button>
+        <button class="btn btn-secondary" id="btnCancelScan" type="button">Cancel</button>
       </div>
     </div>
   </div>
@@ -898,12 +848,12 @@
   <div id="toastContainer" class="toast-container"></div>
 
   <!-- Application Logic Modules -->
-  <script src="js/store.js?v=24"></script>
-  <script src="js/receipt-manager.js?v=24"></script>
-  <script src="js/pdf-compiler.js?v=24"></script>
-  <script src="js/spreadsheet-helper.js?v=24"></script>
-  <script src="js/firebase-config.js?v=24"></script>
-  <script src="js/cloud-account.js?v=24"></script>
-  <script src="js/app.js?v=24"></script>
+  <script src="js/store.js?v=25"></script>
+  <script src="js/receipt-manager.js?v=25"></script>
+  <script src="js/pdf-compiler.js?v=25"></script>
+  <script src="js/spreadsheet-helper.js?v=25"></script>
+  <script src="js/firebase-config.js?v=25"></script>
+  <script src="js/cloud-account.js?v=25"></script>
+  <script src="js/app.js?v=25"></script>
 </body>
 </html>
