@@ -15,7 +15,8 @@
       ".firebaserc",
       "README.md",
       "firestore.rules",
-      "firestore.indexes.json"
+      "firestore.indexes.json",
+      "**/*.log"
     ],
     "headers": [
       {

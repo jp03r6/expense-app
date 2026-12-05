@@ -1064,14 +1064,6 @@ class ExpenseApp {
       const target = phone ? syncPhone : syncDesk;
       if (syncRow.parentElement !== target) { target.appendChild(syncRow); target.appendChild(pairing); }
     }
-    // Shorter room-code hint on phones so it is never cut off
-    const join = document.getElementById('inputJoinRoom');
-    if (join) {
-      if (!join.dataset.deskPlaceholder) join.dataset.deskPlaceholder = join.placeholder;
-      join.placeholder = phone ? 'e.g. EXP-W7K9' : join.dataset.deskPlaceholder;
-      if (phone) join.setAttribute('aria-label', 'Room code to join');
-      else join.removeAttribute('aria-label');
-    }
     const preview = document.getElementById('pdfPreviewPanel');
     const phoneSlot = document.getElementById('mPdfPreviewSlot');
     const deskSlot = document.getElementById('pdfPreviewHome');
@@ -1125,7 +1117,7 @@ class ExpenseApp {
     const months = [...counts.keys()].sort().reverse().slice(0, 3);
     const monthHtml = months.map(ym => {
       const on = preset === 'month' && month === ym;
-      return `<button type="button" class="mt-chip" data-month="${ym}" aria-pressed="${on}"><span>${this._escape(this._monthName(ym, 'short'))}</span><span class="n">${counts.get(ym)}</span></button>`;
+      return `<button type="button" class="mt-chip" data-month="${this._escape(ym)}" aria-pressed="${on}"><span>${this._escape(this._monthName(ym, 'short'))}</span><span class="n">${counts.get(ym)}</span></button>`;
     }).join('');
     // One line, always shown: the exact dates, how many receipts, and Change dates
     const dates = range.from && range.to ? this._rangeLabel(range.from, range.to) : range.label;
@@ -2198,7 +2190,7 @@ class ExpenseApp {
     monthsWrap.hidden = months.length === 0;
     monthsEl.innerHTML = months.map(ym => {
       const pressed = preset === 'month' && month === ym;
-      return `<button type="button" class="range-chip range-chip-month" data-month="${ym}" aria-pressed="${pressed}">${this._escape(this._monthName(ym, 'short'))} <span class="range-chip-count">${counts.get(ym)}</span></button>`;
+      return `<button type="button" class="range-chip range-chip-month" data-month="${this._escape(ym)}" aria-pressed="${pressed}">${this._escape(this._monthName(ym, 'short'))} <span class="range-chip-count">${counts.get(ym)}</span></button>`;
     }).join('');
 
     document.getElementById('rangeCustom').hidden = preset !== 'custom';

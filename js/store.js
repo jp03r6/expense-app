@@ -577,6 +577,9 @@ class ExpenseStore {
   // changes are never sent back up to the cloud.
   async applyCloudChanges({ putReports = [], putReceipts = [], delReports = [], delReceipts = [] }) {
     if (!putReports.length && !putReceipts.length && !delReports.length && !delReceipts.length) return;
+    // Same checks as Sync and backups, so odd cloud data can never become page code
+    putReports = putReports.map(cleanIncomingReport).filter(Boolean);
+    putReceipts = putReceipts.map(cleanIncomingReceipt).filter(Boolean);
     await new Promise((resolve, reject) => {
       const tx = this.db.transaction(['reports', 'receipts'], 'readwrite');
       const reports = tx.objectStore('reports');
