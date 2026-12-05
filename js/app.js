@@ -2358,6 +2358,17 @@ class ExpenseApp {
   }
 }
 
+// The header's default label is "Local Mode". Signed-out people never see
+// the header (the sign-in page covers it). If this device already has an
+// account, correct the label now — before init() waits on the database —
+// so "Local Mode" never flashes after a refresh.
+try {
+  if (localStorage.getItem('expensesnap_account_uid')) {
+    const syncText = document.getElementById('syncText');
+    if (syncText) syncText.textContent = 'Account';
+  }
+} catch (e) {}
+
 // Bootstrap Application on DOM Ready
 window.addEventListener('DOMContentLoaded', () => {
   window.expenseApp = new ExpenseApp();
