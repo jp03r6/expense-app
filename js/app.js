@@ -156,12 +156,21 @@ class ExpenseApp {
   // --- Account (sign in / out). Logic lives in js/cloud-account.js ---
   setupAccount() {
     const am = window.accountManager;
-    if (!am || !am.isConfigured()) return; // not set up yet: app works as before
-    document.getElementById('accountDeskHome').hidden = false;
-    document.getElementById('mAccountSection').hidden = false;
+    if (!am || !am.isConfigured()) {
+      // Accounts are not set up: the app works on this device, with no sign-in page.
+      document.documentElement.classList.remove('show-sign-in');
+      const gate = document.getElementById('accountSignedOut');
+      if (gate) gate.hidden = true;
+      return;
+    }
 
     const $ = (id) => document.getElementById(id);
-    const say = (text, type = 'info') => { const el = $('accountMessage'); el.textContent = text; el.dataset.type = type; };
+    const say = (text, type = 'info') => {
+      document.querySelectorAll('.js-account-message').forEach((el) => {
+        el.textContent = text;
+        el.dataset.type = type;
+      });
+    };
     const email = () => $('accountEmail').value;
     const password = () => $('accountPassword').value;
     const run = async (btn, work) => {
@@ -173,11 +182,6 @@ class ExpenseApp {
     $('accountForm').addEventListener('submit', (e) => {
       e.preventDefault();
       run($('btnSignIn'), async () => { say('Signing in…'); await am.signIn(email(), password()); });
-    });
-    $('btnSignUp').addEventListener('click', () => {
-      // New accounts need a longer password than Firebase's 6-character minimum
-      if (password().length < 8) { say('For a new account, use a password with at least 8 characters.', 'error'); return; }
-      run($('btnSignUp'), async () => { say('Creating your account…'); await am.signUp(email(), password()); });
     });
     $('btnResetPassword').addEventListener('click', () => {
       if (!email().trim()) { say('Type your email address above first.', 'error'); return; }
@@ -217,7 +221,13 @@ class ExpenseApp {
 
   renderAccount(s) {
     const $ = (id) => document.getElementById(id);
-    $('accountSignedOut').hidden = s.signedIn;
+    const gate = $('accountSignedOut');
+    if (gate) gate.hidden = s.signedIn;
+    document.documentElement.classList.toggle('show-sign-in', !s.signedIn);
+    const desk = $('accountDeskHome');
+    const phoneSec = $('mAccountSection');
+    if (desk) desk.hidden = !s.signedIn;
+    if (phoneSec) phoneSec.hidden = !s.signedIn;
     $('accountSignedIn').hidden = !s.signedIn;
     $('accountWho').textContent = s.email;
     const labels = {
@@ -229,7 +239,12 @@ class ExpenseApp {
     };
     $('accountStatus').textContent = labels[s.status] || '';
     $('accountStatus').dataset.status = s.status;
-    if (s.error && s.status !== 'error') { $('accountMessage').textContent = s.error; $('accountMessage').dataset.type = 'error'; }
+    if (s.error && s.status !== 'error') {
+      document.querySelectorAll('.js-account-message').forEach((el) => {
+        el.textContent = s.error;
+        el.dataset.type = 'error';
+      });
+    }
     const note = $('mStorageNote');
     if (note) note.textContent = s.signedIn ? 'Saved to your account and on this device' : 'Receipts are saved on this device';
     if (s.signedIn) {

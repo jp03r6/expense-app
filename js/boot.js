@@ -6,3 +6,10 @@
 if (window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches) {
   document.documentElement.classList.add('is-phone', 'show-home');
 }
+// Signed out: paint the sign-in page first. A saved account id means this
+// device is already signed in. app.js removes the class if accounts are not set up.
+try {
+  if (!localStorage.getItem('expensesnap_account_uid')) {
+    document.documentElement.classList.add('show-sign-in');
+  }
+} catch (e) {}

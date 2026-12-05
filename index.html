@@ -14,8 +14,8 @@
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
   <link rel="apple-touch-icon" href="icons/icon.svg">
   
-  <link rel="stylesheet" href="css/app.css?v=25">
-  <script src="js/boot.js?v=25"></script>
+  <link rel="stylesheet" href="css/app.css?v=26">
+  <script src="js/boot.js?v=26"></script>
 
   <!-- Self-contained Vendor Libraries -->
   <script src="vendor/pdf-lib.min.js"></script>
@@ -26,6 +26,28 @@
   <!-- vendor/mqttws31.min.js (sync) is loaded only when Sync is turned on -->
 </head>
 <body>
+
+  <!-- Signed-out landing. The form keeps the same ids the account code uses. -->
+  <section id="accountSignedOut" class="sign-in-page" aria-labelledby="signInTitle">
+    <div class="sign-in-card" data-enter>
+      <h1 id="signInTitle" class="sign-in-title">ExpenseSnap</h1>
+      <p class="sign-in-lead">Save work receipts to your account and open them on your phone or laptop.</p>
+      <form id="accountForm" class="account-form sign-in-form" novalidate>
+        <div class="sign-in-field">
+          <label class="field-label" for="accountEmail">Email</label>
+          <input type="email" id="accountEmail" class="form-input" autocomplete="username" maxlength="254" inputmode="email" spellcheck="false">
+        </div>
+        <div class="sign-in-field">
+          <label class="field-label" for="accountPassword">Password</label>
+          <input type="password" id="accountPassword" class="form-input" autocomplete="current-password" maxlength="128">
+        </div>
+        <button type="submit" id="btnSignIn" class="btn btn-primary sign-in-submit">Sign in</button>
+        <button type="button" id="btnResetPassword" class="account-link">Forgot password</button>
+        <p id="accountMessage" class="account-message js-account-message" role="status" aria-live="polite"></p>
+      </form>
+      <p class="sign-in-invite">Accounts are by invitation.</p>
+    </div>
+  </section>
 
   <!-- PHONE HOME (quick capture). Shown on every app open on phones
        (narrow or touch screen); never on laptops. See app.js phone home. -->
@@ -590,7 +612,7 @@
             <div class="mt-li mt-li-static">
               <span class="mt-li-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
               <span class="mt-li-main"><b>Version</b></span>
-              <span class="mt-li-value" id="mAppVersion">v25</span>
+              <span class="mt-li-value" id="mAppVersion">v26</span>
             </div>
             <div class="mt-li mt-li-static">
               <span class="mt-li-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
@@ -605,27 +627,13 @@
         <div id="accountDeskHome" class="account-desk settings-card" hidden>
           <h3 class="card-title">Account</h3>
           <div id="accountPanel" class="account-panel">
-            <div id="accountSignedOut">
-              <p class="account-intro">Sign in to save your receipts to your own private account and see them on your phone and laptop.</p>
-              <form id="accountForm" class="account-form" novalidate>
-                <label class="field-label" for="accountEmail">Email</label>
-                <input type="email" id="accountEmail" class="form-input" autocomplete="username" maxlength="254">
-                <label class="field-label" for="accountPassword">Password</label>
-                <input type="password" id="accountPassword" class="form-input" autocomplete="current-password" maxlength="128">
-                <div class="account-actions">
-                  <button type="submit" id="btnSignIn" class="btn btn-primary">Sign in</button>
-                  <button type="button" id="btnSignUp" class="btn btn-secondary">Create account</button>
-                </div>
-                <button type="button" id="btnResetPassword" class="account-link">Forgot password?</button>
-              </form>
-            </div>
             <div id="accountSignedIn" hidden>
               <p class="account-who">Signed in as <b id="accountWho"></b></p>
               <p id="accountStatus" class="account-status"></p>
               <button type="button" id="btnMoveLocal" class="btn btn-primary" hidden></button>
               <button type="button" id="btnSignOut" class="btn btn-secondary">Sign out</button>
             </div>
-            <p id="accountMessage" class="account-message" role="status" aria-live="polite"></p>
+            <p id="accountPanelMessage" class="account-message js-account-message" role="status" aria-live="polite"></p>
           </div>
         </div>
         <!-- Multi-Device Pairing Box -->
@@ -848,12 +856,12 @@
   <div id="toastContainer" class="toast-container"></div>
 
   <!-- Application Logic Modules -->
-  <script src="js/store.js?v=25"></script>
-  <script src="js/receipt-manager.js?v=25"></script>
-  <script src="js/pdf-compiler.js?v=25"></script>
-  <script src="js/spreadsheet-helper.js?v=25"></script>
-  <script src="js/firebase-config.js?v=25"></script>
-  <script src="js/cloud-account.js?v=25"></script>
-  <script src="js/app.js?v=25"></script>
+  <script src="js/store.js?v=26"></script>
+  <script src="js/receipt-manager.js?v=26"></script>
+  <script src="js/pdf-compiler.js?v=26"></script>
+  <script src="js/spreadsheet-helper.js?v=26"></script>
+  <script src="js/firebase-config.js?v=26"></script>
+  <script src="js/cloud-account.js?v=26"></script>
+  <script src="js/app.js?v=26"></script>
 </body>
 </html>
