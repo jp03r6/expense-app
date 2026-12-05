@@ -1,13 +1,94 @@
 rules_version = '2';
 
 // ExpenseSnap: every account can read and write ONLY its own receipts.
-// Data lives at users/{uid}/reports, users/{uid}/receipts and
-// users/{uid}/receipts/{id}/chunks (photo and PDF pieces).
+// Data lives at users/{uid}/reports/{id}, users/{uid}/receipts/{id} and
+// users/{uid}/receipts/{id}/chunks/{piece} (photo and PDF pieces).
+//
+// Writes are also checked for shape and size, so a broken or hostile app
+// can't fill an account with huge or odd data:
+// - a receipt or report's id must match its document name
+// - text fields must be text and not too long; money and dates are numbers
+// - photo/PDF data may only go in the chunks, each piece at most 700,000
+//   characters, named like dataUrl_0 ... rawArrayBuffer_13
 // Anything not matched below is denied.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{uid}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function optString(d, k, max) {
+      return !(k in d) || (d[k] is string && d[k].size() <= max);
+    }
+    function optNumber(d, k) {
+      return !(k in d) || d[k] is number;
+    }
+    function optBool(d, k) {
+      return !(k in d) || d[k] is bool;
+    }
+
+    function validReport(id) {
+      let d = request.resource.data;
+      return d.keys().size() <= 30
+        && d.id == id
+        && optString(d, 'title', 300)
+        && optString(d, 'submitterName', 300)
+        && optString(d, 'department', 300)
+        && optString(d, 'currency', 10)
+        && optNumber(d, 'createdAt')
+        && optNumber(d, 'updatedAt')
+        && (!('receiptOrder' in d) || (d.receiptOrder is list && d.receiptOrder.size() <= 5000))
+        && (!('pdfSettings' in d) || d.pdfSettings is map);
+    }
+
+    function validReceipt(id) {
+      let d = request.resource.data;
+      return d.keys().size() <= 40
+        && d.id == id
+        && !('dataUrl' in d) && !('thumbnailDataUrl' in d) && !('rawArrayBuffer' in d)
+        && optString(d, 'reportId', 120)
+        && optString(d, 'type', 10)
+        && optString(d, 'fileName', 300)
+        && optString(d, 'mimeType', 100)
+        && optString(d, 'date', 10)
+        && optString(d, 'merchant', 500)
+        && optString(d, 'category', 100)
+        && optString(d, 'paymentMethod', 100)
+        && optString(d, 'currency', 10)
+        && optString(d, 'notes', 2000)
+        && optString(d, 'fileHash', 64)
+        && optNumber(d, 'amount')
+        && optNumber(d, 'fileSize')
+        && optNumber(d, 'rotation')
+        && optNumber(d, 'pageCount')
+        && optNumber(d, 'createdAt')
+        && optNumber(d, 'updatedAt')
+        && optBool(d, 'enhanceContrast')
+        && (!('fileParts' in d) || (d.fileParts is map
+            && d.fileParts.keys().hasOnly(['dataUrl', 'thumbnailDataUrl', 'rawArrayBuffer'])));
+    }
+
+    function validChunk(chunkId) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['d'])
+        && d.d is string
+        && d.d.size() <= 700000
+        && chunkId.matches('^(dataUrl|thumbnailDataUrl|rawArrayBuffer)_[0-9]{1,2}$');
+    }
+
+    match /users/{uid}/reports/{reportId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validReport(reportId);
+    }
+
+    match /users/{uid}/receipts/{receiptId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validReceipt(receiptId);
+
+      match /chunks/{chunkId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validChunk(chunkId);
+      }
     }
   }
 }

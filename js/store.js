@@ -5,6 +5,44 @@
 // Starter report id used in account mode (see _ensureDefaultReport)
 const ACCOUNT_DEFAULT_REPORT_ID = 'rep_main';
 
+// Receipts and reports that arrive from outside this app's own forms (a
+// backup file or the device-to-device Sync relay) are checked before they
+// are saved: ids must be simple, text fields must be text of a sane length,
+// money must be a number, and file fields must be real photo/PDF data.
+// Anything that fails is dropped or blanked, never shown as page code.
+const SAFE_ID = /^[A-Za-z0-9_.-]{1,120}$/;
+const SAFE_FILE = /^data:(image\/[a-z0-9.+-]+|application\/pdf);base64,/i;
+const TEXT_LIMITS = { reportId: 120, type: 10, fileName: 300, mimeType: 100, date: 10, merchant: 500,
+  category: 100, paymentMethod: 100, currency: 10, notes: 2000, title: 300 };
+
+function cleanIncomingReceipt(r) {
+  if (!r || typeof r !== 'object' || typeof r.id !== 'string' || !SAFE_ID.test(r.id)) return null;
+  const out = { ...r };
+  for (const [k, max] of Object.entries(TEXT_LIMITS)) {
+    if (k in out && k !== 'title') out[k] = typeof out[k] === 'string' ? out[k].slice(0, max) : '';
+  }
+  if (out.date && !/^\d{4}-\d{2}-\d{2}$/.test(out.date)) out.date = '';
+  if (out.reportId && !SAFE_ID.test(out.reportId)) delete out.reportId;
+  const amount = parseFloat(out.amount);
+  out.amount = Number.isFinite(amount) ? amount : 0;
+  ['dataUrl', 'thumbnailDataUrl'].forEach(k => {
+    if (k in out && !(typeof out[k] === 'string' && SAFE_FILE.test(out[k]))) out[k] = '';
+  });
+  ['rotation', 'fileSize', 'pageCount', 'createdAt', 'updatedAt'].forEach(k => {
+    if (k in out && !Number.isFinite(out[k])) out[k] = 0;
+  });
+  return out;
+}
+
+function cleanIncomingReport(rep) {
+  if (!rep || typeof rep !== 'object' || typeof rep.id !== 'string' || !SAFE_ID.test(rep.id)) return null;
+  const out = { ...rep };
+  out.title = typeof out.title === 'string' ? out.title.slice(0, TEXT_LIMITS.title) : 'Expense Report';
+  out.receiptOrder = Array.isArray(out.receiptOrder) ? out.receiptOrder.filter(id => typeof id === 'string' && SAFE_ID.test(id)) : [];
+  return out;
+}
+window.cleanIncomingReceipt = cleanIncomingReceipt;
+
 class ExpenseStore {
   constructor() {
     // Signed out: one local database on this device (the original one).
@@ -393,7 +431,7 @@ class ExpenseStore {
       id: 'rec_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
       reportId: reportId,
       type: receiptData.type || 'image', // 'image' or 'pdf'
-      fileName: receiptData.fileName || 'Receipt',
+      fileName: String(receiptData.fileName || 'Receipt').slice(0, 300),
       fileSize: receiptData.fileSize || 0,
       mimeType: receiptData.mimeType || 'image/jpeg',
       dataUrl: receiptData.dataUrl || '', // For images
@@ -405,7 +443,7 @@ class ExpenseStore {
       paymentMethod: receiptData.paymentMethod || 'Corporate Card',
       amount: parseFloat(receiptData.amount) || 0.0,
       currency: receiptData.currency || 'USD',
-      notes: receiptData.notes || '',
+      notes: String(receiptData.notes || '').slice(0, 2000),
       rotation: receiptData.rotation || 0,
       enhanceContrast: !!receiptData.enhanceContrast,
       pageCount: receiptData.pageCount || 1,
@@ -444,6 +482,8 @@ class ExpenseStore {
       ...updates,
       updatedAt: Date.now()
     };
+    // Same limits as firestore.rules, so a save never gets refused upstream
+    if (typeof updated.notes === 'string') updated.notes = updated.notes.slice(0, 2000);
     const newReportId = updated.reportId;
     const moved = !!(newReportId && oldReportId && newReportId !== oldReportId);
 
@@ -537,6 +577,9 @@ class ExpenseStore {
   // changes are never sent back up to the cloud.
   async applyCloudChanges({ putReports = [], putReceipts = [], delReports = [], delReceipts = [] }) {
     if (!putReports.length && !putReceipts.length && !delReports.length && !delReceipts.length) return;
+    // Same checks as Sync and backups, so odd cloud data can never become page code
+    putReports = putReports.map(cleanIncomingReport).filter(Boolean);
+    putReceipts = putReceipts.map(cleanIncomingReceipt).filter(Boolean);
     await new Promise((resolve, reject) => {
       const tx = this.db.transaction(['reports', 'receipts'], 'readwrite');
       const reports = tx.objectStore('reports');
@@ -567,8 +610,9 @@ class ExpenseStore {
   }
 
   // --- Real-Time Sync Ingestion ---
-  async upsertReceiptFromSync(receipt) {
-    if (!receipt || !receipt.id) return;
+  async upsertReceiptFromSync(incoming) {
+    const receipt = cleanIncomingReceipt(incoming);
+    if (!receipt) return;
     const reportId = receipt.reportId || this.activeReportId;
     const report = await this.getReport(reportId);
 
@@ -615,8 +659,10 @@ class ExpenseStore {
     this.notify('receipt:sync_deleted', { receiptId, reportId });
   }
 
-  async applyFullSync(report, receipts) {
+  async applyFullSync(incomingReport, incomingReceipts) {
+    const report = cleanIncomingReport(incomingReport);
     if (!report) return;
+    const receipts = Array.isArray(incomingReceipts) ? incomingReceipts.map(cleanIncomingReceipt).filter(Boolean) : [];
     const tx = this.db.transaction(['reports', 'receipts'], 'readwrite');
     const reportStore = tx.objectStore('reports');
     const receiptStore = tx.objectStore('receipts');
@@ -663,9 +709,11 @@ class ExpenseStore {
 
   async importFullBackup(jsonString) {
     const backup = JSON.parse(jsonString);
-    if (!backup.reports || !backup.receipts) {
+    if (!Array.isArray(backup.reports) || !Array.isArray(backup.receipts)) {
       throw new Error('Invalid ExpenseSnap backup file format.');
     }
+    backup.reports = backup.reports.map(cleanIncomingReport).filter(Boolean);
+    backup.receipts = backup.receipts.map(cleanIncomingReceipt).filter(Boolean);
 
     const tx = this.db.transaction(['reports', 'receipts'], 'readwrite');
     const reportStore = tx.objectStore('reports');
@@ -677,7 +725,9 @@ class ExpenseStore {
 
     for (const r of backup.receipts) {
       if (r.rawArrayBuffer && typeof r.rawArrayBuffer === 'string') {
-        r.rawArrayBuffer = this._base64ToArrayBuffer(r.rawArrayBuffer);
+        try { r.rawArrayBuffer = this._base64ToArrayBuffer(r.rawArrayBuffer); } catch (e) { r.rawArrayBuffer = null; }
+      } else if (!(r.rawArrayBuffer instanceof ArrayBuffer)) {
+        r.rawArrayBuffer = null;
       }
       receiptStore.put(r);
     }

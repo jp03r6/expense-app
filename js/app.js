@@ -6,6 +6,9 @@
 // Sync scan-first). Must match the check in index.html's <head>.
 const PHONE_QUERY = '(max-width: 768px), (pointer: coarse)';
 
+const MOON_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const SUN_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+
 class ExpenseApp {
   constructor() {
     this.currentReceipts = [];
@@ -73,6 +76,7 @@ class ExpenseApp {
 
     // 5. Initial Data Load
     await this.refreshAll();
+    if (window.cloudSyncManager._linkProblem) this.showToast(window.cloudSyncManager._linkProblem, 'error');
 
     // 6. Setup Cloud Sync & QR Pairing
     window.cloudSyncManager.onStatusChange((status) => {
@@ -102,7 +106,6 @@ class ExpenseApp {
         const next = current === 'dark' ? 'light' : 'dark';
         this.applyTheme(next);
         localStorage.setItem('expensesnap_theme', next);
-        this.showToast(`Switched to ${next} mode`, 'info');
       });
     }
   }
@@ -113,7 +116,10 @@ class ExpenseApp {
     if (phoneToggle) phoneToggle.checked = theme === 'dark';
     const icon = document.getElementById('themeIcon');
     if (icon) {
-      icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+      // Static icon markup (no user text), so innerHTML is safe here
+      icon.innerHTML = theme === 'dark' ? SUN_ICON : MOON_ICON;
+      const btn = document.getElementById('btnThemeToggle');
+      if (btn) btn.setAttribute('aria-label', theme === 'dark' ? 'Use light mode' : 'Use dark mode');
     }
   }
 
@@ -169,13 +175,21 @@ class ExpenseApp {
       run($('btnSignIn'), async () => { say('Signing in…'); await am.signIn(email(), password()); });
     });
     $('btnSignUp').addEventListener('click', () => {
+      // New accounts need a longer password than Firebase's 6-character minimum
+      if (password().length < 8) { say('For a new account, use a password with at least 8 characters.', 'error'); return; }
       run($('btnSignUp'), async () => { say('Creating your account…'); await am.signUp(email(), password()); });
     });
     $('btnResetPassword').addEventListener('click', () => {
       if (!email().trim()) { say('Type your email address above first.', 'error'); return; }
       run($('btnResetPassword'), async () => {
-        await am.resetPassword(email());
-        say('Check your email for a link to set a new password.', 'success');
+        // Same answer whether or not the email has an account, so this
+        // button can't be used to find out who uses ExpenseSnap.
+        try {
+          await am.resetPassword(email());
+        } catch (err) {
+          if (!['auth/user-not-found', 'auth/invalid-credential'].includes(err && err.code)) throw err;
+        }
+        say('If that email has an account, a link to set a new password is on its way.', 'success');
       });
     });
     $('btnSignOut').addEventListener('click', () => run($('btnSignOut'), () => am.signOut()));
@@ -355,9 +369,14 @@ class ExpenseApp {
       }
     } catch (e) {}
 
-    window.cloudSyncManager.setRoomCode(roomCode);
+    try {
+      window.cloudSyncManager.setRoomCode(roomCode);
+    } catch (err) {
+      this.showToast(err.message, 'error');
+      return;
+    }
     this.renderQrCode();
-    this.showToast(`Joined room ${window.cloudSyncManager.syncRoomId}.`, 'success');
+    this.showToast('Paired. This device joined the sync room.', 'success');
   }
 
   _bindEvents() {
@@ -392,7 +411,6 @@ class ExpenseApp {
     // Add Receipt Buttons
     const openAddModal = () => this.openAddModal();
 
-    document.getElementById('btnAddReceipt').addEventListener('click', openAddModal);
     document.getElementById('btnAddReceiptHeader').addEventListener('click', openAddModal);
     document.getElementById('btnEmptyAdd').addEventListener('click', openAddModal);
     document.getElementById('fabAddReceipt').addEventListener('click', openAddModal);
@@ -457,7 +475,7 @@ class ExpenseApp {
       this.stagedReceiptData.dataUrl = opt.dataUrl;
       this.stagedReceiptData.thumbnailDataUrl = opt.thumbnailUrl;
       document.getElementById('uploadPreviewImg').src = opt.dataUrl;
-      this.showToast(this.stagedReceiptData.enhanceContrast ? 'Thermal contrast boost ON' : 'Standard contrast restored', 'info');
+      this.showToast(this.stagedReceiptData.enhanceContrast ? 'Contrast boost on' : 'Contrast boost off', 'info');
     });
 
     // Save Receipt to Store
@@ -469,7 +487,7 @@ class ExpenseApp {
       const notes = document.getElementById('inputNotes').value.trim();
 
       if (!this.stagedReceiptData && !this.editingReceiptId) {
-        this.showToast('Please take a photo or upload a receipt file first.', 'error');
+        this.showToast('Add a photo or PDF of the receipt first.', 'error');
         return;
       }
 
@@ -486,11 +504,7 @@ class ExpenseApp {
         this.showToast('Receipt updated', 'success');
       } else {
         // Add new receipt
-        let staged = this.stagedReceiptData;
-        if (staged.noReceipt) {
-          const { noReceipt, ...rest } = staged;
-          staged = { ...rest, ...this._makeNoReceiptImage({ date, amount, merchant: notes || 'Receipt', category }) };
-        }
+        const staged = this.stagedReceiptData;
         const added = await window.store.addReceipt({
           ...staged,
           date,
@@ -519,7 +533,7 @@ class ExpenseApp {
     document.getElementById('btnCopyExcel').addEventListener('click', async () => {
       try {
         const res = await window.spreadsheetHelper.copyTableForExcel(this._receiptsInRange(this._computeRange()), true);
-        this.showToast(`✅ Copied ${res.count} rows to clipboard! Just press Ctrl+V in your company Excel sheet.`, 'success');
+        this.showToast(`Copied ${res.count} rows. Paste into your company sheet with Ctrl+V.`, 'success');
       } catch (err) {
         this.showToast('Failed to copy: ' + err.message, 'error');
       }
@@ -619,7 +633,7 @@ class ExpenseApp {
         await window.cloudSyncManager.setEnabled(on);
         if (on) {
           this.renderQrCode();
-          this.showToast('Sync is on. It uses a public relay and is not encrypted yet.', 'info');
+          this.showToast('Sync is on. Messages are encrypted end to end.', 'info');
         } else {
           this.showToast('Sync is off. Receipts stay on this device.', 'info');
         }
@@ -629,7 +643,7 @@ class ExpenseApp {
     document.getElementById('btnCopyPairLink').addEventListener('click', () => {
       const link = window.cloudSyncManager.getPairingLink();
       navigator.clipboard.writeText(link);
-      this.showToast('Sync link copied! Open on your phone to link.', 'success');
+      this.showToast('Sync link copied. Open it on your other device.', 'success');
     });
 
     const btnNewRoom = document.getElementById('btnNewRoomCode');
@@ -638,16 +652,21 @@ class ExpenseApp {
         const newCode = window.cloudSyncManager.generateRoomCode();
         window.cloudSyncManager.setRoomCode(newCode);
         this.renderQrCode();
-        this.showToast('New room generated: ' + newCode, 'info');
+        this.showToast('New room code made. Pair your other devices again.', 'info');
       });
     }
 
     document.getElementById('btnJoinRoom').addEventListener('click', () => {
       const code = document.getElementById('inputJoinRoom').value.trim();
       if (code) {
-        window.cloudSyncManager.setRoomCode(code);
+        try {
+          window.cloudSyncManager.setRoomCode(code);
+        } catch (err) {
+          this.showToast(err.message, 'error');
+          return;
+        }
         this.renderQrCode();
-        this.showToast(`Joined sync room ${window.cloudSyncManager.syncRoomId}!`, 'success');
+        this.showToast('Paired. This device joined the sync room.', 'success');
       }
     });
 
@@ -666,7 +685,7 @@ class ExpenseApp {
         const text = await file.text();
         try {
           await window.store.importFullBackup(text);
-          this.showToast('Backup restored successfully!', 'success');
+          this.showToast('Backup restored', 'success');
           await this.refreshAll();
         } catch (err) {
           this.showToast('Failed to restore backup: ' + err.message, 'error');
@@ -840,7 +859,7 @@ class ExpenseApp {
   openAddModal() {
     this.editingReceiptId = null;
     this.stagedReceiptData = null;
-    document.getElementById('modalReceiptTitle').textContent = 'Add Receipt or PDF';
+    document.getElementById('modalReceiptTitle').textContent = 'Add a receipt';
     document.getElementById('uploadPreviewSection').style.display = 'none';
     document.getElementById('dropzone').style.display = 'block';
     document.getElementById('inputDate').value = this._localISO(new Date());
@@ -852,7 +871,7 @@ class ExpenseApp {
   }
 
   // Opens a saved receipt in the edit form.
-  openEditReceipt(r, title = 'Edit Receipt') {
+  openEditReceipt(r, title = 'Edit receipt') {
     this.editingReceiptId = r.id;
     this.stagedReceiptData = null;
     document.getElementById('modalReceiptTitle').textContent = title;
@@ -867,45 +886,6 @@ class ExpenseApp {
     document.getElementById('dropzone').style.display = 'none';
 
     this.openModal('modalAddReceipt');
-  }
-
-  // "No receipt": the same form, but saving does not need a photo. A simple
-  // "No receipt" page image is made at save time so the PDF, thumbnails and
-  // exports work exactly like any other receipt.
-  openNoReceiptForm() {
-    this.openAddModal();
-    this.stagedReceiptData = { type: 'image', noReceipt: true, fileName: 'No receipt', mimeType: 'image/png' };
-    document.getElementById('modalReceiptTitle').textContent = 'Add expense without a receipt';
-    document.getElementById('dropzone').style.display = 'none';
-    document.getElementById('uploadPreviewSection').style.display = 'none';
-  }
-
-  _makeNoReceiptImage({ date, amount, merchant, category }) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 850;
-    canvas.height = 1100;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = '#94a3b8';
-    ctx.lineWidth = 4;
-    ctx.setLineDash([18, 12]);
-    ctx.strokeRect(60, 60, canvas.width - 120, canvas.height - 120);
-    ctx.setLineDash([]);
-    ctx.fillStyle = '#0f172a';
-    ctx.textAlign = 'center';
-    ctx.font = 'bold 64px sans-serif';
-    ctx.fillText('No receipt', canvas.width / 2, 380);
-    ctx.font = '40px sans-serif';
-    ctx.fillStyle = '#334155';
-    const lines = [merchant, date ? this._prettyDate(date) : '', category, `$${(amount || 0).toFixed(2)}`];
-    lines.filter(Boolean).forEach((line, i) => ctx.fillText(line, canvas.width / 2, 500 + i * 70));
-    const dataUrl = canvas.toDataURL('image/png');
-    const thumb = document.createElement('canvas');
-    thumb.width = 170;
-    thumb.height = 220;
-    thumb.getContext('2d').drawImage(canvas, 0, 0, thumb.width, thumb.height);
-    return { dataUrl, thumbnailDataUrl: thumb.toDataURL('image/png') };
   }
 
   // ---------- Phone home (quick capture) ----------
@@ -1034,6 +1014,7 @@ class ExpenseApp {
   setupPhoneSettings() {
     const pairs = [['mSetName', 'pdfSubmitterName'], ['mSetDept', 'pdfDepartment']];
     pairs.forEach(([phoneId, deskId]) => {
+      if (!document.getElementById(phoneId)) return;
       document.getElementById(phoneId).addEventListener('input', (e) => {
         const target = document.getElementById(deskId);
         target.value = e.target.value;
@@ -1041,7 +1022,7 @@ class ExpenseApp {
         this.renderPhonePdf();
       });
     });
-    document.getElementById('mSetCover').addEventListener('change', (e) => {
+    if (document.getElementById('mSetCover')) document.getElementById('mSetCover').addEventListener('change', (e) => {
       const target = document.getElementById('chkAddCover');
       target.checked = e.target.checked;
       target.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1082,14 +1063,6 @@ class ExpenseApp {
     if (syncRow && pairing && syncPhone && syncDesk) {
       const target = phone ? syncPhone : syncDesk;
       if (syncRow.parentElement !== target) { target.appendChild(syncRow); target.appendChild(pairing); }
-    }
-    // Shorter room-code hint on phones so it is never cut off
-    const join = document.getElementById('inputJoinRoom');
-    if (join) {
-      if (!join.dataset.deskPlaceholder) join.dataset.deskPlaceholder = join.placeholder;
-      join.placeholder = phone ? 'e.g. EXP-W7K9' : join.dataset.deskPlaceholder;
-      if (phone) join.setAttribute('aria-label', 'Room code to join');
-      else join.removeAttribute('aria-label');
     }
     const preview = document.getElementById('pdfPreviewPanel');
     const phoneSlot = document.getElementById('mPdfPreviewSlot');
@@ -1144,7 +1117,7 @@ class ExpenseApp {
     const months = [...counts.keys()].sort().reverse().slice(0, 3);
     const monthHtml = months.map(ym => {
       const on = preset === 'month' && month === ym;
-      return `<button type="button" class="mt-chip" data-month="${ym}" aria-pressed="${on}"><span>${this._escape(this._monthName(ym, 'short'))}</span><span class="n">${counts.get(ym)}</span></button>`;
+      return `<button type="button" class="mt-chip" data-month="${this._escape(ym)}" aria-pressed="${on}"><span>${this._escape(this._monthName(ym, 'short'))}</span><span class="n">${counts.get(ym)}</span></button>`;
     }).join('');
     // One line, always shown: the exact dates, how many receipts, and Change dates
     const dates = range.from && range.to ? this._rangeLabel(range.from, range.to) : range.label;
@@ -1219,7 +1192,6 @@ class ExpenseApp {
 
   async handleFileUpload(file) {
     try {
-      this.showToast('Processing file...', 'info');
       const processed = await window.receiptManager.processFile(file);
       this.stagedReceiptData = processed;
 
@@ -1234,10 +1206,9 @@ class ExpenseApp {
       document.getElementById('uploadPreviewSection').style.display = 'flex';
       document.getElementById('dropzone').style.display = 'none';
 
-      this.showToast('Receipt loaded! Fill details and save.', 'success');
     } catch (err) {
       console.error(err);
-      this.showToast('Error processing file: ' + err.message, 'error');
+      this.showToast('Could not open that file: ' + err.message, 'error');
     }
   }
 
@@ -1264,7 +1235,8 @@ class ExpenseApp {
     });
 
     const totalFormatted = `$${total.toFixed(2)}`;
-    document.getElementById('headerTotal').textContent = totalFormatted;
+    const headerTotal = document.getElementById('headerTotal');
+    if (headerTotal) headerTotal.textContent = totalFormatted;
     document.getElementById('badgeReceiptCount').textContent = this.currentReceipts.length;
     const heroTotal = document.getElementById('heroTotal');
     const heroCount = document.getElementById('heroCount');
@@ -1307,32 +1279,30 @@ class ExpenseApp {
       const catSlug = this._categorySlug(r.category);
       card.className = `receipt-card cat-${catSlug}`;
 
-      const typeBadgeClass = r.type === 'pdf' ? 'type-pdf' : 'type-img';
-      const typeLabel = r.type === 'pdf' ? 'PDF' : 'IMAGE';
+      const typeBadge = r.type === 'pdf' ? '<span class="receipt-type-badge type-pdf">PDF</span>' : '';
 
       card.innerHTML = `
         <div class="receipt-card-header">
-          <span class="receipt-num">ITEM #${idx + 1}</span>
           <span class="category-badge cat-${catSlug}">${this._escape(window.expenseLabels.displayCategory(r.category))}</span>
         </div>
         <div class="receipt-thumb-wrapper" title="Click to inspect receipt">
-          <span class="receipt-type-badge ${typeBadgeClass}">${typeLabel}</span>
-          <img class="receipt-thumb" src="${r.thumbnailDataUrl || r.dataUrl}" alt="${this._escape(this._receiptLabel(r))}">
+          ${typeBadge}
+          <img class="receipt-thumb" src="${this._safeImg(r.thumbnailDataUrl || r.dataUrl)}" alt="${this._escape(this._receiptLabel(r))}">
         </div>
         <div class="receipt-card-body">
           <div class="receipt-merchant">${this._escape(this._receiptLabel(r))}</div>
           <div class="receipt-meta">
-            <span>📅 ${r.date || 'No Date'}</span>
+            <span>${this._escape(r.date || 'No date')}</span>
             <span class="receipt-amount">$${(parseFloat(r.amount) || 0).toFixed(2)}</span>
           </div>
         </div>
         <div class="receipt-card-footer">
           <div class="card-actions">
-            <button class="btn btn-secondary btn-sm btn-icon btn-quick-rotate" title="Rotate 90°">🔄</button>
+            <button class="btn btn-secondary btn-sm btn-icon btn-quick-rotate" type="button" aria-label="Rotate receipt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg></button>
           </div>
           <div class="card-actions">
-            <button class="btn btn-secondary btn-sm btn-edit">Edit</button>
-            <button class="btn btn-danger btn-sm btn-delete">✕</button>
+            <button class="btn btn-secondary btn-sm btn-edit" type="button">Edit</button>
+            <button class="btn btn-danger-soft btn-sm btn-delete" type="button">Delete</button>
           </div>
         </div>
       `;
@@ -1353,7 +1323,7 @@ class ExpenseApp {
       // Edit Details
       card.querySelector('.btn-edit').addEventListener('click', (e) => {
         e.stopPropagation();
-        this.openEditReceipt(r, `Edit Receipt #${idx + 1}`);
+        this.openEditReceipt(r, 'Edit receipt');
       });
 
       // Delete
@@ -1435,7 +1405,7 @@ class ExpenseApp {
       const r = this._detailReceipt();
       if (!r) return;
       this.closeModal('modalReceiptDetail');
-      this.openEditReceipt(r, 'Edit Receipt');
+      this.openEditReceipt(r, 'Edit receipt');
     });
     document.getElementById('mDetRotate').addEventListener('click', async (e) => {
       const r = this._detailReceipt();
@@ -1524,7 +1494,7 @@ class ExpenseApp {
         const meta = [this._shortDate(r.date), labels.displayCategory(r.category)];
         if (r.type === 'pdf') meta.push('PDF');
         return `<button type="button" class="mt-row" data-id="${this._escape(String(r.id))}" aria-label="${this._escape(`${label}, ${this._money(r.amount)}, ${this._shortDate(r.date)}`)}">` +
-          `<img class="mt-thumb" src="${r.thumbnailDataUrl || r.dataUrl || ''}" alt="" loading="lazy">` +
+          `<img class="mt-thumb" src="${this._safeImg(r.thumbnailDataUrl || r.dataUrl)}" alt="" loading="lazy">` +
           `<span class="mt-row-t"><b>${this._escape(label)}</b><small>${this._escape(meta.join(' · '))}</small></span>` +
           `<span class="mt-money">${this._money(r.amount)}</span></button>`;
       }).join('');
@@ -1561,7 +1531,7 @@ class ExpenseApp {
       const row = e.target.closest('[data-id]');
       if (!row) return;
       const r = this.allReceipts.find(x => String(x.id) === row.dataset.id);
-      if (r) this.openEditReceipt(r, 'Edit Receipt');
+      if (r) this.openEditReceipt(r, 'Edit receipt');
     });
   }
 
@@ -1606,7 +1576,7 @@ class ExpenseApp {
       const label = this._receiptLabel(r);
       const meta = [labels.displayCategory(r.category), labels.displayPayment(r.paymentMethod)];
       return `<button type="button" class="mt-row" data-id="${this._escape(String(r.id))}" aria-label="${this._escape(`Edit ${label}, ${this._money(r.amount)}`)}">` +
-        `<span class="mt-date" aria-hidden="true"><span class="m" style="display:block">${m}</span><span class="d" style="display:block">${d || '–'}</span></span>` +
+        `<span class="mt-date" aria-hidden="true"><span class="m" style="display:block">${this._escape(m)}</span><span class="d" style="display:block">${this._escape(d || '–')}</span></span>` +
         `<span class="mt-row-t"><b>${this._escape(label)}</b><small>${this._escape(meta.join(' · '))}</small></span>` +
         `<span class="mt-money">${this._money(r.amount)}</span></button>`;
     }).join('');
@@ -1621,8 +1591,6 @@ class ExpenseApp {
     const rows = this._receiptsInRange(range);
     this.renderPhoneLedger(range, rows);
     const total = rows.reduce((sum, r) => sum + (parseFloat(r.amount) || 0), 0);
-    document.getElementById('ledgerCount').textContent = rows.length;
-    document.getElementById('ledgerTotal').textContent = `$${total.toFixed(2)}`;
     ['btnCopyExcel', 'btnExportXlsx', 'btnExportCsv'].forEach(id => {
       const btn = document.getElementById(id);
       if (btn) btn.disabled = rows.length === 0;
@@ -1649,10 +1617,10 @@ class ExpenseApp {
       tr.innerHTML = `
         <td style="font-weight: 700; color: var(--primary); text-align: center;">${idx + 1}</td>
         <td>
-          <img class="table-thumb" src="${r.thumbnailDataUrl || r.dataUrl}" alt="Thumb" title="Click to view">
+          <img class="table-thumb" src="${this._safeImg(r.thumbnailDataUrl || r.dataUrl)}" alt="Thumb" title="Click to view">
         </td>
         <td>
-          <input type="date" class="table-input" value="${r.date || ''}" data-field="date">
+          <input type="date" class="table-input" value="${this._escape(r.date || '')}" data-field="date">
         </td>
         <td>
           <select class="table-input cat-select cat-${catSlug}" data-field="category">
@@ -1671,7 +1639,7 @@ class ExpenseApp {
           <input type="text" class="table-input" value="${this._escape(r.notes || '')}" data-field="notes" placeholder="Notes...">
         </td>
         <td>
-          <button class="btn btn-danger btn-sm btn-icon btn-table-del" title="Delete">✕</button>
+          <button class="btn btn-danger-soft btn-sm btn-icon btn-table-del" type="button" aria-label="Delete receipt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg></button>
         </td>
       `;
 
@@ -1742,7 +1710,7 @@ class ExpenseApp {
     }
 
     try {
-      this.showToast('Assembling receipts into unified PDF...', 'info');
+      this.showToast('Creating your PDF…', 'info');
       const addCover = document.getElementById('chkAddCover').checked;
       const submitterName = document.getElementById('pdfSubmitterName').value.trim();
       const department = document.getElementById('pdfDepartment').value.trim();
@@ -1765,10 +1733,10 @@ class ExpenseApp {
       link.click();
       URL.revokeObjectURL(link.href);
 
-      this.showToast('Single compiled PDF downloaded successfully!', 'success');
+      this.showToast('PDF downloaded', 'success');
     } catch (err) {
       console.error(err);
-      this.showToast('Compilation error: ' + err.message, 'error');
+      this.showToast('Could not create the PDF: ' + err.message, 'error');
     }
   }
 
@@ -1822,7 +1790,7 @@ class ExpenseApp {
       const arrayBuffer = await blob.arrayBuffer();
       if (requestId !== this.previewRequestId) return;
 
-      this.previewPdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      this.previewPdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise;
       if (requestId !== this.previewRequestId) return;
 
       this.previewTotalPages = this.previewPdfDoc.numPages;
@@ -2046,7 +2014,7 @@ class ExpenseApp {
       notes: 'Breakfast on departure'
     });
 
-    this.showToast('Demo receipts added! Check the Ledger and PDF tab.', 'success');
+    this.showToast('Demo receipts added', 'success');
   }
 
   showToast(message, type = 'info') {
@@ -2222,7 +2190,7 @@ class ExpenseApp {
     monthsWrap.hidden = months.length === 0;
     monthsEl.innerHTML = months.map(ym => {
       const pressed = preset === 'month' && month === ym;
-      return `<button type="button" class="range-chip range-chip-month" data-month="${ym}" aria-pressed="${pressed}">${this._escape(this._monthName(ym, 'short'))} <span class="range-chip-count">${counts.get(ym)}</span></button>`;
+      return `<button type="button" class="range-chip range-chip-month" data-month="${this._escape(ym)}" aria-pressed="${pressed}">${this._escape(this._monthName(ym, 'short'))} <span class="range-chip-count">${counts.get(ym)}</span></button>`;
     }).join('');
 
     document.getElementById('rangeCustom').hidden = preset !== 'custom';
@@ -2359,9 +2327,19 @@ class ExpenseApp {
     return parts.join('');
   }
 
+  // Makes any value safe to put inside HTML text or a quoted attribute.
   _escape(str) {
-    if (!str) return '';
-    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    if (str === null || str === undefined) return '';
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  // Only our own photo data (data:image/... or blob:) may be used as a
+  // picture address. Anything else (for example a crafted value from a
+  // backup file or the sync relay) shows no picture instead.
+  _safeImg(src) {
+    const s = typeof src === 'string' ? src : '';
+    return /^(data:image\/[a-z0-9.+-]+;base64,|blob:)/i.test(s) ? this._escape(s) : '';
   }
 }
 

@@ -9,14 +9,15 @@
 // - When a new version of this file installs, it takes over right away,
 //   deletes the old saved copies, and reloads any open ExpenseSnap tabs once
 //   so old code never runs against the new page.
-const APP_VERSION = '24';
-const CACHE_NAME = 'expensesnap-v24';
+const APP_VERSION = '25';
+const CACHE_NAME = 'expensesnap-v25';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './icons/icon.svg',
   `./css/app.css?v=${APP_VERSION}`,
+  `./js/boot.js?v=${APP_VERSION}`,
   `./js/store.js?v=${APP_VERSION}`,
   `./js/receipt-manager.js?v=${APP_VERSION}`,
   `./js/pdf-compiler.js?v=${APP_VERSION}`,
@@ -30,7 +31,7 @@ const ASSETS_TO_CACHE = [
   './vendor/xlsx.full.min.js',
   './vendor/qrcode.min.js',
   './vendor/jsqr.min.js',
-  './vendor/fonts/plus-jakarta-sans-latin.woff2',
+  './vendor/fonts/figtree-latin.woff2',
   './vendor/mqttws31.min.js' // saved for offline use; only loaded when Sync is on
 ];
 
@@ -79,11 +80,13 @@ async function networkFirst(request) {
     // instead of trusting a possibly stale copy in the HTTP cache.
     const fresh = await fetch(request, { cache: 'no-cache' });
     if (fresh && fresh.ok && fresh.type === 'basic') {
-      cache.put(request, fresh.clone());
+      // Pages are saved under one plain name, never with the address's
+      // ?query (a sync link's room code must not be kept in the cache).
+      cache.put(request.mode === 'navigate' ? './index.html' : request, fresh.clone());
     }
     return fresh;
   } catch (err) {
-    const cached = await cache.match(request) ||
+    const cached = (request.mode === 'navigate' ? null : await cache.match(request)) ||
       (request.mode === 'navigate' ? await cache.match('./index.html') || await cache.match('./') : null);
     if (cached) return cached;
     throw err;

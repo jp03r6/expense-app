@@ -81,7 +81,7 @@ class PdfCompiler {
         y: 20,
         size: 9,
         font: fontRegular,
-        color: rgb(0.4, 0.45, 0.5)
+        color: rgb(0.4, 0.36, 0.33)
       });
       // App branding in bottom left
       page.drawText(`ExpenseSnap Report: ${report.title || 'Expenses'}`, {
@@ -89,7 +89,7 @@ class PdfCompiler {
         y: 20,
         size: 8,
         font: fontRegular,
-        color: rgb(0.5, 0.55, 0.6)
+        color: rgb(0.45, 0.41, 0.38)
       });
     }
 
@@ -161,18 +161,18 @@ class PdfCompiler {
         y: 60,
         size: 8.5,
         font: fontRegular,
-        color: rgb(0.4, 0.45, 0.5)
+        color: rgb(0.4, 0.36, 0.33)
       });
     };
 
-    const headerColor = rgb(0.3, 0.35, 0.4);
+    const headerColor = rgb(0.3, 0.27, 0.25);
     const drawTableHeader = () => {
       page.drawRectangle({
         x: margin,
         y: tableY - 6,
         width: pageWidth - (margin * 2),
         height: 22,
-        color: rgb(0.93, 0.95, 0.98)
+        color: rgb(0.957, 0.937, 0.918)
       });
 
       page.drawText('#', { x: colX.item + itemInset, y: tableY, size: headerSize, font: fontBold, color: headerColor });
@@ -201,7 +201,7 @@ class PdfCompiler {
           y: pageHeight - margin - 60,
           width: pageWidth - (margin * 2),
           height: 60,
-          color: rgb(0.31, 0.27, 0.90) // Primary Indigo
+          color: rgb(0.12, 0.094, 0.078) // Ink (matches the app)
         });
 
         page.drawText('EXPENSE REPORT SUMMARY', {
@@ -236,7 +236,7 @@ class PdfCompiler {
           y: pageHeight - margin - 36,
           width: pageWidth - (margin * 2),
           height: 36,
-          color: rgb(0.31, 0.27, 0.90)
+          color: rgb(0.12, 0.094, 0.078)
         });
         page.drawText('EXPENSE REPORT SUMMARY (continued)', {
           x: margin + 20,
@@ -274,11 +274,11 @@ class PdfCompiler {
           y: tableY - 4,
           width: pageWidth - (margin * 2),
           height: rowHeight,
-          color: rgb(0.98, 0.99, 1.0)
+          color: rgb(0.973, 0.961, 0.945)
         });
       }
 
-      page.drawText(`${idx + 1}`, { x: colX.item + itemInset, y: tableY, size: size, font: fontBold, color: rgb(0.3, 0.3, 0.8) });
+      page.drawText(`${idx + 1}`, { x: colX.item + itemInset, y: tableY, size: size, font: fontBold, color: rgb(0.12, 0.094, 0.078) });
       page.drawText(`${r.date || '-'}`, { x: colX.date, y: tableY, size: size, font: fontRegular, color: rgb(0.2, 0.2, 0.2) });
 
       const noteText = this._sanitizePdfText(r.notes, fontRegular);
@@ -307,7 +307,7 @@ class PdfCompiler {
         y: tableY,
         size: size,
         font: fontBold,
-        color: rgb(0.02, 0.55, 0.35)
+        color: rgb(0.11, 0.086, 0.075)
       });
 
       tableY -= rowHeight;
@@ -318,7 +318,7 @@ class PdfCompiler {
       start: { x: margin, y: tableY },
       end: { x: pageWidth - margin, y: tableY },
       thickness: 1.5,
-      color: rgb(0.8, 0.85, 0.9)
+      color: rgb(0.85, 0.81, 0.78)
     });
 
     // Grand Total Banner
@@ -328,8 +328,8 @@ class PdfCompiler {
       y: tableY - 8,
       width: 220,
       height: 32,
-      color: rgb(0.95, 0.98, 0.95),
-      borderColor: rgb(0.06, 0.72, 0.50),
+      color: rgb(0.957, 0.937, 0.918),
+      borderColor: rgb(0.12, 0.094, 0.078),
       borderWidth: 1.5
     });
 
@@ -347,7 +347,7 @@ class PdfCompiler {
       y: tableY + 2,
       size: 13,
       font: fontBold,
-      color: rgb(0.02, 0.55, 0.35)
+      color: rgb(0.11, 0.086, 0.075)
     });
   }
 
@@ -408,8 +408,8 @@ class PdfCompiler {
         y: pageHeight - margin - 34,
         width: pageWidth - (margin * 2),
         height: 34,
-        color: rgb(0.95, 0.96, 0.98),
-        borderColor: rgb(0.85, 0.88, 0.92),
+        color: rgb(0.973, 0.961, 0.945),
+        borderColor: rgb(0.91, 0.886, 0.863),
         borderWidth: 1
       });
 
@@ -426,7 +426,7 @@ class PdfCompiler {
         y: pageHeight - margin - 22,
         size: 9.5,
         font: fontRegular,
-        color: rgb(0.3, 0.35, 0.4)
+        color: rgb(0.3, 0.27, 0.25)
       });
 
       // Embed Image
@@ -488,7 +488,7 @@ class PdfCompiler {
           width: pageWidth - (margin * 2),
           height: slotHeight,
           color: rgb(0.99, 1, 1),
-          borderColor: rgb(0.85, 0.88, 0.92),
+          borderColor: rgb(0.91, 0.886, 0.863),
           borderWidth: 1
         });
 
@@ -498,7 +498,7 @@ class PdfCompiler {
           y: slotY + slotHeight - 26,
           width: pageWidth - (margin * 2),
           height: 26,
-          color: rgb(0.93, 0.95, 0.98)
+          color: rgb(0.957, 0.937, 0.918)
         });
 
         page.drawText(`ITEM #${itemNum}: ${this._truncateText(this._receiptLabel(r, fontBold), fontBold, 9.5, pageWidth - (margin * 2) - 220)}`, {
@@ -572,7 +572,7 @@ class PdfCompiler {
           y,
           width: cellW,
           height: cellH,
-          borderColor: rgb(0.85, 0.88, 0.92),
+          borderColor: rgb(0.91, 0.886, 0.863),
           borderWidth: 1
         });
 
@@ -665,6 +665,10 @@ class PdfCompiler {
   }
 
   async _dataUrlToBytes(dataUrl) {
+    // Only the photo data saved with the receipt, never a web address
+    if (typeof dataUrl !== 'string' || !/^data:(image\/[a-z0-9.+-]+|application\/pdf);base64,/i.test(dataUrl)) {
+      throw new Error('This receipt has no saved photo data.');
+    }
     const res = await fetch(dataUrl);
     return new Uint8Array(await res.arrayBuffer());
   }

@@ -61,7 +61,7 @@ class ReceiptManager {
     const arrayBuffer = await file.arrayBuffer();
     
     // Render first page as thumbnail using PDF.js
-    const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer.slice(0) }).promise;
+    const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer.slice(0), isEvalSupported: false }).promise;
     const pageCount = pdf.numPages;
 
     const page1 = await pdf.getPage(1);
