@@ -2,9 +2,16 @@
  * ExpenseSnap - Multi-Device Sync & QR Pairing
  *
  * Sync sends receipts between devices through a free PUBLIC relay
- * (broker.hivemq.com, using MQTT over a secure WebSocket). Messages are NOT
- * encrypted end-to-end, so anyone who knows or guesses the room code could
- * read them. Because of that, Sync is OFF by default:
+ * (broker.hivemq.com, using MQTT over a secure WebSocket).
+ *
+ * Since v25 every message is locked (AES-GCM, end-to-end) with a key made
+ * from the room code, and the relay topic is a one-way fingerprint of the
+ * code, so the relay and anyone listening on it see only scrambled bytes.
+ * Room codes are 20 random characters (about 100 bits), made with the
+ * browser's secure random generator, so they can't be guessed. Older short
+ * codes (EXP-XXXXXX) are replaced with a new one; devices pair again once.
+ *
+ * Sync is still OFF by default:
  * - Nothing connects to the relay, and the MQTT library is not even loaded,
  *   until the user turns Sync on in Settings.
  * - The on/off choice is saved in localStorage ('expensesnap_sync_enabled').
@@ -14,6 +21,29 @@
 
 const SYNC_ENABLED_KEY = 'expensesnap_sync_enabled';
 const MQTT_SCRIPT_SRC = 'vendor/mqttws31.min.js';
+const ROOM_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+// EXP- then four groups of five characters, e.g. EXP-K7M2Q-9WXRT-H4NPZ-3VB8C
+const STRONG_ROOM = /^EXP-[A-HJ-NP-Z2-9]{5}-[A-HJ-NP-Z2-9]{5}-[A-HJ-NP-Z2-9]{5}-[A-HJ-NP-Z2-9]{5}$/;
+
+function normalizeRoomCode(raw) {
+  let code = String(raw || '').trim().toUpperCase().replace(/[\s_]/g, '');
+  if (!code.startsWith('EXP-')) code = 'EXP-' + code.replace(/^EXP/, '');
+  const body = code.slice(4).replace(/-/g, '');
+  if (body.length === 20) code = 'EXP-' + body.match(/.{5}/g).join('-');
+  return code;
+}
+
+function bytesToB64(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
 
 class CloudSyncManager {
   constructor() {
@@ -25,7 +55,7 @@ class CloudSyncManager {
     // Persistent device ID per browser so refreshes don't look like new devices
     let savedDevId = localStorage.getItem('expensesnap_device_id');
     if (!savedDevId) {
-      savedDevId = 'dev_' + Math.random().toString(36).substr(2, 9);
+      savedDevId = 'dev_' + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
       localStorage.setItem('expensesnap_device_id', savedDevId);
     }
     this.deviceId = savedDevId;
@@ -37,24 +67,78 @@ class CloudSyncManager {
     this.reconnectTimer = null;
     this.heartbeatTimer = null;
     this.cleanupTimer = null;
+    this.roomKey = null;   // AES-GCM key made from the room code
+    this.roomTopic = null; // relay topic: a fingerprint of the room code
+    this._roomReady = null;
+  }
+
+  static isStrongRoomCode(code) {
+    return STRONG_ROOM.test(String(code || ''));
+  }
+
+  // Key and topic both come from the room code. The topic uses a different
+  // label than the key, so seeing the topic tells nothing about the key.
+  _prepareRoom() {
+    const code = this.syncRoomId;
+    this._roomReady = (async () => {
+      if (!(window.crypto && crypto.subtle)) throw new Error('Sync needs a secure (https) page.');
+      const enc = new TextEncoder();
+      const topicHash = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode('expensesnap-topic|' + code)));
+      const keyBytes = await crypto.subtle.digest('SHA-256', enc.encode('expensesnap-key|' + code));
+      const key = await crypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['encrypt', 'decrypt']);
+      if (code !== this.syncRoomId) return; // the code changed meanwhile
+      this.roomTopic = Array.from(topicHash.slice(0, 16), b => b.toString(16).padStart(2, '0')).join('');
+      this.roomKey = key;
+    })();
+    return this._roomReady;
+  }
+
+  async _seal(obj) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const data = new TextEncoder().encode(JSON.stringify(obj));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, this.roomKey, data));
+    return JSON.stringify({ v: 3, iv: bytesToB64(iv), ct: bytesToB64(ct) });
+  }
+
+  // Returns the message, or null if it wasn't locked with this room's key
+  async _open(text) {
+    try {
+      const box = JSON.parse(text);
+      if (!box || box.v !== 3 || typeof box.iv !== 'string' || typeof box.ct !== 'string') return null;
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(box.iv) }, this.roomKey, b64ToBytes(box.ct));
+      return JSON.parse(new TextDecoder().decode(plain));
+    } catch (e) {
+      return null;
+    }
   }
 
   async init() {
     // 1. Check URL parameters for ?room=XXXXXX pairing code
+    // Older versions made short, guessable codes: replace those once.
+    const savedRoom = localStorage.getItem('expensesnap_room_id');
+    this.syncRoomId = CloudSyncManager.isStrongRoomCode(savedRoom) ? savedRoom : this.generateRoomCode();
+    localStorage.setItem('expensesnap_room_id', this.syncRoomId);
+
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.has('room')) {
-      const roomFromUrl = urlParams.get('room').toUpperCase();
-      this.syncRoomId = roomFromUrl;
-      localStorage.setItem('expensesnap_room_id', roomFromUrl);
-    } else {
-      const savedRoom = localStorage.getItem('expensesnap_room_id');
-      if (savedRoom) {
-        this.syncRoomId = savedRoom;
-      } else {
-        this.syncRoomId = this.generateRoomCode();
-        localStorage.setItem('expensesnap_room_id', this.syncRoomId);
+      // A sync link was opened. Take the code out of the address bar (so it
+      // isn't saved in history or bookmarks), and only switch rooms after
+      // the user says yes: a link from someone else would otherwise send
+      // them your receipts once Sync is on.
+      const roomFromUrl = normalizeRoomCode(urlParams.get('room'));
+      urlParams.delete('room');
+      const rest = urlParams.toString();
+      try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) {}
+      if (roomFromUrl !== this.syncRoomId) {
+        if (!CloudSyncManager.isStrongRoomCode(roomFromUrl)) {
+          this._linkProblem = 'That sync link is from an older version. On the other device, open Settings and show the new QR code.';
+        } else if (window.confirm('Pair this device with the sync room from this link? Only say yes if the link came from your own phone or laptop.')) {
+          this.syncRoomId = roomFromUrl;
+          localStorage.setItem('expensesnap_room_id', roomFromUrl);
+        }
       }
     }
+    this._prepareRoom().catch(err => console.warn(err.message));
 
     // 2. Connect only if the user has turned Sync on
     if (this.enabled) this._start();
@@ -140,15 +224,8 @@ class CloudSyncManager {
     const client = this.mqttClient;
     this.mqttClient = null;
     if (client) {
-      if (this.isConnected) {
-        try {
-          const msg = new window.Paho.MQTT.Message(JSON.stringify({
-            type: 'LEAVE', deviceId: this.deviceId, senderId: this.deviceId, roomId: this.syncRoomId
-          }));
-          msg.destinationName = `expensesnap/app_v2/${this.syncRoomId}/presence`;
-          client.send(msg);
-        } catch (e) {}
-      }
+      // No LEAVE message here: it would have to be locked first, and other
+      // devices drop a silent device from their list after 18 seconds anyway.
       client.onConnectionLost = () => {};
       client.onMessageArrived = () => {};
       try { client.disconnect(); } catch (e) {}
@@ -159,13 +236,11 @@ class CloudSyncManager {
     this.notifyStatus();
   }
 
+  // 20 characters from a 32-letter alphabet = 100 random bits
   generateRoomCode() {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let code = '';
-    for (let i = 0; i < 6; i++) {
-      code += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-    return 'EXP-' + code;
+    const bytes = crypto.getRandomValues(new Uint8Array(20));
+    const body = Array.from(bytes, b => ROOM_ALPHABET[b & 31]).join('');
+    return 'EXP-' + body.match(/.{5}/g).join('-');
   }
 
   getPairingLink() {
@@ -174,14 +249,14 @@ class CloudSyncManager {
   }
 
   setRoomCode(newCode) {
-    if (!newCode || newCode.trim().length < 4) {
-      throw new Error('Room code must be at least 4 characters.');
-    }
-    let clean = newCode.trim().toUpperCase();
-    if (!clean.startsWith('EXP-') && !clean.startsWith('ROOM-')) {
-      clean = 'EXP-' + clean;
+    const clean = normalizeRoomCode(newCode);
+    if (!CloudSyncManager.isStrongRoomCode(clean)) {
+      throw new Error('That room code isn\'t right. It looks like EXP-XXXXX-XXXXX-XXXXX-XXXXX.');
     }
     this.syncRoomId = clean;
+    this.roomKey = null;
+    this.roomTopic = null;
+    this._prepareRoom().catch(err => console.warn(err.message));
     localStorage.setItem('expensesnap_room_id', clean);
     this.peerHeartbeats.clear();
 
@@ -199,8 +274,17 @@ class CloudSyncManager {
     this.notifyStatus();
   }
 
-  connect() {
+  async connect() {
     if (!this.enabled) return; // never touch the relay while Sync is off
+    try {
+      if (!this.roomKey) await (this._roomReady || this._prepareRoom());
+    } catch (err) {
+      console.warn('Sync cannot start:', err.message);
+      this.status = 'offline';
+      this.notifyStatus();
+      return;
+    }
+    if (!this.enabled || !this.roomKey) return;
     if (!window.Paho || !window.Paho.MQTT) {
       console.warn('Paho MQTT library not loaded; sync cannot connect.');
       this.status = 'offline';
@@ -248,7 +332,7 @@ class CloudSyncManager {
           this.isConnected = true;
           this.status = 'online';
           
-          const topic = `expensesnap/app_v2/${this.syncRoomId}/#`;
+          const topic = `expensesnap/app_v3/${this.roomTopic}/#`;
           this.mqttClient.subscribe(topic, { qos: 0 });
 
           // Announce presence
@@ -274,18 +358,17 @@ class CloudSyncManager {
     }
   }
 
-  publish(subtopic, data) {
-    if (!this.isConnected || !this.mqttClient) return;
+  // Every message is locked with the room key before it leaves the device
+  async publish(subtopic, data) {
+    if (!this.isConnected || !this.mqttClient || !this.roomKey) return;
+    const client = this.mqttClient;
+    const topic = `expensesnap/app_v3/${this.roomTopic}/${subtopic}`;
     try {
-      const topic = `expensesnap/app_v2/${this.syncRoomId}/${subtopic}`;
-      const payload = JSON.stringify({
-        ...data,
-        senderId: this.deviceId,
-        roomId: this.syncRoomId
-      });
+      const payload = await this._seal({ ...data, senderId: this.deviceId });
+      if (client !== this.mqttClient || !this.isConnected) return;
       const msg = new window.Paho.MQTT.Message(payload);
       msg.destinationName = topic;
-      this.mqttClient.send(msg);
+      client.send(msg);
     } catch (e) {
       console.warn('Publish error:', e);
     }
@@ -324,7 +407,9 @@ class CloudSyncManager {
 
   async _handleIncomingMessage(message) {
     try {
-      const payload = JSON.parse(message.payloadString);
+      // Messages not locked with this room's key are ignored
+      const payload = await this._open(message.payloadString);
+      if (!payload || typeof payload !== 'object') return;
       if (payload.senderId === this.deviceId) return; // Ignore own echoes
 
       // Record heartbeat for this peer

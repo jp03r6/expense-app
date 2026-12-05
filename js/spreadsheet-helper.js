@@ -26,7 +26,7 @@ class SpreadsheetHelper {
     receipts.forEach((r, idx) => {
       const lineNum = idx + 1;
       const date = r.date || '';
-      const notes = (r.notes || '').replace(/[\t\n\r]/g, ' ');
+      const notes = this._safeCell((r.notes || '').replace(/[\t\n\r]/g, ' '));
       const category = this._displayCategory(r).replace(/[\t\n\r]/g, ' ');
       const paymentMethod = this._displayPayment(r).replace(/[\t\n\r]/g, ' ');
       const amount = (parseFloat(r.amount) || 0).toFixed(2);
@@ -124,7 +124,7 @@ class SpreadsheetHelper {
       rows.push([
         idx + 1,
         `"${(r.date || '').replace(/"/g, '""')}"`,
-        `"${(r.notes || '').replace(/"/g, '""')}"`,
+        `"${this._safeCell(r.notes || '').replace(/"/g, '""')}"`,
         `"${this._displayCategory(r).replace(/"/g, '""')}"`,
         `"${this._displayPayment(r).replace(/"/g, '""')}"`,
         (parseFloat(r.amount) || 0).toFixed(2)
@@ -141,6 +141,13 @@ class SpreadsheetHelper {
     link.download = fileName;
     link.click();
     URL.revokeObjectURL(link.href);
+  }
+
+  // Excel and Sheets run text that starts with = + - or @ as a formula when a
+  // CSV or pasted table is opened. A leading apostrophe makes it plain text.
+  _safeCell(text) {
+    const s = String(text || '');
+    return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
   }
 
   _displayCategory(receipt) {

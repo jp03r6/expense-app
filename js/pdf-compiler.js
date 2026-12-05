@@ -665,6 +665,10 @@ class PdfCompiler {
   }
 
   async _dataUrlToBytes(dataUrl) {
+    // Only the photo data saved with the receipt, never a web address
+    if (typeof dataUrl !== 'string' || !/^data:(image\/[a-z0-9.+-]+|application\/pdf);base64,/i.test(dataUrl)) {
+      throw new Error('This receipt has no saved photo data.');
+    }
     const res = await fetch(dataUrl);
     return new Uint8Array(await res.arrayBuffer());
   }

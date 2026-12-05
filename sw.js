@@ -79,11 +79,13 @@ async function networkFirst(request) {
     // instead of trusting a possibly stale copy in the HTTP cache.
     const fresh = await fetch(request, { cache: 'no-cache' });
     if (fresh && fresh.ok && fresh.type === 'basic') {
-      cache.put(request, fresh.clone());
+      // Pages are saved under one plain name, never with the address's
+      // ?query (a sync link's room code must not be kept in the cache).
+      cache.put(request.mode === 'navigate' ? './index.html' : request, fresh.clone());
     }
     return fresh;
   } catch (err) {
-    const cached = await cache.match(request) ||
+    const cached = (request.mode === 'navigate' ? null : await cache.match(request)) ||
       (request.mode === 'navigate' ? await cache.match('./index.html') || await cache.match('./') : null);
     if (cached) return cached;
     throw err;

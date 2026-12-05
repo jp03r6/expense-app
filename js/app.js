@@ -73,6 +73,7 @@ class ExpenseApp {
 
     // 5. Initial Data Load
     await this.refreshAll();
+    if (window.cloudSyncManager._linkProblem) this.showToast(window.cloudSyncManager._linkProblem, 'error');
 
     // 6. Setup Cloud Sync & QR Pairing
     window.cloudSyncManager.onStatusChange((status) => {
@@ -169,13 +170,21 @@ class ExpenseApp {
       run($('btnSignIn'), async () => { say('Signing in…'); await am.signIn(email(), password()); });
     });
     $('btnSignUp').addEventListener('click', () => {
+      // New accounts need a longer password than Firebase's 6-character minimum
+      if (password().length < 8) { say('For a new account, use a password with at least 8 characters.', 'error'); return; }
       run($('btnSignUp'), async () => { say('Creating your account…'); await am.signUp(email(), password()); });
     });
     $('btnResetPassword').addEventListener('click', () => {
       if (!email().trim()) { say('Type your email address above first.', 'error'); return; }
       run($('btnResetPassword'), async () => {
-        await am.resetPassword(email());
-        say('Check your email for a link to set a new password.', 'success');
+        // Same answer whether or not the email has an account, so this
+        // button can't be used to find out who uses ExpenseSnap.
+        try {
+          await am.resetPassword(email());
+        } catch (err) {
+          if (!['auth/user-not-found', 'auth/invalid-credential'].includes(err && err.code)) throw err;
+        }
+        say('If that email has an account, a link to set a new password is on its way.', 'success');
       });
     });
     $('btnSignOut').addEventListener('click', () => run($('btnSignOut'), () => am.signOut()));
@@ -355,9 +364,14 @@ class ExpenseApp {
       }
     } catch (e) {}
 
-    window.cloudSyncManager.setRoomCode(roomCode);
+    try {
+      window.cloudSyncManager.setRoomCode(roomCode);
+    } catch (err) {
+      this.showToast(err.message, 'error');
+      return;
+    }
     this.renderQrCode();
-    this.showToast(`Joined room ${window.cloudSyncManager.syncRoomId}.`, 'success');
+    this.showToast('Paired. This device joined the sync room.', 'success');
   }
 
   _bindEvents() {
@@ -486,11 +500,7 @@ class ExpenseApp {
         this.showToast('Receipt updated', 'success');
       } else {
         // Add new receipt
-        let staged = this.stagedReceiptData;
-        if (staged.noReceipt) {
-          const { noReceipt, ...rest } = staged;
-          staged = { ...rest, ...this._makeNoReceiptImage({ date, amount, merchant: notes || 'Receipt', category }) };
-        }
+        const staged = this.stagedReceiptData;
         const added = await window.store.addReceipt({
           ...staged,
           date,
@@ -638,16 +648,21 @@ class ExpenseApp {
         const newCode = window.cloudSyncManager.generateRoomCode();
         window.cloudSyncManager.setRoomCode(newCode);
         this.renderQrCode();
-        this.showToast('New room generated: ' + newCode, 'info');
+        this.showToast('New room code made. Pair your other devices again.', 'info');
       });
     }
 
     document.getElementById('btnJoinRoom').addEventListener('click', () => {
       const code = document.getElementById('inputJoinRoom').value.trim();
       if (code) {
-        window.cloudSyncManager.setRoomCode(code);
+        try {
+          window.cloudSyncManager.setRoomCode(code);
+        } catch (err) {
+          this.showToast(err.message, 'error');
+          return;
+        }
         this.renderQrCode();
-        this.showToast(`Joined sync room ${window.cloudSyncManager.syncRoomId}!`, 'success');
+        this.showToast('Paired. This device joined the sync room.', 'success');
       }
     });
 
@@ -867,45 +882,6 @@ class ExpenseApp {
     document.getElementById('dropzone').style.display = 'none';
 
     this.openModal('modalAddReceipt');
-  }
-
-  // "No receipt": the same form, but saving does not need a photo. A simple
-  // "No receipt" page image is made at save time so the PDF, thumbnails and
-  // exports work exactly like any other receipt.
-  openNoReceiptForm() {
-    this.openAddModal();
-    this.stagedReceiptData = { type: 'image', noReceipt: true, fileName: 'No receipt', mimeType: 'image/png' };
-    document.getElementById('modalReceiptTitle').textContent = 'Add expense without a receipt';
-    document.getElementById('dropzone').style.display = 'none';
-    document.getElementById('uploadPreviewSection').style.display = 'none';
-  }
-
-  _makeNoReceiptImage({ date, amount, merchant, category }) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 850;
-    canvas.height = 1100;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = '#94a3b8';
-    ctx.lineWidth = 4;
-    ctx.setLineDash([18, 12]);
-    ctx.strokeRect(60, 60, canvas.width - 120, canvas.height - 120);
-    ctx.setLineDash([]);
-    ctx.fillStyle = '#0f172a';
-    ctx.textAlign = 'center';
-    ctx.font = 'bold 64px sans-serif';
-    ctx.fillText('No receipt', canvas.width / 2, 380);
-    ctx.font = '40px sans-serif';
-    ctx.fillStyle = '#334155';
-    const lines = [merchant, date ? this._prettyDate(date) : '', category, `$${(amount || 0).toFixed(2)}`];
-    lines.filter(Boolean).forEach((line, i) => ctx.fillText(line, canvas.width / 2, 500 + i * 70));
-    const dataUrl = canvas.toDataURL('image/png');
-    const thumb = document.createElement('canvas');
-    thumb.width = 170;
-    thumb.height = 220;
-    thumb.getContext('2d').drawImage(canvas, 0, 0, thumb.width, thumb.height);
-    return { dataUrl, thumbnailDataUrl: thumb.toDataURL('image/png') };
   }
 
   // ---------- Phone home (quick capture) ----------
@@ -1317,12 +1293,12 @@ class ExpenseApp {
         </div>
         <div class="receipt-thumb-wrapper" title="Click to inspect receipt">
           <span class="receipt-type-badge ${typeBadgeClass}">${typeLabel}</span>
-          <img class="receipt-thumb" src="${r.thumbnailDataUrl || r.dataUrl}" alt="${this._escape(this._receiptLabel(r))}">
+          <img class="receipt-thumb" src="${this._safeImg(r.thumbnailDataUrl || r.dataUrl)}" alt="${this._escape(this._receiptLabel(r))}">
         </div>
         <div class="receipt-card-body">
           <div class="receipt-merchant">${this._escape(this._receiptLabel(r))}</div>
           <div class="receipt-meta">
-            <span>📅 ${r.date || 'No Date'}</span>
+            <span>${this._escape(r.date || 'No date')}</span>
             <span class="receipt-amount">$${(parseFloat(r.amount) || 0).toFixed(2)}</span>
           </div>
         </div>
@@ -1524,7 +1500,7 @@ class ExpenseApp {
         const meta = [this._shortDate(r.date), labels.displayCategory(r.category)];
         if (r.type === 'pdf') meta.push('PDF');
         return `<button type="button" class="mt-row" data-id="${this._escape(String(r.id))}" aria-label="${this._escape(`${label}, ${this._money(r.amount)}, ${this._shortDate(r.date)}`)}">` +
-          `<img class="mt-thumb" src="${r.thumbnailDataUrl || r.dataUrl || ''}" alt="" loading="lazy">` +
+          `<img class="mt-thumb" src="${this._safeImg(r.thumbnailDataUrl || r.dataUrl)}" alt="" loading="lazy">` +
           `<span class="mt-row-t"><b>${this._escape(label)}</b><small>${this._escape(meta.join(' · '))}</small></span>` +
           `<span class="mt-money">${this._money(r.amount)}</span></button>`;
       }).join('');
@@ -1606,7 +1582,7 @@ class ExpenseApp {
       const label = this._receiptLabel(r);
       const meta = [labels.displayCategory(r.category), labels.displayPayment(r.paymentMethod)];
       return `<button type="button" class="mt-row" data-id="${this._escape(String(r.id))}" aria-label="${this._escape(`Edit ${label}, ${this._money(r.amount)}`)}">` +
-        `<span class="mt-date" aria-hidden="true"><span class="m" style="display:block">${m}</span><span class="d" style="display:block">${d || '–'}</span></span>` +
+        `<span class="mt-date" aria-hidden="true"><span class="m" style="display:block">${this._escape(m)}</span><span class="d" style="display:block">${this._escape(d || '–')}</span></span>` +
         `<span class="mt-row-t"><b>${this._escape(label)}</b><small>${this._escape(meta.join(' · '))}</small></span>` +
         `<span class="mt-money">${this._money(r.amount)}</span></button>`;
     }).join('');
@@ -1649,10 +1625,10 @@ class ExpenseApp {
       tr.innerHTML = `
         <td style="font-weight: 700; color: var(--primary); text-align: center;">${idx + 1}</td>
         <td>
-          <img class="table-thumb" src="${r.thumbnailDataUrl || r.dataUrl}" alt="Thumb" title="Click to view">
+          <img class="table-thumb" src="${this._safeImg(r.thumbnailDataUrl || r.dataUrl)}" alt="Thumb" title="Click to view">
         </td>
         <td>
-          <input type="date" class="table-input" value="${r.date || ''}" data-field="date">
+          <input type="date" class="table-input" value="${this._escape(r.date || '')}" data-field="date">
         </td>
         <td>
           <select class="table-input cat-select cat-${catSlug}" data-field="category">
@@ -1822,7 +1798,7 @@ class ExpenseApp {
       const arrayBuffer = await blob.arrayBuffer();
       if (requestId !== this.previewRequestId) return;
 
-      this.previewPdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      this.previewPdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise;
       if (requestId !== this.previewRequestId) return;
 
       this.previewTotalPages = this.previewPdfDoc.numPages;
@@ -2359,9 +2335,19 @@ class ExpenseApp {
     return parts.join('');
   }
 
+  // Makes any value safe to put inside HTML text or a quoted attribute.
   _escape(str) {
-    if (!str) return '';
-    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    if (str === null || str === undefined) return '';
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  // Only our own photo data (data:image/... or blob:) may be used as a
+  // picture address. Anything else (for example a crafted value from a
+  // backup file or the sync relay) shows no picture instead.
+  _safeImg(src) {
+    const s = typeof src === 'string' ? src : '';
+    return /^(data:image\/[a-z0-9.+-]+;base64,|blob:)/i.test(s) ? this._escape(s) : '';
   }
 }
 

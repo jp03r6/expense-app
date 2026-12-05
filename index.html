@@ -15,14 +15,7 @@
   <link rel="apple-touch-icon" href="icons/icon.svg">
   
   <link rel="stylesheet" href="css/app.css?v=24">
-  <script>
-    // Phones (narrow or touch screen) open on the quick-capture home screen.
-    // Decided before the first paint so the full app never flashes first.
-    // Same rule as app.js PHONE_QUERY.
-    if (window.matchMedia && window.matchMedia('(max-width: 768px), (pointer: coarse)').matches) {
-      document.documentElement.classList.add('is-phone', 'show-home');
-    }
-  </script>
+  <script src="js/boot.js?v=24"></script>
 
   <!-- Self-contained Vendor Libraries -->
   <script src="vendor/pdf-lib.min.js"></script>
