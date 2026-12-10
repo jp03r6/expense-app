@@ -16,7 +16,15 @@
       "README.md",
       "firestore.rules",
       "firestore.indexes.json",
-      "**/*.log"
+      "**/*.log",
+      "**/*.xlsx",
+      "**/*.csv",
+      "**/*.pdf",
+      "**/*backup*.json",
+      "**/*Backup*.json",
+      "**/*.zip",
+      "**/*.bat",
+      "**/*.py"
     ],
     "headers": [
       {
