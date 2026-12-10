@@ -9,7 +9,11 @@ rules_version = '2';
 // - a receipt or report's id must match its document name
 // - text fields must be text and not too long; money and dates are numbers
 // - photo/PDF data may only go in the chunks, each piece at most 700,000
-//   characters, named like dataUrl_0 ... rawArrayBuffer_13
+//   characters, named like dataUrl_0 ... rawArrayBuffer_13. At most 32 pieces
+//   (numbers 0 to 31) per file, and a receipt's fileParts counts are 0 to 32.
+//   The app itself never needs more than 14 per file (its 9 MB cap).
+// - a report's pdfSettings may have at most 20 settings; layout is short text
+//   and addCover is true/false
 // Anything not matched below is denied.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -26,6 +30,11 @@ service cloud.firestore {
     function optBool(d, k) {
       return !(k in d) || d[k] is bool;
     }
+    // A count of saved file pieces: a whole number from 0 to 32.
+    // (The app caps one save at 9 MB, which is at most 14 pieces per file.)
+    function optPieces(m, k) {
+      return !(k in m) || (m[k] is number && m[k] >= 0 && m[k] <= 32);
+    }
 
     function validReport(id) {
       let d = request.resource.data;
@@ -38,7 +47,10 @@ service cloud.firestore {
         && optNumber(d, 'createdAt')
         && optNumber(d, 'updatedAt')
         && (!('receiptOrder' in d) || (d.receiptOrder is list && d.receiptOrder.size() <= 5000))
-        && (!('pdfSettings' in d) || d.pdfSettings is map);
+        && (!('pdfSettings' in d) || (d.pdfSettings is map
+            && d.pdfSettings.keys().size() <= 20
+            && optString(d.pdfSettings, 'layout', 20)
+            && optBool(d.pdfSettings, 'addCover')));
     }
 
     function validReceipt(id) {
@@ -65,7 +77,10 @@ service cloud.firestore {
         && optNumber(d, 'updatedAt')
         && optBool(d, 'enhanceContrast')
         && (!('fileParts' in d) || (d.fileParts is map
-            && d.fileParts.keys().hasOnly(['dataUrl', 'thumbnailDataUrl', 'rawArrayBuffer'])));
+            && d.fileParts.keys().hasOnly(['dataUrl', 'thumbnailDataUrl', 'rawArrayBuffer'])
+            && optPieces(d.fileParts, 'dataUrl')
+            && optPieces(d.fileParts, 'thumbnailDataUrl')
+            && optPieces(d.fileParts, 'rawArrayBuffer')));
     }
 
     function validChunk(chunkId) {
@@ -73,7 +88,7 @@ service cloud.firestore {
       return d.keys().hasOnly(['d'])
         && d.d is string
         && d.d.size() <= 700000
-        && chunkId.matches('^(dataUrl|thumbnailDataUrl|rawArrayBuffer)_[0-9]{1,2}$');
+        && chunkId.matches('^(dataUrl|thumbnailDataUrl|rawArrayBuffer)_([0-9]|[12][0-9]|3[01])$');
     }
 
     match /users/{uid}/reports/{reportId} {

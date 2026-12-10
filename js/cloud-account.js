@@ -91,7 +91,7 @@
     'auth/missing-email': 'Type your email address first.',
     'auth/missing-password': 'Type your password.',
     'auth/email-already-in-use': 'That email already has an account. Use Sign in instead.',
-    'auth/weak-password': 'Use a password with at least 6 characters.',
+    'auth/weak-password': 'Use a password with at least 8 characters.',
     'auth/too-many-requests': 'Too many tries. Wait a few minutes and try again.',
     'auth/network-request-failed': 'No internet connection. Try again when you\'re online.',
     'auth/operation-not-allowed': 'Email sign-in isn\'t turned on yet in the Firebase console.',
@@ -169,7 +169,13 @@
             ? { apiKey: 'demo-key', authDomain: 'localhost', projectId: 'demo-expensesnap', appId: 'demo-app' }
             : FIREBASE_WEB_CONFIG;
           const app = appMod.initializeApp(config);
-          const auth = authMod.getAuth(app);
+          // initializeAuth with no popup/redirect helper, because we only use email and password.
+          // getAuth() adds that helper, and on phones and Safari it loads Google's apis.google.com
+          // script and a hidden frame at start-up, which the Content-Security-Policy blocks.
+          // Same three places to remember the sign-in as getAuth() uses, so people stay signed in.
+          const auth = authMod.initializeAuth(app, {
+            persistence: [authMod.indexedDBLocalPersistence, authMod.browserLocalPersistence, authMod.browserSessionPersistence]
+          });
           let db;
           try {
             db = fsMod.initializeFirestore(app, {
