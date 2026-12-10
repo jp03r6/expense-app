@@ -4225,3 +4225,31 @@ html.show-sign-in body {
   .sign-in-page .sign-in-submit:hover,
   .sign-in-page .sign-in-submit:active { transform: none; }
 }
+
+
+/* ---------------------------------------------------------------------------
+   Classes that replace former style="..." attributes. The Content-Security-
+   Policy no longer allows inline styles, so layout lives here, not in markup.
+   Placed last so they win over earlier rules, as the inline styles used to.
+   --------------------------------------------------------------------------- */
+.u-hide { display: none; }
+.u-pointer { cursor: pointer; }
+.u-row-8 { display: flex; gap: 8px; }
+.u-row-8.u-row-center { justify-content: center; }
+.col-50 { width: 50px; }
+.col-60 { width: 60px; }
+.col-120 { width: 120px; }
+.col-140 { width: 140px; }
+.col-160 { width: 160px; }
+.col-180 { width: 180px; }
+/* Shown or hidden by app.js with element.style.display (that still works under the CSP) */
+#emptyReceipts { display: none; }
+#uploadPreviewSection { display: none; flex-direction: column; gap: 10px; }
+.settings-column { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.modal-card.modal-card-800 { max-width: 800px; }
+.modal-card.modal-card-440 { max-width: 440px; }
+.modal-body.modal-body-scan { align-items: center; padding: 20px; }
+.card-sub.card-sub-scan { text-align: center; margin-top: 14px; }
+.mt-date .m, .mt-date .d { display: block; }
+.ledger-table td.ledger-empty { text-align: center; color: var(--text-muted); padding: 30px; }
+.ledger-table td.td-index { font-weight: 700; color: var(--primary); text-align: center; }

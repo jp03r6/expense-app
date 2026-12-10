@@ -1568,8 +1568,10 @@ class ExpenseApp {
     const max = cats.length ? cats[0][1] : 0;
     document.getElementById('mLedBars').innerHTML = cats.map(([c, amt]) => {
       const pct = max > 0 ? Math.max(2, Math.round((amt / max) * 100)) : 0;
-      return `<span>${this._escape(c)}</span><span class="bar" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="amt">${this._money(amt)}</span>`;
+      return `<span>${this._escape(c)}</span><span class="bar" aria-hidden="true"><i data-w="${pct}"></i></span><span class="amt">${this._money(amt)}</span>`;
     }).join('');
+    // Bar widths are set with the style API: a style="" attribute in markup is blocked by the CSP.
+    document.querySelectorAll('#mLedBars i[data-w]').forEach(bar => { bar.style.width = bar.dataset.w + '%'; });
 
     const empty = document.getElementById('mLedEmpty');
     document.getElementById('mLedRowsWrap').hidden = rows.length === 0;
@@ -1591,7 +1593,7 @@ class ExpenseApp {
       const label = this._receiptLabel(r);
       const meta = [labels.displayCategory(r.category), labels.displayPayment(r.paymentMethod)];
       return `<button type="button" class="mt-row" data-id="${this._escape(String(r.id))}" aria-label="${this._escape(`Edit ${label}, ${this._money(r.amount)}`)}">` +
-        `<span class="mt-date" aria-hidden="true"><span class="m" style="display:block">${this._escape(m)}</span><span class="d" style="display:block">${this._escape(d || '–')}</span></span>` +
+        `<span class="mt-date" aria-hidden="true"><span class="m">${this._escape(m)}</span><span class="d">${this._escape(d || '–')}</span></span>` +
         `<span class="mt-row-t"><b>${this._escape(label)}</b><small>${this._escape(meta.join(' · '))}</small></span>` +
         `<span class="mt-money">${this._money(r.amount)}</span></button>`;
     }).join('');
@@ -1617,7 +1619,7 @@ class ExpenseApp {
         : `No receipts dated ${this._escape(range.label)}. Pick another range above.`;
       tbody.innerHTML = `
         <tr>
-          <td colspan="8" class="ledger-empty" style="text-align: center; color: var(--text-muted); padding: 30px;">
+          <td colspan="8" class="ledger-empty">
             ${msg}
           </td>
         </tr>
@@ -1630,7 +1632,7 @@ class ExpenseApp {
       const catSlug = this._categorySlug(r.category);
       tr.className = `cat-${catSlug}`;
       tr.innerHTML = `
-        <td style="font-weight: 700; color: var(--primary); text-align: center;">${idx + 1}</td>
+        <td class="td-index">${idx + 1}</td>
         <td>
           <img class="table-thumb" src="${this._safeImg(r.thumbnailDataUrl || r.dataUrl)}" alt="Thumb" title="Click to view">
         </td>
