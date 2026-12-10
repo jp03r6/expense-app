@@ -9,8 +9,8 @@
 // - When a new version of this file installs, it takes over right away,
 //   deletes the old saved copies, and reloads any open ExpenseSnap tabs once
 //   so old code never runs against the new page.
-const APP_VERSION = '27';
-const CACHE_NAME = 'expensesnap-v27';
+const APP_VERSION = '28';
+const CACHE_NAME = 'expensesnap-v28';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -18,6 +18,7 @@ const ASSETS_TO_CACHE = [
   './icons/icon.svg',
   `./css/app.css?v=${APP_VERSION}`,
   `./js/boot.js?v=${APP_VERSION}`,
+  `./js/pdfjs-loader.js?v=${APP_VERSION}`,
   `./js/store.js?v=${APP_VERSION}`,
   `./js/receipt-manager.js?v=${APP_VERSION}`,
   `./js/pdf-compiler.js?v=${APP_VERSION}`,
@@ -26,8 +27,8 @@ const ASSETS_TO_CACHE = [
   `./js/cloud-account.js?v=${APP_VERSION}`,
   `./js/app.js?v=${APP_VERSION}`,
   './vendor/pdf-lib.min.js',
-  './vendor/pdf.min.js',
-  './vendor/pdf.worker.min.js',
+  './vendor/pdfjs/pdf.min.js',
+  './vendor/pdfjs/pdf.worker.min.js',
   './vendor/xlsx.full.min.js',
   './vendor/qrcode.min.js',
   './vendor/jsqr.min.js',
