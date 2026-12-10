@@ -58,6 +58,7 @@ Sign-in on any other address will fail. A Firebase Hosting preview channel URL m
 │   ├── store.js               # On-device database
 │   ├── cloud-account.js       # Email sign-in and cloud copy
 │   ├── firebase-config.js     # Optional device-to-device Sync (not in the UI)
+│   ├── pdfjs-loader.js        # Loads PDF.js (an ES module) and sets window.pdfjsLib
 │   ├── receipt-manager.js
 │   ├── pdf-compiler.js
 │   └── spreadsheet-helper.js

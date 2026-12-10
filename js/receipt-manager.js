@@ -4,10 +4,7 @@
 
 class ReceiptManager {
   constructor() {
-    // Configure PDF.js worker
-    if (window.pdfjsLib) {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.js';
-    }
+    // PDF.js and its worker are set up by js/pdfjs-loader.js (a module script)
   }
 
   /**
