@@ -17,3 +17,6 @@ Thumbs.db
 # Firebase CLI / emulator files
 .firebase/
 *-debug.log
+
+# verify-expensesnap: installed Playwright
+.cursor/skills/verify-expensesnap/scripts/node_modules/
