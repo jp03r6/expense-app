@@ -1,0 +1,117 @@
+/* ledger.css - Ledger screen (spreadsheet view). Part of css/app.css, split by screen. Order of the files in index.html matters. */
+/* View 2: Spreadsheet Ledger */
+.ledger-container {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.ledger-toolbar {
+  padding: 16px 20px;
+  background: var(--bg-muted);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ledger-stats {
+  display: flex;
+  gap: 20px;
+}
+.stat-box {
+  display: flex;
+  flex-direction: column;
+}
+.stat-label {
+  font-size: var(--font-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.stat-value {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  letter-spacing: var(--letter-tight);
+  color: var(--text-main);
+}
+.stat-value.highlight,
+#ledgerTotal {
+  color: var(--color-amount);
+  font-size: 1.375rem;
+}
+
+.table-responsive {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ledger-table {
+  width: 100%;
+  min-width: 860px; /* Keep columns readable; the wrapper scrolls on small screens */
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.ledger-table th {
+  background: var(--bg-muted);
+  padding: 12px 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.ledger-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.ledger-table tr:hover {
+  background: var(--bg-hover);
+}
+
+.table-input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 0.875rem;
+}
+.table-input:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-input);
+}
+.table-input:focus {
+  border-color: var(--primary);
+  background: var(--bg-input);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+.table-amount {
+  font-weight: 700;
+  color: var(--color-amount);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.table-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background: #1c1613;
+  cursor: pointer;
+  border: 1px solid var(--border);
+}

@@ -56,7 +56,9 @@ class SpreadsheetHelper {
   /**
    * Export receipts as a Microsoft Excel (.xlsx) file
    */
-  exportToExcel(report, receipts) {
+  async exportToExcel(report, receipts) {
+    // SheetJS is loaded on first use (see js/vendor-loader.js)
+    if (!window.XLSX && window.loadXlsx) await window.loadXlsx();
     if (!window.XLSX) {
       throw new Error('XLSX library not loaded.');
     }

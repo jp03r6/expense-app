@@ -14,15 +14,25 @@
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
   <link rel="apple-touch-icon" href="icons/icon.svg">
   
-  <link rel="stylesheet" href="css/app.css?v=28">
-  <script src="js/boot.js?v=28"></script>
+  <link rel="stylesheet" href="css/base.css?v=29">
+  <link rel="stylesheet" href="css/receipts.css?v=29">
+  <link rel="stylesheet" href="css/ledger.css?v=29">
+  <link rel="stylesheet" href="css/pdf-report.css?v=29">
+  <link rel="stylesheet" href="css/settings-sync.css?v=29">
+  <link rel="stylesheet" href="css/date-range.css?v=29">
+  <link rel="stylesheet" href="css/modals.css?v=29">
+  <link rel="stylesheet" href="css/responsive.css?v=29">
+  <link rel="stylesheet" href="css/dark-mode.css?v=29">
+  <link rel="stylesheet" href="css/sync-qr.css?v=29">
+  <link rel="stylesheet" href="css/phone-home.css?v=29">
+  <link rel="stylesheet" href="css/phone-tabs.css?v=29">
+  <link rel="stylesheet" href="css/theme.css?v=29">
+  <script src="js/boot.js?v=29"></script>
 
-  <!-- Self-contained Vendor Libraries -->
-  <script src="vendor/pdf-lib.min.js"></script>
-  <script type="module" src="js/pdfjs-loader.js?v=28"></script>
-  <script src="vendor/xlsx.full.min.js"></script>
-  <script src="vendor/qrcode.min.js"></script>
-  <script src="vendor/jsqr.min.js"></script>
+  <script type="module" src="js/pdfjs-loader.js?v=29"></script>
+  <!-- vendor/pdf-lib.min.js, xlsx.full.min.js, qrcode.min.js and jsqr.min.js are
+       loaded only when first needed (see js/vendor-loader.js), so the sign-in page appears sooner -->
+  <script src="js/vendor-loader.js?v=29"></script>
   <!-- vendor/mqttws31.min.js (sync) is loaded only when Sync is turned on -->
 </head>
 <body>
@@ -856,12 +866,18 @@
   <div id="toastContainer" class="toast-container"></div>
 
   <!-- Application Logic Modules -->
-  <script src="js/store.js?v=28"></script>
-  <script src="js/receipt-manager.js?v=28"></script>
-  <script src="js/pdf-compiler.js?v=28"></script>
-  <script src="js/spreadsheet-helper.js?v=28"></script>
-  <script src="js/firebase-config.js?v=28"></script>
-  <script src="js/cloud-account.js?v=28"></script>
-  <script src="js/app.js?v=28"></script>
+  <script src="js/store.js?v=29"></script>
+  <script src="js/receipt-manager.js?v=29"></script>
+  <script src="js/pdf-compiler.js?v=29"></script>
+  <script src="js/spreadsheet-helper.js?v=29"></script>
+  <script src="js/firebase-config.js?v=29"></script>
+  <script src="js/cloud-account.js?v=29"></script>
+  <script src="js/app.js?v=29"></script>
+  <script src="js/app-account.js?v=29"></script>
+  <script src="js/app-sync.js?v=29"></script>
+  <script src="js/app-phone.js?v=29"></script>
+  <script src="js/app-receipts.js?v=29"></script>
+  <script src="js/app-ledger.js?v=29"></script>
+  <script src="js/app-pdf-report.js?v=29"></script>
 </body>
 </html>

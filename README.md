@@ -51,10 +51,30 @@ Sign-in on any other address will fail. A Firebase Hosting preview channel URL m
 ├── server.py / start.bat      # Local server
 ├── firebase.json              # Hosting and security headers
 ├── firestore.rules            # Per-account data rules
-├── css/app.css
+├── css/                       # Styles, split by screen (loaded in this order, theme.css last)
+│   ├── base.css               # Tokens, buttons, header, layout, tabs
+│   ├── receipts.css           # Receipts screen
+│   ├── ledger.css             # Ledger screen
+│   ├── pdf-report.css         # PDF report screen
+│   ├── settings-sync.css      # Settings and Sync card
+│   ├── date-range.css         # Date range picker (Ledger and PDF)
+│   ├── modals.css             # Modals, upload, toasts, navigation
+│   ├── responsive.css         # Phones and small tablets
+│   ├── dark-mode.css          # Dark mode
+│   ├── sync-qr.css            # QR code and scanner
+│   ├── phone-home.css         # Phone home screen
+│   ├── phone-tabs.css         # Phone tabs, sheets, sign-in panel
+│   └── theme.css              # Julio style layer (must stay last)
 ├── js/
 │   ├── boot.js                # First-paint classes (phone home, sign-in, theme)
-│   ├── app.js                 # UI
+│   ├── vendor-loader.js       # Loads pdf-lib, Excel, QR libraries only when needed
+│   ├── app.js                 # UI core: startup, theme, events, tabs, modals, backup, helpers
+│   ├── app-account.js         # Account panel
+│   ├── app-sync.js            # Sync screen and QR scanner
+│   ├── app-phone.js           # Phone home, phone tabs, phone Settings
+│   ├── app-receipts.js        # Receipts screen
+│   ├── app-ledger.js          # Ledger screen
+│   ├── app-pdf-report.js      # PDF report screen
 │   ├── store.js               # On-device database
 │   ├── cloud-account.js       # Email sign-in and cloud copy
 │   ├── firebase-config.js     # Optional device-to-device Sync (not in the UI)
@@ -65,3 +85,18 @@ Sign-in on any other address will fail. A Firebase Hosting preview channel URL m
 ├── icons/icon.svg
 └── vendor/                    # PDF, Excel, fonts, and QR libraries
 ```
+
+## How the code is organized
+
+`js/app.js` holds the `ExpenseApp` class with the shared pieces. The screen files
+(`js/app-*.js`) add that screen's methods to the same class with
+`Object.assign(ExpenseApp.prototype, { ... })`. They must load after `js/app.js`,
+which is the order in `index.html`. A method in any of these files can call
+`this.otherMethod()` exactly as before.
+
+The CSS files are `css/app.css` cut into pieces, in the same order. Later files
+override earlier ones, so keep the order of the `<link>` tags in `index.html`,
+with `theme.css` last.
+
+When you add a file, also add it to `ASSETS_TO_CACHE` in `sw.js` and bump
+`APP_VERSION` there and the `?v=` numbers in `index.html`.
