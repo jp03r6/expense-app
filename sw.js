@@ -10,22 +10,26 @@
 //   deletes the old saved copies, and reloads any open ExpenseSnap tabs once
 //   so old code never runs against the new page.
 const APP_VERSION = '29';
-const CACHE_NAME = 'expensesnap-v29';
+const CACHE_NAME = 'expensesnap-v30';
 // Tab and home-screen icons now have a solid light background (Dec 22, 2026).
 // Changing this file makes installed apps save the new icons.
 // Tab icon lines are now dark, and the gaps in the dial and the small
 // rectangle stay open. The 16 px tab icon is removed; browsers scale the
 // 32 px icon instead (Dec 22, 2026).
+// Tab and home-screen icon files renamed to *-camera.png so phones and
+// browsers fetch them instead of reusing a saved copy. The saved-copy name
+// moves to expensesnap-v30 so the old saved icons are deleted. Settings
+// shows v29, the released app version (Dec 22, 2026).
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-  './icons/favicon-32.png',
-  './icons/apple-touch-icon.png',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-192-maskable.png',
-  './icons/icon-512-maskable.png',
+  './icons/favicon-32-camera.png',
+  './icons/apple-touch-icon-camera.png',
+  './icons/icon-192-camera.png',
+  './icons/icon-512-camera.png',
+  './icons/icon-192-maskable-camera.png',
+  './icons/icon-512-maskable-camera.png',
   './images/logo-full.webp',
   './images/logo-full-dark.webp',
   './images/logo-camera.webp',
