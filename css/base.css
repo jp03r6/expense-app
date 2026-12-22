@@ -1,0 +1,559 @@
+/* base.css - Design tokens, base styles, buttons, header, layout and tabs. Part of css/app.css, split by screen. Order of the files in index.html matters. */
+/* ==========================================================================
+   ExpenseSnap - Professional styles for work expense reports
+   Optimized for iOS (Safari), Android (Chrome), and Windows (Desktop)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Color and type tokens (Julio's style: warm paper, near-black ink, one
+   burnt-orange accent used only for attention, Figtree type).
+   Change the values below to restyle the whole app. The old indigo names
+   (--primary etc.) are kept so every rule still resolves; they now hold the
+   new colors. --paper (#f4efea) matches theme_color in index.html and
+   manifest.json.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Primary — the main brand indigo used for buttons, links, and highlights */
+  --primary: #1f1814;
+  /* Primary hover — a slightly darker indigo for hover and pressed buttons */
+  --primary-hover: #3a2f29;
+  /* Primary light — a very pale indigo wash for selected tabs and tinted chips */
+  --primary-light: #f4efea;
+  /* Primary dark — a deep indigo for text that sits on the pale wash (AA contrast) */
+  --primary-dark: #1c1613;
+  /* Accent — a restrained teal, used sparingly (for example the brand-icon sheen) */
+  --accent: #d9551f;
+  /* Color on primary — text and icons that sit on the solid indigo button */
+  --color-on-primary: #ffffff;
+
+  /* Success — a dark green for “done” or export actions; white text stays readable */
+  --success: #1f1814;
+  /* Success hover — a bit darker than success, for hover on those buttons */
+  --success-hover: #3a2f29;
+  /* Success light — a pale green background for “synced” badges */
+  --success-light: #f4efea;
+  /* Amount — the green used for money totals so they read clearly as currency */
+  --color-amount: #1c1613;
+
+  /* Warning — a brown-amber for caution text that still meets contrast on white */
+  --warning: #a8401a;
+  /* Danger — a deep red for delete / error text */
+  --danger: #b3261e;
+  /* Danger hover — a darker red for hover on danger controls */
+  --danger-hover: #8c1d17;
+  /* Danger light — a pale pink background behind danger buttons */
+  --danger-light: #fdf1ef;
+  /* Danger border — the outline on those pale danger buttons */
+  --danger-border: #f0c8c3;
+
+  /* Page background — a clearly indigo-tinted gray so white cards pop at a glance */
+  --bg-main: #f4efea;
+  /* Card background — clean white surfaces (cards, header, dialogs) */
+  --bg-card: #ffffff;
+  /* Muted surface — slightly shaded areas such as card headers and toolbars */
+  --bg-muted: #f8f5f1;
+  /* Hover surface — a touch darker than muted, for hover on rows and secondary buttons */
+  --bg-hover: #f2ece6;
+  /* Input background — fields and the report dropdown */
+  --bg-input: #ffffff;
+  /* Header background (legacy alias; the visible bar uses --header-band) */
+  --bg-header: var(--header-band);
+  /* Sidebar (unused on this layout, kept so older rules still resolve) */
+  --bg-sidebar: #ffffff;
+
+  /* Header band — rich indigo. Ends at #1f1814 rather than the brighter
+     #3a2f29 so white text stays WCAG AA (white on #3a2f29 is just under 4.5:1). */
+  --header-band: #ffffff;
+  /* Header foreground — white text and icons on the indigo band */
+  --header-fg: #1c1613;
+  /* Header muted — slightly soft white for secondary header labels */
+  --header-fg-muted: #655b54;
+  /* Header controls — white chips with a thin line on the white header */
+  --header-control-bg: #ffffff;
+  --header-control-border: #e4dcd4;
+  --header-control-hover: #f2ece6;
+
+  /* Primary button fill — solid near-black pill */
+  --btn-primary-bg: #1f1814;
+  --btn-primary-bg-hover: #3a2f29;
+
+  /* Category badges — muted backgrounds, darker text (all AA), plus an accent strip.
+     Canonical categories are Meals, Transportation, Lodging, and Office Supplies.
+     Meals keeps the old --cat-meals-* colors; Lodging keeps --cat-lodging-*.
+     --cat-other-* is reserved for leftover stored values that do not map
+     (for example old “Client Meeting” or “Other” receipts). The unused
+     --cat-client-* tokens were removed. */
+  --cat-transport-bg: #f4efea;
+  --cat-transport-fg: #4a3f38;
+  --cat-transport-accent: #d9cfc6;
+  --cat-meals-bg: #f4efea;
+  --cat-meals-fg: #4a3f38;
+  --cat-meals-accent: #d9cfc6;
+  --cat-lodging-bg: #f4efea;
+  --cat-lodging-fg: #4a3f38;
+  --cat-lodging-accent: #d9cfc6;
+  --cat-office-bg: #f4efea;
+  --cat-office-fg: #4a3f38;
+  --cat-office-accent: #d9cfc6;
+  --cat-other-bg: #f4efea;
+  --cat-other-fg: #4a3f38;
+  --cat-other-accent: #d9cfc6;
+
+  /* PDF layout picker cards — selected state uses the primary indigo wash */
+  --layout-card-bg: var(--bg-card);
+  --layout-card-border: var(--border);
+  --layout-card-hover-bg: var(--bg-hover);
+  --layout-card-selected-bg: #f8f5f1;
+  --layout-card-selected-border: #1f1814;
+  /* Diagram ink/fill for the little page thumbnails on each layout card */
+  --layout-diagram-ink: #655b54;
+  --layout-diagram-page: #ffffff;
+  --layout-diagram-slot: #eee8e2;
+
+  /* Border — default hairline around cards and inputs */
+  --border: #eee8e2;
+  /* Border strong — a slightly darker line for hover and emphasis */
+  --border-strong: #d9cfc6;
+  /* Border focus — the ring color when a control is focused from the keyboard */
+  --border-focus: #d9551f;
+
+  /* Text main — near-black body copy */
+  --text-main: #1c1613;
+  /* Text muted — secondary labels; dark enough for WCAG AA on the page background */
+  --text-muted: #655b54;
+  /* Text light — placeholders and decorative icons, not long body text */
+  --text-light: #6f655d;
+
+  /* Type scale — a small set of sizes so headings, body, and captions stay consistent */
+  --font-sans: "Figtree", system-ui, "Segoe UI", Arial, sans-serif;
+  --font-xs: 0.75rem;
+  --font-sm: 0.8125rem;
+  --font-md: 0.875rem;
+  --font-base: 0.9375rem;
+  --font-lg: 1.0625rem;
+  --font-xl: 1.25rem;
+  --font-2xl: 1.5rem;
+  --font-amount: 1.25rem;
+  --line-height: 1.55;
+  --letter-tight: -0.01em;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(70, 45, 25, 0.05);
+  --shadow-md: 0 1px 2px rgba(70, 45, 25, 0.05), 0 12px 32px rgba(70, 45, 25, 0.08);
+  --shadow-lg: 0 2px 4px rgba(70, 45, 25, 0.05), 0 16px 40px rgba(70, 45, 25, 0.10);
+  --shadow-xl: 0 4px 8px rgba(70, 45, 25, 0.06), 0 24px 56px rgba(70, 45, 25, 0.14);
+
+  --header-height: 64px;
+  --nav-height: 60px;
+  --motion: 0.15s ease;
+  --press-scale: 0.98;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-base);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: var(--line-height);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base button and touch target styling */
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 500;
+  transition: background-color var(--motion), color var(--motion), border-color var(--motion), box-shadow var(--motion), transform 0.12s ease;
+  touch-action: manipulation;
+}
+
+.btn {
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-base);
+  min-height: 44px; /* Accessible mobile touch target */
+}
+
+.btn:active,
+.btn-icon:active,
+.fab-btn:active {
+  transform: scale(var(--press-scale));
+}
+
+.btn:focus-visible,
+.btn-icon:focus-visible,
+.tab-btn:focus-visible,
+.mobile-nav-item:focus-visible,
+.form-input:focus-visible,
+.table-input:focus-visible,
+.report-select:focus-visible,
+.layout-card:focus-visible,
+.sync-badge:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--color-on-primary);
+  box-shadow: 0 2px 8px rgb(31 24 20 / 0.38), inset 0 1px 0 rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(31 24 20 / 0.35);
+}
+.btn-primary:hover {
+  background: var(--btn-primary-bg-hover);
+  box-shadow: 0 4px 12px rgb(31 24 20 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-success {
+  background: var(--success);
+  color: var(--color-on-primary);
+  box-shadow: 0 2px 8px rgb(31 24 20 / 0.32), inset 0 1px 0 rgb(255 255 255 / 0.14);
+  border: 1px solid rgb(31 24 20 / 0.35);
+}
+.btn-success:hover {
+  background: var(--success-hover);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--color-on-primary);
+  border: 1px solid transparent;
+  box-shadow: 0 1px 3px rgb(179 38 30 / 0.28);
+}
+.btn-danger:hover {
+  background: var(--danger-hover);
+  color: var(--color-on-primary);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  min-height: 34px;
+  font-size: var(--font-sm);
+  border-radius: var(--radius-sm);
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+}
+.btn-icon:hover {
+  background: var(--bg-hover);
+  color: var(--text-main);
+}
+
+/* Header */
+.app-header {
+  height: var(--header-height);
+  background: var(--header-band);
+  border-bottom: none;
+  box-shadow: 0 4px 18px rgb(70 45 25 / 0.28);
+  color: var(--header-fg);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.app-header .brand {
+  color: var(--header-fg);
+}
+.app-header .brand-icon {
+  background: var(--header-control-bg);
+  color: var(--header-fg);
+  box-shadow: inset 0 0 0 1px var(--header-control-border);
+}
+.app-header .report-select {
+  background: var(--header-control-bg);
+  border-color: var(--header-control-border);
+  color: var(--header-fg);
+}
+.app-header .report-select:focus {
+  border-color: #ffffff;
+  background: var(--header-control-hover);
+  color: var(--header-fg);
+}
+.app-header .report-select option {
+  color: #1c1613;
+  background: #ffffff;
+}
+.app-header #btnNewReport {
+  background: var(--header-control-bg);
+  border-color: var(--header-control-border);
+  color: var(--header-fg);
+  box-shadow: none;
+}
+.app-header #btnNewReport:hover {
+  background: var(--header-control-hover);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+.app-header .btn-icon {
+  color: var(--header-fg);
+}
+.app-header .btn-icon:hover {
+  background: var(--header-control-bg);
+  color: var(--header-fg);
+}
+.app-header .sync-badge {
+  background: var(--header-control-bg);
+  color: var(--header-fg-muted);
+}
+.app-header .sync-badge.synced {
+  background: rgb(31 24 20 / 0.4);
+  color: #d9cfc6;
+}
+.app-header .sync-badge.online,
+.app-header .sync-badge.syncing {
+  background: var(--header-control-bg);
+  color: var(--header-fg);
+}
+.app-header .stats-pill {
+  background: var(--header-control-bg);
+  border-color: var(--header-control-border);
+  color: var(--header-fg);
+}
+.app-header .stats-pill #headerTotal {
+  background: #ffffff;
+  color: #1c1613;
+}
+.app-header .report-select:focus-visible,
+.app-header #btnNewReport:focus-visible,
+.app-header .btn-icon:focus-visible {
+  outline-color: #ffffff;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: var(--font-xl);
+  color: var(--primary);
+  letter-spacing: var(--letter-tight);
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--primary);
+  color: var(--color-on-primary);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.report-selector-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.report-select {
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+  font-size: var(--font-md);
+  font-weight: 600;
+  color: var(--text-main);
+  max-width: 200px;
+  outline: none;
+}
+.report-select:focus {
+  border-color: var(--primary);
+  background: var(--bg-input);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.sync-badge.synced {
+  background: var(--success-light);
+  color: var(--color-amount);
+}
+.sync-badge.online {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+.sync-badge.syncing {
+  background: #f4efea;
+  color: #3a2f29;
+}
+.sync-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a3978d;
+}
+.sync-badge.synced .sync-indicator {
+  background: var(--success);
+}
+.sync-badge.online .sync-indicator {
+  background: var(--primary);
+}
+.sync-badge.syncing .sync-indicator {
+  background: var(--primary);
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(1.3); opacity: 1; }
+}
+
+/* Stats Pill — the running grand total in the header */
+.stats-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-light);
+  border: 1px solid color-mix(in srgb, var(--primary) 16%, transparent);
+  padding: 4px 5px 4px 12px;
+  border-radius: var(--radius-full);
+  color: var(--primary-dark);
+  font-size: var(--font-md);
+  font-weight: 600;
+}
+.stats-pill #headerTotal {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  font-size: var(--font-lg);
+  font-weight: 700;
+  letter-spacing: var(--letter-tight);
+  color: var(--color-amount);
+  background: var(--bg-card);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  line-height: 1.3;
+}
+
+/* App Main Container */
+.app-container {
+  flex: 1;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Navigation Tabs (Top on Desktop, Bottom bar on Mobile) */
+.nav-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.tab-btn {
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tab-btn:hover {
+  color: var(--text-main);
+  background: var(--bg-hover);
+}
+.tab-btn.active {
+  color: var(--color-on-primary);
+  background: var(--primary);
+  box-shadow: 0 2px 8px rgb(31 24 20 / 0.28);
+}
+
+.badge-count {
+  background: var(--bg-hover);
+  color: var(--text-main);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  padding: 2px 7px;
+  font-weight: 700;
+}
+.tab-btn.active .badge-count {
+  background: rgb(255 255 255 / 0.22);
+  color: var(--color-on-primary);
+}
+
+/* Content Views */
+.tab-view {
+  display: none;
+}
+.tab-view.active {
+  display: block;
+}

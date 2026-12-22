@@ -1,0 +1,106 @@
+/* dark-mode.css - Dark mode. Part of css/app.css, split by screen. Order of the files in index.html matters. */
+/* ==========================================================================
+   Dark Mode — same token names as :root, retuned for a dim office-friendly look
+   ========================================================================== */
+
+[data-theme="dark"] {
+  --primary: #f4efea;
+  --primary-hover: #ffffff;
+  --color-on-primary: #1c1613;
+  --success: #f4efea;
+  --success-hover: #ffffff;
+  --primary-light: #2a2320;
+  /* Lighter indigo so text on the pale-indigo wash still meets AA in the dark theme */
+  --primary-dark: #f4efea;
+  --accent: #e8703d;
+  --success-light: #2a2320;
+  --warning: #f0a37f;
+  --danger: #f08a80;
+  --danger-hover: #f5aaa2;
+  --danger-light: #3a1d1a;
+  --danger-border: #6b2e28;
+  --color-amount: #f4efea;
+
+  --bg-main: #15110f;
+  --bg-card: #1f1a17;
+  --bg-muted: #27211d;
+  --bg-hover: #2f2823;
+  --bg-input: #27211d;
+  --bg-header: var(--header-band);
+  --bg-sidebar: #1f1a17;
+  --header-band: #1f1a17;
+  --header-fg: #f4efea;
+  --header-fg-muted: #b5a99f;
+  --header-control-bg: #27211d;
+  --header-control-border: #3a322c;
+  --header-control-hover: #2f2823;
+  --btn-primary-bg: #f4efea;
+  --btn-primary-bg-hover: #ffffff;
+
+  --cat-transport-bg: #2a2320;
+  --cat-transport-fg: #d9cfc6;
+  --cat-transport-accent: #4a3f38;
+  --cat-meals-bg: #2a2320;
+  --cat-meals-fg: #d9cfc6;
+  --cat-meals-accent: #4a3f38;
+  --cat-lodging-bg: #2a2320;
+  --cat-lodging-fg: #d9cfc6;
+  --cat-lodging-accent: #4a3f38;
+  --cat-office-bg: #2a2320;
+  --cat-office-fg: #d9cfc6;
+  --cat-office-accent: #4a3f38;
+  --cat-other-bg: #2a2320;
+  --cat-other-fg: #d9cfc6;
+  --cat-other-accent: #4a3f38;
+
+  --border: #3a322c;
+  --border-strong: #4d433c;
+  --border-focus: #e8703d;
+
+  --text-main: #f4efea;
+  --text-muted: #b5a99f;
+  --text-light: #a3978d;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.45);
+  --shadow-md: 0 4px 10px -2px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.55), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.6), 0 8px 10px -6px rgb(0 0 0 / 0.45);
+}
+
+/* A few components still need explicit dark tweaks beyond the tokens */
+[data-theme="dark"] .app-header {
+  box-shadow: 0 4px 20px rgb(0 0 0 / 0.45);
+}
+[data-theme="dark"] .btn-danger {
+  background: #b3261e;
+  color: #ffffff;
+}
+[data-theme="dark"] .stats-pill #headerTotal {
+  background: #ffffff;
+  color: #1c1613;
+}
+[data-theme="dark"] {
+  --layout-diagram-page: #1c1613;
+  --layout-card-selected-border: var(--primary-dark);
+}
+[data-theme="dark"] .layout-card:has(.layout-radio:checked) {
+  border-color: var(--layout-card-selected-border);
+  background: var(--layout-card-selected-bg);
+}
+[data-theme="dark"] .btn-danger:hover {
+  background: #6b2e28;
+}
+[data-theme="dark"] .type-pdf {
+  background: #3a1d1a;
+  color: #f5aaa2;
+}
+[data-theme="dark"] .type-img {
+  background: #2a2320;
+  color: #d9cfc6;
+}
+[data-theme="dark"] .dropzone {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+}
+[data-theme="dark"] .modal-header {
+  background: var(--bg-muted);
+}

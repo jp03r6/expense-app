@@ -9,14 +9,40 @@
 // - When a new version of this file installs, it takes over right away,
 //   deletes the old saved copies, and reloads any open ExpenseSnap tabs once
 //   so old code never runs against the new page.
-const APP_VERSION = '28';
-const CACHE_NAME = 'expensesnap-v28';
+const APP_VERSION = '29';
+const CACHE_NAME = 'expensesnap-v29';
+// Tab and home-screen icons now have a solid light background (Dec 22, 2026).
+// Changing this file makes installed apps save the new icons.
+// Tab icon lines are now dark, and the gaps in the dial and the small
+// rectangle stay open. The 16 px tab icon is removed; browsers scale the
+// 32 px icon instead (Dec 22, 2026).
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-  './icons/icon.svg',
-  `./css/app.css?v=${APP_VERSION}`,
+  './icons/favicon-32.png',
+  './icons/apple-touch-icon.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-192-maskable.png',
+  './icons/icon-512-maskable.png',
+  './images/logo-full.webp',
+  './images/logo-full-dark.webp',
+  './images/logo-camera.webp',
+  './images/logo-camera-dark.webp',
+  `./css/base.css?v=${APP_VERSION}`,
+  `./css/receipts.css?v=${APP_VERSION}`,
+  `./css/ledger.css?v=${APP_VERSION}`,
+  `./css/pdf-report.css?v=${APP_VERSION}`,
+  `./css/settings-sync.css?v=${APP_VERSION}`,
+  `./css/date-range.css?v=${APP_VERSION}`,
+  `./css/modals.css?v=${APP_VERSION}`,
+  `./css/responsive.css?v=${APP_VERSION}`,
+  `./css/dark-mode.css?v=${APP_VERSION}`,
+  `./css/sync-qr.css?v=${APP_VERSION}`,
+  `./css/phone-home.css?v=${APP_VERSION}`,
+  `./css/phone-tabs.css?v=${APP_VERSION}`,
+  `./css/theme.css?v=${APP_VERSION}`,
   `./js/boot.js?v=${APP_VERSION}`,
   `./js/pdfjs-loader.js?v=${APP_VERSION}`,
   `./js/store.js?v=${APP_VERSION}`,
@@ -26,14 +52,26 @@ const ASSETS_TO_CACHE = [
   `./js/firebase-config.js?v=${APP_VERSION}`,
   `./js/cloud-account.js?v=${APP_VERSION}`,
   `./js/app.js?v=${APP_VERSION}`,
-  './vendor/pdf-lib.min.js',
+  `./js/vendor-loader.js?v=${APP_VERSION}`,
+  `./js/app-account.js?v=${APP_VERSION}`,
+  `./js/app-sync.js?v=${APP_VERSION}`,
+  `./js/app-phone.js?v=${APP_VERSION}`,
+  `./js/app-receipts.js?v=${APP_VERSION}`,
+  `./js/app-ledger.js?v=${APP_VERSION}`,
+  `./js/app-pdf-report.js?v=${APP_VERSION}`,
   './vendor/pdfjs/pdf.min.js',
   './vendor/pdfjs/pdf.worker.min.js',
+  './vendor/fonts/figtree-latin.woff2',
+  './vendor/mqttws31.min.js', // saved for offline use; only loaded when Sync is on
+  // Loaded on demand (js/vendor-loader.js). Saved here at install so they keep
+  // working offline, but fetched one at a time, after the page has loaded, so
+  // they never slow down the first visit (see the install handler).
+];
+const LAZY_VENDOR = [
+  './vendor/pdf-lib.min.js',
   './vendor/xlsx.full.min.js',
   './vendor/qrcode.min.js',
-  './vendor/jsqr.min.js',
-  './vendor/fonts/figtree-latin.woff2',
-  './vendor/mqttws31.min.js' // saved for offline use; only loaded when Sync is on
+  './vendor/jsqr.min.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -68,6 +106,22 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
+  // The page sends this a few seconds after it has loaded. Save the on-demand
+  // libraries one at a time, so PDF reports, Excel export and Sync QR codes
+  // still work offline, without competing with the first page load.
+  if (event.data === 'CACHE_LAZY_VENDOR') {
+    event.waitUntil((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      for (const url of LAZY_VENDOR) {
+        if (await cache.match(url)) continue;
+        try {
+          await cache.add(new Request(url, { cache: 'reload' }));
+        } catch (e) {
+          // Offline right now: it will be saved on a later visit, or when first used.
+        }
+      }
+    })());
+  }
 });
 
 function isVendorOrIcon(url) {

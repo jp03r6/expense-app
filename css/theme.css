@@ -1,0 +1,588 @@
+/* theme.css - Julio style layer and classes that replaced inline styles. Must stay last. Part of css/app.css, split by screen. Order of the files in index.html matters. */
+/* ==========================================================================
+   Julio style layer (Dec 2026 redesign)
+   Warm paper page, one white rounded workspace, dark pill tabs and buttons,
+   Figtree type, burnt orange only where something needs attention.
+   Sits last so it wins over older rules above without rewriting them.
+   ========================================================================== */
+:root {
+  --paper: #f4efea;
+  --accent-ink: #a8401a;
+  --accent-bg: #fdf0e8;
+  --card-shadow: 0 1px 2px rgba(70, 45, 25, 0.05), 0 12px 32px rgba(70, 45, 25, 0.08);
+  --pill: 999px;
+}
+[data-theme="dark"] {
+  --paper: #15110f;
+  --accent-ink: #f0a37f;
+  --accent-bg: #3a2418;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+body { font-weight: 400; }
+h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.01em; }
+
+/* One visible focus ring everywhere, in the accent color */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Buttons: pills. Primary dark, secondary white with a thin line */
+.btn {
+  border-radius: var(--pill);
+  font-weight: 600;
+  padding: 10px 20px;
+  gap: 8px;
+}
+.btn svg, .btn-icon svg, .btn-round svg {
+  width: 18px; height: 18px;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.btn-primary,
+.btn-success {
+  background: var(--btn-primary-bg);
+  color: var(--color-on-primary);
+  border: 1px solid var(--btn-primary-bg);
+  box-shadow: none;
+}
+.btn-primary:hover,
+.btn-success:hover {
+  background: var(--btn-primary-bg-hover);
+  border-color: var(--btn-primary-bg-hover);
+  box-shadow: none;
+}
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+}
+.btn-secondary:hover { background: var(--bg-hover); }
+.btn-danger-soft {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+.btn-danger-soft:hover { background: var(--danger-light); }
+.btn-block { width: 100%; }
+.btn-icon,
+.btn-round {
+  width: 44px; height: 44px; min-height: 44px;
+  padding: 0;
+  border-radius: var(--pill);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.btn-round {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+}
+.btn-round:hover { background: var(--bg-hover); }
+.btn-sm.btn-icon { width: 40px; height: 40px; min-height: 40px; }
+
+/* Desktop and laptop: the more modern view */
+html:not(.is-phone) body { background: var(--paper); }
+
+html:not(.is-phone) .app-header {
+  background: transparent;
+  box-shadow: none;
+  border-bottom: none;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+  position: static;
+}
+html:not(.is-phone) .brand {
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 1.15rem;
+  gap: 10px;
+}
+html:not(.is-phone) .brand-icon {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--color-on-primary);
+}
+.brand-icon svg {
+  width: 18px; height: 18px;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+html:not(.is-phone) .app-header .btn-icon,
+html:not(.is-phone) .app-header .btn-round {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+}
+html:not(.is-phone) .app-header .btn-round:hover { background: var(--bg-hover); }
+html:not(.is-phone) .app-header .sync-badge {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  border-radius: var(--pill);
+  min-height: 36px;
+  padding: 6px 14px;
+  font-weight: 500;
+}
+html:not(.is-phone) .app-header .sync-badge.online,
+html:not(.is-phone) .app-header .sync-badge.syncing,
+html:not(.is-phone) .app-header .sync-badge.synced { color: var(--text-main); }
+.sync-badge.synced .sync-indicator { background: var(--text-main); }
+.sync-badge.syncing .sync-indicator,
+.sync-badge.online .sync-indicator { background: var(--accent); }
+
+/* The one white workspace on paper */
+html:not(.is-phone) .app-container {
+  max-width: 1280px;
+  margin: 8px auto 40px;
+  width: calc(100% - 56px);
+  background: var(--bg-card);
+  border-radius: 24px;
+  box-shadow: var(--card-shadow);
+  padding: 28px 32px 36px;
+  gap: 24px;
+}
+
+/* Dark pill segmented tabs */
+html:not(.is-phone) .nav-tabs {
+  align-self: flex-start;
+  border-bottom: none;
+  padding: 4px;
+  gap: 2px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--pill);
+}
+html:not(.is-phone) .tab-btn {
+  border-radius: var(--pill);
+  padding: 8px 18px;
+  min-height: 40px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  box-shadow: none;
+}
+html:not(.is-phone) .tab-btn:hover { color: var(--text-main); background: var(--bg-hover); }
+html:not(.is-phone) .tab-btn.active {
+  background: var(--primary);
+  color: var(--color-on-primary);
+  box-shadow: none;
+}
+html:not(.is-phone) .tab-btn.active .badge-count {
+  background: rgb(255 255 255 / 0.18);
+  color: inherit;
+}
+[data-theme="dark"] html:not(.is-phone) .tab-btn.active .badge-count,
+html[data-theme="dark"]:not(.is-phone) .tab-btn.active .badge-count { background: rgb(0 0 0 / 0.12); }
+html:not(.is-phone) .badge-count { font-weight: 600; }
+
+.page-title {
+  font-size: clamp(1.65rem, 1.1rem + 2vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--text-main);
+}
+.card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0;
+}
+.card-sub {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  margin: 4px 0 0;
+}
+.card-actions-row {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-top: 16px;
+}
+.field-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0 0 6px;
+}
+.field-hint {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.empty-actions {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  margin-top: 18px;
+}
+
+/* Total: big light number, no colored strip */
+html:not(.is-phone) .report-hero {
+  border-radius: 20px;
+  box-shadow: none;
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+  padding: 22px 28px;
+}
+html:not(.is-phone) .report-hero::before { display: none; }
+html:not(.is-phone) .report-hero-label {
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9375rem;
+}
+html:not(.is-phone) .report-hero-total {
+  font-weight: 300;
+  font-size: clamp(2.6rem, 1.8rem + 2.4vw, 3.6rem);
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+html:not(.is-phone) .report-hero-count-num {
+  font-weight: 300;
+  color: var(--text-main);
+}
+
+/* Receipt cards */
+html:not(.is-phone) .receipts-grid {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 18px;
+}
+html:not(.is-phone) .receipt-card {
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+}
+html:not(.is-phone) .receipt-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+html:not(.is-phone) .receipt-card-header { background: transparent; border-bottom: none; }
+html:not(.is-phone) .receipt-thumb-wrapper { background: var(--bg-muted); }
+html:not(.is-phone) .receipt-merchant { font-weight: 600; }
+html:not(.is-phone) .receipt-amount {
+  color: var(--text-main);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+html:not(.is-phone) .receipt-card-footer {
+  background: transparent;
+  border-top: 1px solid var(--border);
+}
+.category-badge {
+  border-radius: var(--pill);
+  font-weight: 500;
+  border: 1px solid var(--border);
+}
+.receipt-type-badge.type-pdf {
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+}
+
+/* Ledger, range, PDF and settings cards */
+html:not(.is-phone) .ledger-container,
+html:not(.is-phone) .date-range-card,
+html:not(.is-phone) .settings-card,
+html:not(.is-phone) .pdf-settings-panel {
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: none;
+  background: var(--bg-card);
+}
+html:not(.is-phone) .ledger-toolbar {
+  background: transparent;
+  padding: 18px 22px;
+}
+html:not(.is-phone) .ledger-table th {
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.range-chip[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--color-on-primary);
+  border-color: var(--primary);
+}
+.range-chip { border-radius: var(--pill); }
+.layout-card { border-radius: 16px; }
+.layout-card:has(.layout-radio:checked) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+.settings-card { padding: 22px 24px; }
+
+.form-input,
+.table-input,
+.report-select {
+  border-radius: 12px;
+  border-color: var(--border-strong);
+}
+.form-input:focus,
+.table-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(217 85 31 / 0.15);
+}
+
+/* Modals */
+.modal-card { border-radius: 24px; box-shadow: var(--shadow-xl); }
+.upload-preview-frame {
+  position: relative;
+  max-height: 240px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.upload-preview-frame img {
+  max-height: 240px;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+.zoom-body { display: flex; justify-content: center; }
+.dropzone, .upload-dropzone { border-radius: 18px; }
+.dropzone svg, .upload-dropzone svg {
+  width: 32px; height: 32px;
+  fill: none; stroke: currentColor; stroke-width: 1.75;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Toasts stay warm dark in both themes */
+.toast { border-radius: 14px; }
+
+/* Phone: keep it simple, just pick up the warm palette and type */
+html.is-phone .ph-snap { box-shadow: 0 8px 24px rgba(31, 24, 20, 0.22); }
+html.is-phone .mt-fab { border-radius: var(--pill); }
+.ph-money, .mt-led-total, .ph-month-total { font-variant-numeric: tabular-nums; }
+
+.settings-section-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-main);
+}
+.card-title + .card-sub, .card-title + p { margin-top: 4px; }
+.settings-card .field-label { margin-top: 14px; }
+html:not(.is-phone) .report-hero-count-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.range-months-title {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+html:not(.is-phone) .pdf-preview-panel {
+  background: #ebe4dd;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+html[data-theme="dark"]:not(.is-phone) .pdf-preview-panel { background: #27211d; }
+html:not(.is-phone) .pdf-preview-toolbar { color: var(--text-main); font-weight: 500; }
+html:not(.is-phone) .pdf-canvas-container {
+  box-shadow: 0 1px 2px rgba(70, 45, 25, 0.06), 0 16px 40px rgba(70, 45, 25, 0.16);
+}
+
+/* ==========================================================================
+   Signed-out landing. Warm paper, one white card, the same pills and type
+   as the rest of the app. Orange appears only as the keyboard focus ring.
+   ========================================================================== */
+#accountSignedOut { display: none; }
+html.show-sign-in #accountSignedOut:not([hidden]) {
+  display: flex !important;
+}
+html:not(.show-sign-in) #accountSignedOut { display: none !important; }
+html.show-sign-in body > :not(#accountSignedOut):not(script) { display: none !important; }
+html.show-sign-in body {
+  background: var(--paper);
+  min-height: 100dvh;
+}
+
+.sign-in-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+  background: var(--paper);
+  color: var(--text-main);
+}
+.sign-in-card {
+  width: min(100%, 420px);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--card-shadow, 0 1px 2px rgba(70, 45, 25, 0.05), 0 12px 32px rgba(70, 45, 25, 0.08));
+  padding: 32px 28px;
+  animation: sign-in-enter 0.45s ease both;
+}
+@keyframes sign-in-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.sign-in-title {
+  font-size: clamp(1.65rem, 1.1rem + 2vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+}
+.sign-in-lead {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  max-width: 34em;
+}
+.sign-in-form {
+  margin-top: 28px;
+  gap: 0;
+}
+.sign-in-field + .sign-in-field { margin-top: 16px; }
+.sign-in-page .field-label { margin: 0 0 6px; }
+.sign-in-page .form-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  font-size: 16px;
+  border-radius: 12px;
+  background: var(--bg-input);
+}
+.sign-in-page .form-input:focus,
+.sign-in-page .form-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+  box-shadow: none;
+}
+.sign-in-submit {
+  width: 100%;
+  margin-top: 24px;
+  min-height: 48px;
+}
+.sign-in-page .sign-in-submit:hover { transform: translateY(-1px); }
+.sign-in-page .sign-in-submit:active { transform: translateY(1px) scale(0.98); }
+.sign-in-submit:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  transform: none;
+}
+.sign-in-page .account-link {
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 10px 2px;
+  color: var(--text-main);
+  font-size: 0.9375rem;
+  text-underline-offset: 3px;
+}
+.sign-in-page .account-link:hover { text-decoration-thickness: 2px; }
+.sign-in-page .account-message {
+  margin-top: 8px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.sign-in-invite {
+  margin: 28px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 420px) {
+  .sign-in-page { padding-left: 16px; padding-right: 16px; }
+  .sign-in-card { padding: 28px 20px; border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sign-in-card { animation: none; }
+  .sign-in-page .sign-in-submit:hover,
+  .sign-in-page .sign-in-submit:active { transform: none; }
+}
+
+
+/* ---------------------------------------------------------------------------
+   Classes that replace former style="..." attributes. The Content-Security-
+   Policy no longer allows inline styles, so layout lives here, not in markup.
+   Placed last so they win over earlier rules, as the inline styles used to.
+   --------------------------------------------------------------------------- */
+.u-hide { display: none; }
+.u-pointer { cursor: pointer; }
+.u-row-8 { display: flex; gap: 8px; }
+.u-row-8.u-row-center { justify-content: center; }
+.col-50 { width: 50px; }
+.col-60 { width: 60px; }
+.col-120 { width: 120px; }
+.col-140 { width: 140px; }
+.col-160 { width: 160px; }
+.col-180 { width: 180px; }
+/* Shown or hidden by app.js with element.style.display (that still works under the CSP) */
+#emptyReceipts { display: none; }
+#uploadPreviewSection { display: none; flex-direction: column; gap: 10px; }
+.settings-column { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.modal-card.modal-card-800 { max-width: 800px; }
+.modal-card.modal-card-440 { max-width: 440px; }
+.modal-body.modal-body-scan { align-items: center; padding: 20px; }
+.card-sub.card-sub-scan { text-align: center; margin-top: 14px; }
+.mt-date .m, .mt-date .d { display: block; }
+.ledger-table td.ledger-empty { text-align: center; color: var(--text-muted); padding: 30px; }
+.ledger-table td.td-index { font-weight: 700; color: var(--primary); text-align: center; }
+
+/* ---- Logo (Dec 22, 2026): Julio's black line-drawn camera with green accents ---- */
+/* Light mode uses the logo exactly as supplied. Dark mode swaps in copies where
+   the black lines and "EXPENSE SNAP" text are the dark-theme text color
+   (#f4efea); the green parts stay green and the background stays transparent. */
+img.logo-for-dark { display: none; }
+[data-theme="dark"] img.logo-for-light { display: none; }
+[data-theme="dark"] img.logo-for-dark { display: block; }
+
+/* Sign-in page: the full logo, wording included, so the "ExpenseSnap" heading
+   is kept only for screen readers (sr-only). */
+.sign-in-logo {
+  display: block;
+  width: min(268px, 77%);
+  height: auto;
+  margin: 0 auto 20px;
+}
+
+/* Header and phone home: just the camera, in place of the old receipt icon.
+   The camera is wide, so the box follows its shape instead of a square. */
+.brand-icon,
+html:not(.is-phone) .brand-icon,
+.app-header .brand-icon {
+  width: auto;
+  height: 37px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.brand-logo { display: block; width: auto; height: 100%; }
+.ph-brand .brand-logo { height: 35px; }

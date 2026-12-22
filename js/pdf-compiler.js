@@ -15,6 +15,8 @@ class PdfCompiler {
    * @param {Object} options Compilation options (layout, addCover, etc.)
    */
   async compileReportPdf(report, receipts, options = {}) {
+    // pdf-lib is loaded on first use (see js/vendor-loader.js)
+    if (!window.PDFLib && window.loadPdfLib) await window.loadPdfLib();
     if (!this.PDFLib) {
       this.PDFLib = window.PDFLib;
     }

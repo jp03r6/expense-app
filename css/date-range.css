@@ -1,0 +1,399 @@
+/* date-range.css - Date range picker and layout diagrams, shared by the Ledger and PDF report. Part of css/app.css, split by screen. Order of the files in index.html matters. */
+/* Date range picker (shared by the PDF and Ledger tabs) */
+#tab-ledger .range-slot .date-range-card {
+  margin-bottom: 16px;
+}
+.date-range-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 1px 3px rgba(70, 45, 25, 0.06);
+}
+.date-range-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.date-range-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.date-range-step {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--color-on-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.range-presets,
+.range-months {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.range-presets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.range-chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--layout-card-border, #e4dcd4);
+  background: var(--bg-input);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: border-color var(--motion, 0.15s), background-color var(--motion, 0.15s);
+}
+.range-chip:hover {
+  border-color: var(--primary);
+}
+.range-chip[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--color-on-primary);
+}
+.range-chip:focus-visible {
+  outline: 2px solid var(--border-focus, var(--primary));
+  outline-offset: 2px;
+}
+.range-chip-month {
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 0.875rem;
+}
+.range-chip-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+.range-chip[aria-pressed="true"] .range-chip-count {
+  background: rgba(255, 255, 255, 0.25);
+  color: inherit;
+}
+.range-months-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.range-months-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.range-custom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.range-custom .form-group {
+  margin: 0;
+  min-width: 0;
+}
+.range-custom .form-input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.range-custom[hidden],
+.range-months-wrap[hidden] {
+  display: none;
+}
+.range-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--success-light);
+  color: var(--text-main, inherit);
+}
+.range-summary-count {
+  font-weight: 700;
+}
+.range-summary-total {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--color-amount);
+}
+.range-summary-label {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  flex-basis: 100%;
+}
+.range-summary.is-empty {
+  display: block;
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+#btnCompilePdf:disabled,
+.ledger-toolbar .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (min-width: 901px) {
+  .range-presets {
+    display: flex;
+  }
+  .range-custom {
+    max-width: 420px;
+  }
+}
+
+.pdf-layout-picker {
+  margin-bottom: 20px;
+}
+
+.layout-options {
+  display: grid;
+  /* Stack on phones; a 3-column row kicks in at 901px below */
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.layout-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--layout-card-border);
+  background: var(--layout-card-bg);
+  cursor: pointer;
+  transition: border-color var(--motion), background-color var(--motion), box-shadow var(--motion), transform var(--motion);
+}
+.layout-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.layout-card:hover {
+  border-color: var(--border-strong);
+  background: var(--layout-card-hover-bg);
+}
+.layout-card:has(.layout-radio:checked) {
+  border-color: var(--layout-card-selected-border);
+  background: var(--layout-card-selected-bg);
+  box-shadow: 0 0 0 1px var(--layout-card-selected-border);
+}
+.layout-card:has(.layout-radio:focus-visible) {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+.layout-card:active {
+  transform: scale(var(--press-scale));
+}
+
+/* Tiny page diagrams (CSS only, no extra libraries) */
+.layout-diagram {
+  flex-shrink: 0;
+  width: 44px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ld-page {
+  width: 34px;
+  height: 46px;
+  border: 2px solid var(--layout-diagram-ink);
+  border-radius: 3px;
+  background: var(--layout-diagram-page);
+  display: grid;
+  gap: 3px;
+  padding: 4px;
+  box-shadow: 0 1px 2px rgb(70 45 25 / 0.12);
+}
+.layout-diagram-full .ld-page {
+  grid-template-rows: 1fr;
+}
+.layout-diagram-two .ld-page {
+  grid-template-rows: 1fr 1fr;
+}
+.layout-diagram-grid .ld-page {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.ld-slot {
+  display: block;
+  min-height: 0;
+  background: var(--layout-diagram-slot);
+  border: 1px solid var(--layout-diagram-ink);
+  border-radius: 1px;
+}
+
+.layout-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.layout-title {
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--text-main);
+}
+.layout-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.layout-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--color-on-primary);
+  flex-shrink: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+}
+.layout-check::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: solid var(--color-on-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translateY(-1px);
+}
+.layout-card:has(.layout-radio:checked) .layout-check {
+  display: flex;
+}
+
+/* On desktop, the three layout cards sit in a full-width row
+   above the settings + preview columns (the 320px settings
+   column is too narrow for three cards side by side). */
+@media (min-width: 901px) {
+  .layout-options {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .layout-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 18px 16px;
+    min-height: 0;
+  }
+  .layout-diagram {
+    width: 52px;
+    height: 66px;
+  }
+  .ld-page {
+    width: 40px;
+    height: 54px;
+  }
+  .layout-check {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    margin: 0;
+  }
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.toggle-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+.pdf-preview-panel {
+  background: #655b54;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pdf-preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.pdf-canvas-container {
+  position: relative;
+  max-width: 100%;
+  overflow: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  background: #fff;
+  border-radius: 4px;
+}
+
+#pdfPreviewCanvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.pdf-preview-updating {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(70 45 25 / 0.45);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--motion), visibility var(--motion);
+  z-index: 2;
+}
+.pdf-preview-panel.is-updating .pdf-preview-updating {
+  opacity: 1;
+  visibility: visible;
+}

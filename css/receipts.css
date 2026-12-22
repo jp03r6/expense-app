@@ -1,0 +1,326 @@
+/* receipts.css - Receipts screen: total, category badges, receipt cards, empty state. Part of css/app.css, split by screen. Order of the files in index.html matters. */
+/* View 1: Receipts Grid */
+.view-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.view-title-group h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: var(--letter-tight);
+  color: var(--text-main);
+}
+.view-title-group p {
+  color: var(--text-muted);
+  font-size: var(--font-md);
+}
+
+.view-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  max-width: 600px;
+  margin: 40px auto;
+}
+.empty-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--primary);
+  background: var(--primary-light);
+  border-radius: var(--radius-lg);
+}
+.empty-state h3 {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  letter-spacing: var(--letter-tight);
+  margin-bottom: 8px;
+}
+.empty-state p {
+  color: var(--text-muted);
+  font-size: var(--font-base);
+  margin-bottom: 24px;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Report total hero — the big figure at the top of the Receipts view */
+.report-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 20px 24px 20px 28px;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+.report-hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--header-band);
+}
+.report-hero-label {
+  display: block;
+  font-size: var(--font-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.report-hero-total {
+  display: block;
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  color: var(--text-main);
+  line-height: 1.1;
+}
+.report-hero-count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+}
+.report-hero-count-num {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: var(--letter-tight);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  color: var(--primary);
+  line-height: 1.1;
+}
+.report-hero-count-label {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Category badges — muted-but-clear colors for each expense type */
+.category-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--cat-other-bg);
+  color: var(--cat-other-fg);
+}
+.category-badge.cat-transport,
+.cat-select.cat-transport { background: var(--cat-transport-bg); color: var(--cat-transport-fg); }
+.category-badge.cat-meals,
+.cat-select.cat-meals { background: var(--cat-meals-bg); color: var(--cat-meals-fg); }
+.category-badge.cat-lodging,
+.cat-select.cat-lodging { background: var(--cat-lodging-bg); color: var(--cat-lodging-fg); }
+.category-badge.cat-office,
+.cat-select.cat-office { background: var(--cat-office-bg); color: var(--cat-office-fg); }
+.category-badge.cat-other,
+.cat-select.cat-other { background: var(--cat-other-bg); color: var(--cat-other-fg); }
+
+.cat-select {
+  border-left-width: 4px;
+  border-left-style: solid;
+  font-weight: 600;
+}
+.cat-select.cat-transport { border-left-color: var(--cat-transport-accent); }
+.cat-select.cat-meals { border-left-color: var(--cat-meals-accent); }
+.cat-select.cat-lodging { border-left-color: var(--cat-lodging-accent); }
+.cat-select.cat-office { border-left-color: var(--cat-office-accent); }
+.cat-select.cat-other { border-left-color: var(--cat-other-accent); }
+
+.ledger-table tr.cat-transport { box-shadow: inset 4px 0 0 var(--cat-transport-accent); }
+.ledger-table tr.cat-meals { box-shadow: inset 4px 0 0 var(--cat-meals-accent); }
+.ledger-table tr.cat-lodging { box-shadow: inset 4px 0 0 var(--cat-lodging-accent); }
+.ledger-table tr.cat-office { box-shadow: inset 4px 0 0 var(--cat-office-accent); }
+.ledger-table tr.cat-other { box-shadow: inset 4px 0 0 var(--cat-other-accent); }
+
+/* Receipts Grid */
+.receipts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.receipt-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--cat-accent, var(--primary));
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow var(--motion), border-color var(--motion), transform var(--motion);
+  position: relative;
+}
+.receipt-card:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-strong);
+  border-left-color: var(--cat-accent, var(--primary));
+}
+.receipt-card.cat-transport { --cat-accent: var(--cat-transport-accent); }
+.receipt-card.cat-meals { --cat-accent: var(--cat-meals-accent); }
+.receipt-card.cat-lodging { --cat-accent: var(--cat-lodging-accent); }
+.receipt-card.cat-office { --cat-accent: var(--cat-office-accent); }
+.receipt-card.cat-other { --cat-accent: var(--cat-other-accent); }
+
+.receipt-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: var(--bg-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.receipt-num {
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.receipt-card-header .category-badge {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.receipt-type-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+.receipt-thumb-wrapper .receipt-type-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+}
+.type-pdf {
+  background: #fbe3df;
+  color: #b3261e;
+}
+.type-img {
+  background: #f2ece6;
+  color: #1c1613;
+}
+
+.receipt-thumb-wrapper {
+  position: relative;
+  height: 200px;
+  background: #1c1613;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.receipt-thumb {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.receipt-card-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.receipt-merchant {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.receipt-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.receipt-amount,
+.stat-value,
+#headerTotal,
+#ledgerTotal,
+.table-amount {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.receipt-amount {
+  font-size: var(--font-amount);
+  font-weight: 700;
+  letter-spacing: var(--letter-tight);
+  color: var(--color-amount);
+  line-height: 1.2;
+}
+
+.receipt-card-footer {
+  padding: 8px 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-muted);
+}
+
+.card-actions {
+  display: flex;
+  gap: 4px;
+}

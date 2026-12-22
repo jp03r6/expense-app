@@ -1,0 +1,73 @@
+/* pdf-report.css - PDF report screen: preview and layout choices. Part of css/app.css, split by screen. Order of the files in index.html matters. */
+/* View 3: PDF Preview & Compilation */
+.pdf-view-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+}
+
+.pdf-settings-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: fit-content;
+}
+
+.settings-section-title {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.form-input {
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  font-size: var(--font-md);
+  outline: none;
+  color: var(--text-main);
+}
+.form-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* Report picker on the add/edit receipt form — full width, 44px tap target */
+#inputReport {
+  width: 100%;
+  min-height: 44px;
+}
+
+.join-room-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.join-room-row .form-input {
+  flex: 1;
+  min-width: 0;
+}
