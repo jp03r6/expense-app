@@ -13,13 +13,14 @@ const APP_VERSION = '29';
 const CACHE_NAME = 'expensesnap-v29';
 // Tab and home-screen icons now have a solid light background (Dec 22, 2026).
 // Changing this file makes installed apps save the new icons.
-// Tab icon lines are now dark, and there is a 16 px tab icon (Dec 22, 2026).
+// Tab icon lines are now dark, and the gaps in the dial and the small
+// rectangle stay open. The 16 px tab icon is removed; browsers scale the
+// 32 px icon instead (Dec 22, 2026).
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './icons/favicon-32.png',
-  './icons/favicon-16.png',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
