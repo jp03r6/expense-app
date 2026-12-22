@@ -11,11 +11,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ExpenseSnap">
   <link rel="manifest" href="manifest.json">
-  <!-- Browser tab icon: black camera on light tabs, light camera on dark tabs.
-       Both have a transparent background. Browsers that ignore the media
-       attribute use the first one. Home-screen icons are listed separately. -->
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" media="(prefers-color-scheme: light)">
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-dark.png" media="(prefers-color-scheme: dark)">
+  <!-- Browser tab icon: black camera with a thin light outline on a transparent
+       background, so one icon reads on light, dark and black tabs. -->
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   
   <link rel="stylesheet" href="css/base.css?v=29">
@@ -44,8 +42,8 @@
   <!-- Signed-out landing. The form keeps the same ids the account code uses. -->
   <section id="accountSignedOut" class="sign-in-page" aria-labelledby="signInTitle">
     <div class="sign-in-card" data-enter>
-      <img class="sign-in-logo logo-for-light" src="images/logo-full.webp" width="560" height="388" alt="" aria-hidden="true">
-      <img class="sign-in-logo logo-for-dark" src="images/logo-full-dark.webp" width="560" height="388" alt="" aria-hidden="true">
+      <img class="sign-in-logo logo-for-light" src="images/logo-full.webp" width="565" height="400" alt="" aria-hidden="true">
+      <img class="sign-in-logo logo-for-dark" src="images/logo-full-dark.webp" width="565" height="400" alt="" aria-hidden="true">
       <h1 id="signInTitle" class="sign-in-title sr-only">ExpenseSnap</h1>
       <p class="sign-in-lead">Save work receipts to your account and open them on your phone or laptop.</p>
       <form id="accountForm" class="account-form sign-in-form" novalidate>
@@ -70,8 +68,8 @@
   <section id="phoneHome" class="phone-home" aria-label="ExpenseSnap home">
     <div class="ph-top">
       <div class="ph-brand">
-        <img class="brand-logo logo-for-light" src="images/logo-camera.webp" width="200" height="90" alt="" aria-hidden="true">
-        <img class="brand-logo logo-for-dark" src="images/logo-camera-dark.webp" width="200" height="90" alt="" aria-hidden="true">
+        <img class="brand-logo logo-for-light" src="images/logo-camera.webp" width="201" height="98" alt="" aria-hidden="true">
+        <img class="brand-logo logo-for-dark" src="images/logo-camera-dark.webp" width="201" height="98" alt="" aria-hidden="true">
         <span>ExpenseSnap</span>
       </div>
     </div>
@@ -229,7 +227,7 @@
   <header class="app-header">
     <div class="header-left">
       <a href="#" class="brand">
-        <span class="brand-icon" aria-hidden="true"><img class="brand-logo logo-for-light" src="images/logo-camera.webp" width="200" height="90" alt=""><img class="brand-logo logo-for-dark" src="images/logo-camera-dark.webp" width="200" height="90" alt=""></span>
+        <span class="brand-icon" aria-hidden="true"><img class="brand-logo logo-for-light" src="images/logo-camera.webp" width="201" height="98" alt=""><img class="brand-logo logo-for-dark" src="images/logo-camera-dark.webp" width="201" height="98" alt=""></span>
         <span>ExpenseSnap</span>
       </a>
     </div>

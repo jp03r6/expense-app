@@ -567,7 +567,7 @@ img.logo-for-dark { display: none; }
    is kept only for screen readers (sr-only). */
 .sign-in-logo {
   display: block;
-  width: min(250px, 72%);
+  width: min(268px, 77%);
   height: auto;
   margin: 0 auto 20px;
 }
@@ -578,11 +578,11 @@ img.logo-for-dark { display: none; }
 html:not(.is-phone) .brand-icon,
 .app-header .brand-icon {
   width: auto;
-  height: 32px;
+  height: 37px;
   padding: 0;
   background: none;
   box-shadow: none;
   border-radius: 0;
 }
 .brand-logo { display: block; width: auto; height: 100%; }
-.ph-brand .brand-logo { height: 30px; }
+.ph-brand .brand-logo { height: 35px; }
