@@ -11,6 +11,8 @@
 //   so old code never runs against the new page.
 const APP_VERSION = '29';
 const CACHE_NAME = 'expensesnap-v29';
+// Tab and home-screen icons now have a solid light background (Dec 22, 2026).
+// Changing this file makes installed apps save the new icons.
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
