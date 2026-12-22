@@ -11,8 +11,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ExpenseSnap">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <!-- Browser tab icon: black camera on light tabs, light camera on dark tabs.
+       Both have a transparent background. Browsers that ignore the media
+       attribute use the first one. Home-screen icons are listed separately. -->
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-dark.png" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   
   <link rel="stylesheet" href="css/base.css?v=29">
