@@ -5,127 +5,86 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   Color and type tokens (Julio's style: warm paper, near-black ink, one
-   burnt-orange accent used only for attention, Figtree type).
-   Change the values below to restyle the whole app. The old indigo names
-   (--primary etc.) are kept so every rule still resolves; they now hold the
-   new colors. --paper (#f4efea) matches theme_color in index.html and
-   manifest.json.
+   Design tokens: Scan Green (Dec 23, 2026).
+   The main color is the dark green of Julio's receipt-scan logo (#0F3D2E),
+   with the logo's mint (#6FD6A8) only as a small highlight on that dark green.
+   Source: Design Studio spec, section 2.3. Older token names stay as aliases
+   below, so every rule picks up the new colors.
    -------------------------------------------------------------------------- */
 :root {
-  /* Primary — the main brand indigo used for buttons, links, and highlights */
-  --primary: #1f1814;
-  /* Primary hover — a slightly darker indigo for hover and pressed buttons */
-  --primary-hover: #3a2f29;
-  /* Primary light — a very pale indigo wash for selected tabs and tinted chips */
-  --primary-light: #f4efea;
-  /* Primary dark — a deep indigo for text that sits on the pale wash (AA contrast) */
-  --primary-dark: #1c1613;
-  /* Accent — a restrained teal, used sparingly (for example the brand-icon sheen) */
-  --accent: #d9551f;
-  /* Color on primary — text and icons that sit on the solid indigo button */
-  --color-on-primary: #ffffff;
+  /* Color: Scan Green, light */
+  --bg: #F3F6F2;
+  --surface: #FFFFFF;
+  --surface-2: #EAF0EB;
+  --border: #E1E8E2;
+  --border-strong: #6B8175;
+  --text: #13261E;
+  --text-muted: #52635A;
+  --primary: #0F3D2E;
+  --primary-hover: #0B2F23;
+  --on-primary: #FFFFFF;
+  --accent: #6FD6A8;
+  --success: #1F6B45;
+  --success-bg: #E3F1E8;
+  --warning: #8A5300;
+  --error: #B3261E;
+  --error-bg: #FBECEA;
+  --focus: #0F3D2E;
+  --nav-active-bg: #DDEBE2;
+  --disabled-bg: #E9EEEA;
+  --disabled-text: #7C8A82;
+  --skeleton: #E1E8E2;
+  --scrim: rgba(11, 31, 23, 0.48);
+  --snap-bg: #0F3D2E;
+  --snap-fg: #FFFFFF;
+  /* Toast icons sit on the dark toast in both themes (spec section 9.1) */
+  --toast-success-ic: #7ED3A3;
+  --toast-error-ic: #F2A29B;
+  color-scheme: light;
 
-  /* Success — a dark green for “done” or export actions; white text stays readable */
-  --success: #1f1814;
-  /* Success hover — a bit darker than success, for hover on those buttons */
-  --success-hover: #3a2f29;
-  /* Success light — a pale green background for “synced” badges */
-  --success-light: #f4efea;
-  /* Amount — the green used for money totals so they read clearly as currency */
-  --color-amount: #1c1613;
+  /* Category tags */
+  --cat-meals-fg: #8A4B12;      --cat-meals-bg: #FBEADA;
+  --cat-transport-fg: #1F4F73;  --cat-transport-bg: #E3EEF5;
+  --cat-lodging-fg: #8A3A55;    --cat-lodging-bg: #F9E7ED;
+  --cat-office-fg: #3F5A1E;     --cat-office-bg: #EAF1DD;
+  --cat-other-fg: #52635A;      --cat-other-bg: #EAF0EB;
 
-  /* Warning — a brown-amber for caution text that still meets contrast on white */
-  --warning: #a8401a;
-  /* Danger — a deep red for delete / error text */
-  --danger: #b3261e;
-  /* Danger hover — a darker red for hover on danger controls */
-  --danger-hover: #8c1d17;
-  /* Danger light — a pale pink background behind danger buttons */
-  --danger-light: #fdf1ef;
-  /* Danger border — the outline on those pale danger buttons */
-  --danger-border: #f0c8c3;
+  /* Type */
+  --font-sans: "Libre Franklin", system-ui, "Segoe UI", Arial, sans-serif;
+  --text-display: 2.75rem;   /* 44px */  --lh-display: 1.1;
+  --text-h1: 1.75rem;        /* 28px */  --lh-h1: 1.2;
+  --text-h2: 1.375rem;       /* 22px */  --lh-h2: 1.25;
+  --text-h3: 1.0625rem;      /* 17px */  --lh-h3: 1.3;
+  --text-body: 1rem;         /* 16px */  --lh-body: 1.5;
+  --text-small: 0.875rem;    /* 14px */  --lh-small: 1.45;
+  --text-label: 0.8125rem;   /* 13px */  --lh-label: 1.35;
+  --text-amount: 1rem;       /* 16px */  --lh-amount: 1.3;
 
-  /* Page background — a clearly indigo-tinted gray so white cards pop at a glance */
-  --bg-main: #f4efea;
-  /* Card background — clean white surfaces (cards, header, dialogs) */
-  --bg-card: #ffffff;
-  /* Muted surface — slightly shaded areas such as card headers and toolbars */
-  --bg-muted: #f8f5f1;
-  /* Hover surface — a touch darker than muted, for hover on rows and secondary buttons */
-  --bg-hover: #f2ece6;
-  /* Input background — fields and the report dropdown */
-  --bg-input: #ffffff;
-  /* Header background (legacy alias; the visible bar uses --header-band) */
-  --bg-header: var(--header-band);
-  /* Sidebar (unused on this layout, kept so older rules still resolve) */
-  --bg-sidebar: #ffffff;
+  /* Spacing (4/8 grid) */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+  --screen-edge: 20px;
 
-  /* Header band — rich indigo. Ends at #1f1814 rather than the brighter
-     #3a2f29 so white text stays WCAG AA (white on #3a2f29 is just under 4.5:1). */
-  --header-band: #ffffff;
-  /* Header foreground — white text and icons on the indigo band */
-  --header-fg: #1c1613;
-  /* Header muted — slightly soft white for secondary header labels */
-  --header-fg-muted: #655b54;
-  /* Header controls — white chips with a thin line on the white header */
-  --header-control-bg: #ffffff;
-  --header-control-border: #e4dcd4;
-  --header-control-hover: #f2ece6;
+  /* Radius */
+  --radius-xs: 6px;    /* tags, small chips */
+  --radius-sm: 8px;    /* active nav tile, thumbnails */
+  --radius-md: 12px;   /* buttons, inputs, cards, lists */
+  --radius-lg: 16px;   /* Snap button, dialogs, sheets (top corners) */
+  --radius-full: 999px;/* switches and round icon buttons only */
 
-  /* Primary button fill — solid near-black pill */
-  --btn-primary-bg: #1f1814;
-  --btn-primary-bg-hover: #3a2f29;
+  /* Shadow */
+  --shadow-snap: 0 1px 2px rgba(15, 61, 46, 0.18), 0 8px 20px rgba(15, 61, 46, 0.14);
+  --shadow-float: 0 2px 6px rgba(19, 38, 30, 0.10), 0 12px 28px rgba(19, 38, 30, 0.12);
+  --shadow-card: none;
 
-  /* Category badges — muted backgrounds, darker text (all AA), plus an accent strip.
-     Canonical categories are Meals, Transportation, Lodging, and Office Supplies.
-     Meals keeps the old --cat-meals-* colors; Lodging keeps --cat-lodging-*.
-     --cat-other-* is reserved for leftover stored values that do not map
-     (for example old “Client Meeting” or “Other” receipts). The unused
-     --cat-client-* tokens were removed. */
-  --cat-transport-bg: #f4efea;
-  --cat-transport-fg: #4a3f38;
-  --cat-transport-accent: #d9cfc6;
-  --cat-meals-bg: #f4efea;
-  --cat-meals-fg: #4a3f38;
-  --cat-meals-accent: #d9cfc6;
-  --cat-lodging-bg: #f4efea;
-  --cat-lodging-fg: #4a3f38;
-  --cat-lodging-accent: #d9cfc6;
-  --cat-office-bg: #f4efea;
-  --cat-office-fg: #4a3f38;
-  --cat-office-accent: #d9cfc6;
-  --cat-other-bg: #f4efea;
-  --cat-other-fg: #4a3f38;
-  --cat-other-accent: #d9cfc6;
+  /* Motion */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 240ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
 
-  /* PDF layout picker cards — selected state uses the primary indigo wash */
-  --layout-card-bg: var(--bg-card);
-  --layout-card-border: var(--border);
-  --layout-card-hover-bg: var(--bg-hover);
-  --layout-card-selected-bg: #f8f5f1;
-  --layout-card-selected-border: #1f1814;
-  /* Diagram ink/fill for the little page thumbnails on each layout card */
-  --layout-diagram-ink: #655b54;
-  --layout-diagram-page: #ffffff;
-  --layout-diagram-slot: #eee8e2;
-
-  /* Border — default hairline around cards and inputs */
-  --border: #eee8e2;
-  /* Border strong — a slightly darker line for hover and emphasis */
-  --border-strong: #d9cfc6;
-  /* Border focus — the ring color when a control is focused from the keyboard */
-  --border-focus: #d9551f;
-
-  /* Text main — near-black body copy */
-  --text-main: #1c1613;
-  /* Text muted — secondary labels; dark enough for WCAG AA on the page background */
-  --text-muted: #655b54;
-  /* Text light — placeholders and decorative icons, not long body text */
-  --text-light: #6f655d;
-
-  /* Type scale — a small set of sizes so headings, body, and captions stay consistent */
-  --font-sans: "Figtree", system-ui, "Segoe UI", Arial, sans-serif;
+  /* Older size, shadow and motion names still used across css/*.css */
   --font-xs: 0.75rem;
   --font-sm: 0.8125rem;
   --font-md: 0.875rem;
@@ -136,21 +95,68 @@
   --font-amount: 1.25rem;
   --line-height: 1.55;
   --letter-tight: -0.01em;
-
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-full: 9999px;
-
-  --shadow-sm: 0 1px 2px rgba(70, 45, 25, 0.05);
-  --shadow-md: 0 1px 2px rgba(70, 45, 25, 0.05), 0 12px 32px rgba(70, 45, 25, 0.08);
-  --shadow-lg: 0 2px 4px rgba(70, 45, 25, 0.05), 0 16px 40px rgba(70, 45, 25, 0.10);
-  --shadow-xl: 0 4px 8px rgba(70, 45, 25, 0.06), 0 24px 56px rgba(70, 45, 25, 0.14);
-
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: var(--shadow-float);
+  --shadow-xl: var(--shadow-float);
   --header-height: 64px;
   --nav-height: 60px;
-  --motion: 0.15s ease;
-  --press-scale: 0.98;
+  --motion: var(--dur-fast) var(--ease-out);
+  --press-scale: 1;
+}
+
+/* Map the old token names still used across css/*.css to the new ones,
+   so every rule picks up Scan Green without rewriting each file. */
+:root, [data-theme="dark"] {
+  --bg-main: var(--bg);
+  --bg-card: var(--surface);
+  --bg-muted: var(--surface-2);
+  --bg-hover: var(--surface-2);
+  --bg-input: var(--surface);
+  --text-main: var(--text);
+  --text-light: var(--text-muted);
+  --danger: var(--error);
+  --color-amount: var(--text);
+  --color-on-primary: var(--on-primary);
+  --btn-primary-bg: var(--primary);
+  --btn-primary-bg-hover: var(--primary-hover);
+  --border-focus: var(--focus);
+  --header-band: var(--surface);
+  --header-fg: var(--text);
+  --header-fg-muted: var(--text-muted);
+  --paper: var(--bg);
+
+  /* Other older names */
+  --primary-light: var(--surface-2);
+  --primary-dark: var(--primary);
+  --success-hover: var(--success);
+  --success-light: var(--success-bg);
+  --danger-hover: var(--error);
+  --danger-light: var(--error-bg);
+  --danger-border: var(--error);
+  --bg-header: var(--header-band);
+  --bg-sidebar: var(--surface);
+  --header-control-bg: var(--surface);
+  --header-control-border: var(--border-strong);
+  --header-control-hover: var(--surface-2);
+  --card-shadow: var(--shadow-card);
+
+  /* Category accent strips use each category's text color */
+  --cat-meals-accent: var(--cat-meals-fg);
+  --cat-transport-accent: var(--cat-transport-fg);
+  --cat-lodging-accent: var(--cat-lodging-fg);
+  --cat-office-accent: var(--cat-office-fg);
+  --cat-other-accent: var(--cat-other-fg);
+
+  /* PDF layout picker cards */
+  --layout-card-bg: var(--surface);
+  --layout-card-border: var(--border);
+  --layout-card-hover-bg: var(--surface-2);
+  --layout-card-selected-bg: var(--surface-2);
+  --layout-card-selected-border: var(--primary);
+  --layout-diagram-ink: var(--text-muted);
+  --layout-diagram-page: var(--surface);
+  --layout-diagram-slot: var(--surface-2);
 }
 
 * {

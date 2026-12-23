@@ -61,9 +61,9 @@ Object.assign(ExpenseApp.prototype, {
     document.getElementById('mLedRowsWrap').hidden = rows.length === 0;
     empty.hidden = rows.length !== 0;
     if (!rows.length) {
-      empty.innerHTML = this.allReceipts.length === 0
+      empty.innerHTML = '<svg class="empty-ic" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></svg>' + (this.allReceipts.length === 0
         ? '<b>No receipts yet</b><span>Add receipts and they show up here as a spreadsheet.</span>'
-        : `<b>Nothing in ${this._escape(range.label)}</b><span>Pick another range above.</span>`;
+        : `<b>Nothing in ${this._escape(range.label)}</b><span>Pick another range above.</span>`);
     }
 
     // Newest first on the phone; exports stay oldest first
@@ -140,7 +140,7 @@ Object.assign(ExpenseApp.prototype, {
           <input type="text" class="table-input" value="${this._escape(r.notes || '')}" data-field="notes" placeholder="Notes...">
         </td>
         <td>
-          <button class="btn btn-danger-soft btn-sm btn-icon btn-table-del" type="button" aria-label="Delete receipt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg></button>
+          <button class="btn btn-danger-soft btn-sm btn-icon btn-table-del" type="button" aria-label="Delete receipt"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></svg></button>
         </td>
       `;
 

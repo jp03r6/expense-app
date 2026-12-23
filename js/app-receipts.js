@@ -127,11 +127,11 @@ Object.assign(ExpenseApp.prototype, {
         </div>
         <div class="receipt-card-footer">
           <div class="card-actions">
-            <button class="btn btn-secondary btn-sm btn-icon btn-quick-rotate" type="button" aria-label="Rotate receipt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg></button>
+            <button class="btn btn-secondary btn-sm btn-icon btn-quick-rotate" type="button" aria-label="Rotate receipt"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"/></svg></button>
           </div>
           <div class="card-actions">
             <button class="btn btn-secondary btn-sm btn-edit" type="button">Edit</button>
-            <button class="btn btn-danger-soft btn-sm btn-delete" type="button">Delete</button>
+            <button class="btn btn-ghost-danger btn-sm btn-delete" type="button">Delete</button>
           </div>
         </div>
       `;

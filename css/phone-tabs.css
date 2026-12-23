@@ -13,8 +13,8 @@ html.is-phone .nav-tabs,
 html.is-phone .fab-btn {
   display: none !important;
 }
-html.is-phone:not([data-theme="dark"]) body {
-  background: #f4efea;
+html.is-phone body {
+  background: var(--bg);
 }
 html.is-phone .app-container {
   padding: 0 0 calc(var(--nav-height) + 24px + env(safe-area-inset-bottom, 0px));
@@ -151,10 +151,10 @@ html.show-home .mobile-nav-bar #navHome svg {
   gap: 8px;
   min-height: 44px;
   padding: 0 16px;
-  border: 1px solid var(--ph-line);
+  border: 1px solid var(--border-strong);
   border-radius: var(--ph-r);
   background: var(--ph-surface);
-  color: var(--ph-text);
+  color: var(--primary);
   font-size: 0.9375rem;
   font-weight: 600;
   white-space: nowrap;

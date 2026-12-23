@@ -1,70 +1,47 @@
+/* Native controls (date-picker icon, scrollbars) follow the dark theme */
+html[data-theme="dark"] { color-scheme: dark; }
+
 /* dark-mode.css - Dark mode. Part of css/app.css, split by screen. Order of the files in index.html matters. */
 /* ==========================================================================
-   Dark Mode — same token names as :root, retuned for a dim office-friendly look
+   Dark Mode: Scan Green, rebuilt in the green family
    ========================================================================== */
 
+/* Scan Green dark colors (Design Studio spec, section 2.2). Old names are
+   aliases defined in base.css, so they follow these values. */
 [data-theme="dark"] {
-  --primary: #f4efea;
-  --primary-hover: #ffffff;
-  --color-on-primary: #1c1613;
-  --success: #f4efea;
-  --success-hover: #ffffff;
-  --primary-light: #2a2320;
-  /* Lighter indigo so text on the pale-indigo wash still meets AA in the dark theme */
-  --primary-dark: #f4efea;
-  --accent: #e8703d;
-  --success-light: #2a2320;
-  --warning: #f0a37f;
-  --danger: #f08a80;
-  --danger-hover: #f5aaa2;
-  --danger-light: #3a1d1a;
-  --danger-border: #6b2e28;
-  --color-amount: #f4efea;
+  --bg: #0E1713;
+  --surface: #16211C;
+  --surface-2: #1D2A24;
+  --border: #2A3A32;
+  --border-strong: #6B8278;
+  --text: #E8EFEA;
+  --text-muted: #A3B3AA;
+  --primary: #6FD6A8;
+  --primary-hover: #8BE0BC;
+  --on-primary: #0B2A1F;
+  --accent: #6FD6A8;
+  --success: #7ED3A3;
+  --success-bg: #173325;
+  --warning: #F0BE6E;
+  --error: #F2A29B;
+  --error-bg: #3A1F1C;
+  --focus: #6FD6A8;
+  --nav-active-bg: #23402F;
+  --disabled-bg: #1D2A24;
+  --disabled-text: #6F8078;
+  --skeleton: #22302A;
+  --scrim: rgba(0, 0, 0, 0.6);
+  --snap-bg: #0F3D2E;
+  --snap-fg: #FFFFFF;
 
-  --bg-main: #15110f;
-  --bg-card: #1f1a17;
-  --bg-muted: #27211d;
-  --bg-hover: #2f2823;
-  --bg-input: #27211d;
-  --bg-header: var(--header-band);
-  --bg-sidebar: #1f1a17;
-  --header-band: #1f1a17;
-  --header-fg: #f4efea;
-  --header-fg-muted: #b5a99f;
-  --header-control-bg: #27211d;
-  --header-control-border: #3a322c;
-  --header-control-hover: #2f2823;
-  --btn-primary-bg: #f4efea;
-  --btn-primary-bg-hover: #ffffff;
+  --cat-meals-fg: #F2C49A;      --cat-meals-bg: #3A2A1C;
+  --cat-transport-fg: #A9CCE6;  --cat-transport-bg: #1B2E3D;
+  --cat-lodging-fg: #F0B3C6;    --cat-lodging-bg: #3A2230;
+  --cat-office-fg: #C6DBA0;     --cat-office-bg: #26331A;
+  --cat-other-fg: #A3B3AA;      --cat-other-bg: #1D2A24;
 
-  --cat-transport-bg: #2a2320;
-  --cat-transport-fg: #d9cfc6;
-  --cat-transport-accent: #4a3f38;
-  --cat-meals-bg: #2a2320;
-  --cat-meals-fg: #d9cfc6;
-  --cat-meals-accent: #4a3f38;
-  --cat-lodging-bg: #2a2320;
-  --cat-lodging-fg: #d9cfc6;
-  --cat-lodging-accent: #4a3f38;
-  --cat-office-bg: #2a2320;
-  --cat-office-fg: #d9cfc6;
-  --cat-office-accent: #4a3f38;
-  --cat-other-bg: #2a2320;
-  --cat-other-fg: #d9cfc6;
-  --cat-other-accent: #4a3f38;
-
-  --border: #3a322c;
-  --border-strong: #4d433c;
-  --border-focus: #e8703d;
-
-  --text-main: #f4efea;
-  --text-muted: #b5a99f;
-  --text-light: #a3978d;
-
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.45);
-  --shadow-md: 0 4px 10px -2px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.35);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.55), 0 4px 6px -4px rgb(0 0 0 / 0.4);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.6), 0 8px 10px -6px rgb(0 0 0 / 0.45);
+  --shadow-snap: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 20px rgba(0, 0, 0, 0.35);
+  --shadow-float: 0 2px 6px rgba(0, 0, 0, 0.45), 0 12px 28px rgba(0, 0, 0, 0.5);
 }
 
 /* A few components still need explicit dark tweaks beyond the tokens */
@@ -78,10 +55,6 @@
 [data-theme="dark"] .stats-pill #headerTotal {
   background: #ffffff;
   color: #1c1613;
-}
-[data-theme="dark"] {
-  --layout-diagram-page: #1c1613;
-  --layout-card-selected-border: var(--primary-dark);
 }
 [data-theme="dark"] .layout-card:has(.layout-radio:checked) {
   border-color: var(--layout-card-selected-border);

@@ -2,29 +2,17 @@
 /* ==========================================================================
    Julio style layer (Dec 2026 redesign)
    Warm paper page, one white rounded workspace, dark pill tabs and buttons,
-   Figtree type, burnt orange only where something needs attention.
+   Libre Franklin type (Scan Green, Dec 23, 2026).
    Sits last so it wins over older rules above without rewriting them.
    ========================================================================== */
-:root {
-  --paper: #f4efea;
-  --accent-ink: #a8401a;
-  --accent-bg: #fdf0e8;
-  --card-shadow: 0 1px 2px rgba(70, 45, 25, 0.05), 0 12px 32px rgba(70, 45, 25, 0.08);
-  --pill: 999px;
-}
-[data-theme="dark"] {
-  --paper: #15110f;
-  --accent-ink: #f0a37f;
-  --accent-bg: #3a2418;
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
-}
+:root { --pill: 999px; }
 
 body { font-weight: 400; }
 h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.01em; }
 
-/* One visible focus ring everywhere, in the accent color */
+/* One visible focus ring everywhere, in the focus color */
 :where(button, a, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -144,7 +132,7 @@ html:not(.is-phone) .app-header .sync-badge.syncing,
 html:not(.is-phone) .app-header .sync-badge.synced { color: var(--text-main); }
 .sync-badge.synced .sync-indicator { background: var(--text-main); }
 .sync-badge.syncing .sync-indicator,
-.sync-badge.online .sync-indicator { background: var(--accent); }
+.sync-badge.online .sync-indicator { background: var(--primary); }
 
 /* The one white workspace on paper */
 html:not(.is-phone) .app-container {
@@ -292,8 +280,8 @@ html:not(.is-phone) .receipt-card-footer {
   border: 1px solid var(--border);
 }
 .receipt-type-badge.type-pdf {
-  background: var(--accent-bg);
-  color: var(--accent-ink);
+  background: var(--surface-2);
+  color: var(--text);
 }
 
 /* Ledger, range, PDF and settings cards */
@@ -338,8 +326,7 @@ html:not(.is-phone) .ledger-table th {
 }
 .form-input:focus,
 .table-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgb(217 85 31 / 0.15);
+  border-color: var(--primary);
 }
 
 /* Modals */
@@ -373,7 +360,7 @@ html:not(.is-phone) .ledger-table th {
 .toast { border-radius: 14px; }
 
 /* Phone: keep it simple, just pick up the warm palette and type */
-html.is-phone .ph-snap { box-shadow: 0 8px 24px rgba(31, 24, 20, 0.22); }
+html.is-phone .ph-snap { box-shadow: var(--shadow-snap); }
 html.is-phone .mt-fab { border-radius: var(--pill); }
 .ph-money, .mt-led-total, .ph-month-total { font-variant-numeric: tabular-nums; }
 
@@ -398,14 +385,14 @@ html:not(.is-phone) .report-hero-count-label {
   font-weight: 500;
 }
 html:not(.is-phone) .pdf-preview-panel {
-  background: #ebe4dd;
+  background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 20px;
 }
-html[data-theme="dark"]:not(.is-phone) .pdf-preview-panel { background: #27211d; }
+html[data-theme="dark"]:not(.is-phone) .pdf-preview-panel { background: var(--surface-2); }
 html:not(.is-phone) .pdf-preview-toolbar { color: var(--text-main); font-weight: 500; }
 html:not(.is-phone) .pdf-canvas-container {
-  box-shadow: 0 1px 2px rgba(70, 45, 25, 0.06), 0 16px 40px rgba(70, 45, 25, 0.16);
+  box-shadow: var(--shadow-float);
 }
 
 /* ==========================================================================
@@ -439,7 +426,7 @@ html.show-sign-in body {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 24px;
-  box-shadow: var(--card-shadow, 0 1px 2px rgba(70, 45, 25, 0.05), 0 12px 32px rgba(70, 45, 25, 0.08));
+  box-shadow: var(--shadow-card);
   padding: 32px 28px;
   animation: sign-in-enter 0.45s ease both;
 }
@@ -477,9 +464,9 @@ html.show-sign-in body {
 }
 .sign-in-page .form-input:focus,
 .sign-in-page .form-input:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-color: var(--accent);
+  border-color: var(--primary);
   box-shadow: none;
 }
 .sign-in-submit {
@@ -582,3 +569,580 @@ html:not(.is-phone) .brand-icon,
 }
 .brand-logo { display: block; width: auto; height: 100%; }
 .ph-brand .brand-logo { height: 35px; }
+
+/* ---- Scan Green type scale (Design Studio spec, section 2.6), Libre Franklin ---- */
+body {
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+}
+h1, h2, h3, h4 { font-weight: 700; }
+
+/* H1: screen titles */
+.page-title,
+html.is-phone .mt-top h1,
+html.is-phone .mt h1,
+.sign-in-title {
+  font-size: var(--text-h1);
+  line-height: var(--lh-h1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+/* H2: section titles and dialog titles */
+.card-title,
+.modal-header h3,
+.ph-sheet-title,
+.mt-section,
+.settings-section-title {
+  font-size: var(--text-h2);
+  line-height: var(--lh-h2);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+/* Display: big totals */
+.ph-month-total,
+html:not(.is-phone) .report-hero-total {
+  font-size: var(--text-display);
+  line-height: var(--lh-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+/* Labels: field labels, tags */
+.field-label {
+  font-size: var(--text-label);
+  line-height: var(--lh-label);
+  font-weight: 500;
+}
+/* Buttons */
+.btn { font-size: var(--text-body); font-weight: 600; }
+
+/* Tabular numbers everywhere money appears */
+.ph-money, .mt-led-total, .ph-month-total, .receipt-amount, .report-hero-total,
+#headerTotal, .ledger-table td, .ph-detail-amount, .mt-money, .mt-bars .amt {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Phosphor Regular icons (Design Studio spec, section 3) ----
+   Phosphor icons are filled shapes, so the old outline-stroke rules
+   (fill: none; stroke) would hide them. */
+svg[fill="currentColor"] {
+  fill: currentColor;
+  stroke: none;
+}
+.btn svg[fill="currentColor"], .btn-icon svg[fill="currentColor"], .btn-round svg[fill="currentColor"],
+.phone-home svg[fill="currentColor"], .mt svg[fill="currentColor"], .ph-sheet svg[fill="currentColor"] {
+  width: 20px;
+  height: 20px;
+}
+.ph-sheet-option svg[fill="currentColor"], .mt-li-ic svg[fill="currentColor"] {
+  width: 24px;
+  height: 24px;
+}
+.ph-sheet-option svg[fill="currentColor"] { color: var(--primary); }
+.phone-home .ph-snap svg[fill="currentColor"] { width: 52px; height: 52px; }
+.dropzone svg[fill="currentColor"], .upload-dropzone svg[fill="currentColor"] { width: 40px; height: 40px; color: var(--primary); }
+
+/* ---- Scan Green radius scale (Design Studio spec, step 5 and section 2.7) ----
+   6 px tags, 8 px small tiles and chips, 12 px buttons, inputs, cards and lists,
+   16 px Snap button, dialogs and sheet top corners. Full round only for
+   switches and round icon buttons. */
+:root { --pill: var(--radius-md); }
+.btn { border-radius: var(--radius-md); }
+.btn-sm { border-radius: var(--radius-md); }
+.range-chip { border-radius: var(--radius-sm); }
+html.is-phone .mt-fab { border-radius: var(--radius-md); }
+.category-badge, .receipt-type-badge { border-radius: var(--radius-xs); }
+.sync-badge, .stats-pill, .stats-pill #headerTotal { border-radius: var(--radius-sm); }
+.badge-count { border-radius: var(--radius-xs); }
+
+/* Cards and lists: 12 px, one thin line, no shadow */
+html:not(.is-phone) .app-container { border-radius: var(--radius-lg); box-shadow: none; border: 1px solid var(--border); }
+html:not(.is-phone) .receipt-card,
+html:not(.is-phone) .report-hero,
+html:not(.is-phone) .ledger-container,
+html:not(.is-phone) .date-range-card,
+html:not(.is-phone) .settings-card,
+html:not(.is-phone) .pdf-settings-panel,
+html:not(.is-phone) .pdf-preview-panel,
+.receipt-card, .ledger-container, .date-range-card, .settings-card, .pdf-settings-panel {
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+html:not(.is-phone) .receipt-card:hover { transform: none; }
+.layout-card { border-radius: var(--radius-md); }
+
+/* ---- Scan Green navigation (Design Studio spec, step 6 and section 4.5) ---- */
+/* Phone bottom bar: 72 px plus safe area, active icon on a 44 x 28 px tile */
+html.is-phone .mobile-nav-bar {
+  height: calc(72px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+html.is-phone .mobile-nav-item {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+html.is-phone .mobile-nav-item svg {
+  width: 22px;
+  height: 22px;
+  padding: 3px 11px;
+  border-radius: var(--radius-sm);
+}
+html.is-phone .mobile-nav-item.active,
+html.show-home .mobile-nav-bar #navHome { color: var(--primary); }
+html.is-phone .mobile-nav-item.active svg,
+html.show-home .mobile-nav-bar #navHome svg { background: var(--nav-active-bg); }
+html.show-home .mobile-nav-bar .mobile-nav-item.active:not(#navHome) { color: var(--text-muted); }
+
+/* Desktop header: surface with a 1 px bottom line */
+html:not(.is-phone) .app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  max-width: none;
+  padding: 0 max(28px, calc((100% - 1280px) / 2 + 28px));
+}
+html:not(.is-phone) .app-container {
+  background: transparent;
+  border: 0;
+  margin-top: 0;
+}
+
+/* Desktop tabs: underline style instead of dark pills */
+html:not(.is-phone) .nav-tabs {
+  align-self: stretch;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0;
+  gap: var(--space-2);
+}
+html:not(.is-phone) .tab-btn {
+  border-radius: 0;
+  padding: 10px 14px;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+html:not(.is-phone) .tab-btn:hover { color: var(--text); background: transparent; }
+html:not(.is-phone) .tab-btn.active {
+  background: transparent;
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  font-weight: 600;
+}
+html:not(.is-phone) .tab-btn.active .badge-count,
+html[data-theme="dark"]:not(.is-phone) .tab-btn.active .badge-count,
+.badge-count {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* ---- Scan Green category and status colors (Design Studio spec, step 7) ---- */
+.category-badge {
+  border: 0;
+  border-radius: var(--radius-xs);
+  padding: 2px 8px;
+  font-size: var(--text-label);
+  line-height: var(--lh-label);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+/* PDF mark: neutral, not the old burnt-orange */
+.receipt-type-badge.type-pdf,
+[data-theme="dark"] .type-pdf {
+  background: var(--surface-2);
+  color: var(--text);
+}
+[data-theme="dark"] .type-img {
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+
+/* ---- Scan Green buttons and inputs (Design Studio spec, step 8, sections 4.1 and 4.2) ---- */
+.btn {
+  min-height: 48px;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.btn-sm { min-height: 40px; }
+.btn-primary,
+.btn-success {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  box-shadow: none;
+}
+.btn-primary:hover,
+.btn-success:hover,
+.btn-primary:active,
+.btn-success:active {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+.btn-secondary {
+  background: var(--surface);
+  color: var(--primary);
+  border: 1px solid var(--border-strong);
+}
+.btn-secondary:hover,
+.btn-secondary:active { background: var(--surface-2); border-color: var(--border-strong); }
+/* Destructive: outlined error; solid only inside a delete confirmation */
+.btn-danger-soft,
+.btn-danger {
+  background: var(--surface);
+  color: var(--error);
+  border: 1px solid var(--error);
+  box-shadow: none;
+}
+.btn-danger-soft:hover,
+.btn-danger:hover { background: var(--error-bg); color: var(--error); }
+
+/* Disabled */
+.btn:disabled,
+.btn[aria-disabled="true"],
+.mt-btn:disabled,
+.mt-big-btn:disabled,
+#btnCompilePdf:disabled,
+.sign-in-submit:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+  border-color: var(--disabled-bg);
+  box-shadow: none;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* Focus ring */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Text inputs and selects */
+.form-input,
+.report-select,
+select.form-input {
+  min-height: 48px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  padding: 0 14px;
+  color: var(--text);
+}
+.form-input::placeholder { color: var(--text-muted); opacity: 1; }
+.form-input:focus,
+.table-input:focus,
+.report-select:focus {
+  border-color: var(--primary);
+  box-shadow: none;
+}
+.form-input:disabled,
+.report-select:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+}
+.field-label {
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+/* Category filter chips and date range chips: 8 px corners, secondary style */
+.mt-chip,
+.range-chip {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--primary);
+  font-weight: 600;
+}
+.mt-chip { min-height: 36px; }
+.mt-chip[aria-pressed="true"],
+.range-chip[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.mt-chip[aria-pressed="true"] .n,
+.range-chip[aria-pressed="true"] .range-chip-count { color: var(--on-primary); }
+
+/* File picker / dropzone */
+.dropzone, .upload-dropzone {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.dropzone:hover, .dropzone.drag-over {
+  background: var(--surface-2);
+  border-color: var(--primary);
+}
+.dropzone-title { font-size: var(--text-body); font-weight: 600; }
+.dropzone-hint { font-size: var(--text-small); color: var(--text-muted); }
+
+/* ---- Scan Green sign-in screen (Design Studio spec, step 9, section 4.10) ---- */
+html.show-sign-in body, .sign-in-page { background: var(--bg); }
+.sign-in-card {
+  width: min(100%, 400px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+  padding: 32px 24px;
+  animation: none;
+}
+.sign-in-logo { width: 104px; }
+.sign-in-title {
+  font-size: var(--text-h1);
+  line-height: var(--lh-h1);
+  font-weight: 700;
+  text-align: center;
+}
+.sign-in-lead {
+  font-size: var(--text-body);
+  color: var(--text-muted);
+  text-align: center;
+}
+.sign-in-submit {
+  min-height: 52px;
+  border-radius: var(--radius-md);
+}
+.sign-in-page .sign-in-submit:hover,
+.sign-in-page .sign-in-submit:active { transform: none; }
+.sign-in-page .account-link {
+  display: block;
+  text-align: left;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  background: none;
+}
+.sign-in-page .account-message {
+  color: var(--text-muted);
+  font-size: var(--text-small);
+}
+.sign-in-page .account-message[data-type="error"] { color: var(--error); }
+.sign-in-page .account-message[data-type="success"] { color: var(--success); }
+.sign-in-invite { font-size: var(--text-small); color: var(--text-muted); }
+@media (max-width: 420px) {
+  .sign-in-card { border-radius: var(--radius-lg); }
+}
+
+/* ---- Scan Green lists and desktop receipt cards (Design Studio spec, step 10, sections 4.3 and 4.4) ---- */
+/* Phone lists: one bordered container, rows separated by 1 px lines */
+html.is-phone .mt-list {
+  margin: 0 var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+html.is-phone .mt-row {
+  padding: 13px var(--space-4);
+  min-height: 64px;
+}
+.mt-row + .mt-row { border-top: 1px solid var(--border); }
+.mt-row-t b { font-size: 0.9375rem; font-weight: 600; }
+.mt-row-t small { font-size: var(--text-label); }
+.mt-money {
+  font-size: var(--text-amount);
+  font-weight: 600;
+  color: var(--text);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.mt-thumb {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.mt-led-total {
+  font-size: var(--text-display);
+  line-height: var(--lh-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Desktop receipt cards */
+.receipt-thumb-wrapper { background: var(--surface-2); }
+.receipt-thumb { border-radius: var(--radius-sm); }
+.receipt-amount {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* Delete is a ghost button in error text, so it does not pull the eye */
+.btn-ghost-danger {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--error);
+  box-shadow: none;
+}
+.btn-ghost-danger:hover { background: var(--error-bg); color: var(--error); }
+
+/* Ledger table */
+.ledger-table th {
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.ledger-table td { font-variant-numeric: tabular-nums; }
+
+/* ---- Scan Green dialogs, sheets and toasts (Design Studio spec, step 11, section 4.6) ---- */
+.modal-overlay {
+  background: var(--scrim);
+  backdrop-filter: none;
+}
+.modal-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+  max-width: 560px;
+}
+.modal-card.modal-card-800 { max-width: 800px; }
+.modal-header h3 {
+  font-size: var(--text-h2);
+  line-height: var(--lh-h2);
+  font-weight: 700;
+}
+
+/* Phone sheets */
+html.is-phone .ph-sheet,
+.ph-sheet {
+  background: var(--surface);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: var(--shadow-float);
+  padding: var(--space-6) var(--screen-edge) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.ph-sheet-grab {
+  width: 36px;
+  height: 4px;
+  background: var(--border-strong);
+}
+.ph-sheet-title { font-size: var(--text-h2); line-height: var(--lh-h2); font-weight: 700; }
+/* Sheet options: plain rows with a 24 px icon, not outlined boxes */
+.ph-sheet .ph-sheet-option {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  padding: 12px 4px;
+}
+.ph-sheet .ph-sheet-option + .ph-sheet-option { border-top: 1px solid var(--border); border-radius: 0; }
+.ph-sheet .ph-sheet-option:active { background: var(--surface-2); }
+.ph-sheet-option svg[fill="currentColor"] { color: var(--primary); }
+.ph-sheet-primary { border-radius: var(--radius-md); font-weight: 600; }
+.ph-field label { font-size: var(--text-label); font-weight: 500; color: var(--text); }
+.ph-field input { border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); }
+
+/* Toasts */
+.toast,
+.toast.success,
+.toast.info,
+.toast.error {
+  background: var(--text);
+  color: var(--surface);
+  border-left: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+  font-size: var(--text-small);
+  font-weight: 500;
+  padding: var(--space-4);
+}
+[data-theme="dark"] .toast,
+[data-theme="dark"] .toast.success,
+[data-theme="dark"] .toast.info,
+[data-theme="dark"] .toast.error {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.toast-ic { width: 20px; height: 20px; flex: none; }
+.toast.success .toast-ic { color: var(--toast-success-ic); }
+.toast.error .toast-ic { color: var(--toast-error-ic); }
+html.is-phone .toast-container { bottom: calc(72px + 16px + env(safe-area-inset-bottom, 0px)); }
+
+/* ---- Scan Green empty states (Design Studio spec, step 12, section 4.7) ---- */
+.empty-ic {
+  display: block;
+  width: 40px;
+  height: 40px;
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+}
+/* Phone lists: left-aligned */
+html.is-phone .mt-empty {
+  text-align: left;
+  padding: 24px var(--screen-edge);
+}
+html.is-phone .mt-empty .mt-actions { justify-content: flex-start; }
+.ph-empty { font-size: var(--text-small); }
+.mt-empty b { font-size: var(--text-h3); font-weight: 600; }
+.mt-empty span { font-size: var(--text-small); }
+/* Desktop empty panel: centered */
+.empty-state .empty-ic { margin-left: auto; margin-right: auto; }
+
+/* ---- Scan Green dark mode pass and leftover colors (Design Studio spec, step 13) ---- */
+/* Switches: on = primary, off = border-strong */
+.toggle-switch { background: var(--border-strong); }
+.toggle-switch:checked,
+.mt .toggle-switch:checked,
+.ph-sheet .toggle-switch:checked { background: var(--primary); }
+[data-theme="dark"] .toggle-switch:not(:checked) { background: var(--border-strong); }
+
+/* Settings rows: icon without a colored tile */
+.mt-li-ic { background: transparent; color: var(--text-muted); width: 24px; height: 24px; }
+/* Settings section headings: sentence case, not all caps (spec section 8) */
+.mt-section {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--text-h3);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Receipt thumbnails sit on surface-2 */
+.receipt-thumb-wrapper, .table-thumb { background: var(--surface-2); }
+.mt-thumb, .ph-detail-photo { background: var(--surface-2); }
+.receipt-type-badge.type-img { background: var(--surface-2); color: var(--text-muted); }
+.ph-action.danger,
+[data-theme="dark"] .ph-action.danger { color: var(--error); }
+
+/* Status badge */
+.sync-badge.syncing { background: var(--surface-2); color: var(--text); }
+.sync-indicator { background: var(--text-muted); }
+
+/* PDF preview area */
+.pdf-preview-panel,
+html:not(.is-phone) .pdf-preview-panel,
+html[data-theme="dark"]:not(.is-phone) .pdf-preview-panel { background: var(--surface-2); }
+.pdf-preview-toolbar,
+html:not(.is-phone) .pdf-preview-toolbar { color: var(--text); }
+.pdf-preview-updating { background: var(--scrim); color: #FFFFFF; }
+
+/* Dark mode: solid destructive stays readable */
+[data-theme="dark"] .btn-danger { background: var(--surface); color: var(--error); }
+
+/* ---- v34 review: invisible 44 px hit areas (spec section 9.5) ----
+   Chips stay 36 px tall and switches 28 px tall, but taps count within
+   44 px. Chip rows have an 8 px row gap, so hit areas of stacked rows
+   meet but do not overlap. The switch knob uses ::after, so its hit
+   area uses ::before. */
+.mt-chip {
+  position: relative;
+}
+.mt-chip::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+.mt-chips { row-gap: 8px; }
+.toggle-switch::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+
+/* v34 review: desktop Ledger Payment Method select fits "Corporate Card" */
+html:not(.is-phone) .ledger-table select[data-field="paymentMethod"] { min-width: 152px; }

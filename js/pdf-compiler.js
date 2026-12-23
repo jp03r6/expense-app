@@ -203,7 +203,7 @@ class PdfCompiler {
           y: pageHeight - margin - 60,
           width: pageWidth - (margin * 2),
           height: 60,
-          color: rgb(0.12, 0.094, 0.078) // Ink (matches the app)
+          color: rgb(0.059, 0.239, 0.180) // Scan Green #0F3D2E (matches the app)
         });
 
         page.drawText('EXPENSE REPORT SUMMARY', {
@@ -238,7 +238,7 @@ class PdfCompiler {
           y: pageHeight - margin - 36,
           width: pageWidth - (margin * 2),
           height: 36,
-          color: rgb(0.12, 0.094, 0.078)
+          color: rgb(0.059, 0.239, 0.180)
         });
         page.drawText('EXPENSE REPORT SUMMARY (continued)', {
           x: margin + 20,
