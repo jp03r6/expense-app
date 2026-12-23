@@ -1,5 +1,4 @@
-/* sync-qr.css - Reduced motion, and the dark-mode color of the on/off switches. Part of css/app.css, split by screen. Order of the files in index.html matters. */
-/* The QR code and scanner styles went away with the old device-to-device Sync (v32). The file keeps its name so the load order stays easy to follow. */
+/* motion-and-switch-dark.css - Reduced motion, and the dark-mode color of the on/off switches. Part of css/app.css, split by screen. Order of the files in index.html matters. */
 
 /* Respect users who prefer less motion (vestibular sensitivity, OS setting) */
 @media (prefers-reduced-motion: reduce) {

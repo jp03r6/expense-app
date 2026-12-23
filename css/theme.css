@@ -548,7 +548,6 @@ html.show-sign-in body {
 #uploadPreviewSection { display: none; flex-direction: column; gap: 10px; }
 .settings-column { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
 .modal-card.modal-card-800 { max-width: 800px; }
-.modal-card.modal-card-440 { max-width: 440px; }
 .mt-date .m, .mt-date .d { display: block; }
 .ledger-table td.ledger-empty { text-align: center; color: var(--text-muted); padding: 30px; }
 .ledger-table td.td-index { font-weight: 700; color: var(--primary); text-align: center; }

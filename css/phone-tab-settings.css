@@ -1,7 +1,6 @@
 /* phone-tab-settings.css - Phone Settings tab and the account (sign-in) panel. Was part of phone-tabs.css. */
 /* Settings (phone): bottom bar label, grouped list rows */
-.nav-label-phone,
-.m-icon {
+.nav-label-phone {
   display: none;
 }
 html.is-phone .nav-label-desk {
@@ -111,9 +110,6 @@ label.mt-li:active {
 .mt-li-chev {
   color: var(--ph-muted);
 }
-
-/* phone-only icons never render on laptop */
-html:not(.is-phone) .m-icon{display:none!important}
 
 /* Export-backup sheet: centered card when it shows on a laptop (Safari) */
 html:not(.is-phone) #modalBackup{align-items:center;padding:24px}

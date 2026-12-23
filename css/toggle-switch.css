@@ -1,5 +1,5 @@
-/* settings-sync.css - Settings: the on/off switch style (dark mode, PDF cover). Part of css/app.css, split by screen. Order of the files in index.html matters. */
-/* The old device-to-device Sync card was removed in v32; the switch style is still used by the Dark mode and PDF cover switches. */
+/* toggle-switch.css - Settings: the on/off switch style (dark mode, PDF cover). Part of css/app.css, split by screen. Order of the files in index.html matters. */
+/* Used by the Dark mode and PDF cover switches. */
 .sync-switch {
   appearance: none;
   -webkit-appearance: none;
