@@ -15,16 +15,16 @@
 .ph-sheet,
 .mt,
 html.is-phone .mobile-nav-bar {
-  --ph-primary: #1f1814;
-  --ph-on-primary: #ffffff;
-  --ph-primary-hover: #3a2f29;
-  --ph-primary-wash: #f4efea;
-  --ph-money: #1c1613;
-  --ph-bg: #f4efea;
-  --ph-surface: #FFFFFF;
-  --ph-line: #eee8e2;
-  --ph-text: #1c1613;
-  --ph-muted: #655b54;
+  --ph-bg: var(--bg);
+  --ph-surface: var(--surface);
+  --ph-text: var(--text);
+  --ph-muted: var(--text-muted);
+  --ph-line: var(--border);
+  --ph-money: var(--text);
+  --ph-primary: var(--primary);
+  --ph-on-primary: var(--on-primary);
+  --ph-primary-hover: var(--primary-hover);
+  --ph-primary-wash: var(--surface-2);
   --ph-s1: 8px;
   --ph-s2: 16px;
   --ph-s3: 24px;
@@ -52,7 +52,7 @@ html.show-home body > :not(#phoneHome):not(#accountSignedOut):not(.mobile-nav-ba
 }
 html.show-home body {
   padding: 0;
-  background: #f4efea;
+  background: var(--bg);
 }
 
 .phone-home svg {
@@ -234,19 +234,9 @@ html.show-home body {
 [data-theme="dark"] .ph-sheet,
 [data-theme="dark"] .mt,
 html.is-phone[data-theme="dark"] .mobile-nav-bar {
-  --ph-bg: #15110f;
-  --ph-surface: #1f1a17;
-  --ph-line: #3a322c;
-  --ph-text: #f4efea;
-  --ph-muted: #b5a99f;
-  --ph-money: #f4efea;
-  --ph-primary: #f4efea;
-  --ph-primary-hover: #ffffff;
-  --ph-primary-wash: #2a2320;
-  --ph-on-primary: #1c1613;
 }
 [data-theme="dark"].show-home body {
-  background: #1c1613;
+  background: var(--bg);
 }
 
 /* Home tab in the bottom bar: only on phones */

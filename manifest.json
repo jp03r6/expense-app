@@ -4,8 +4,8 @@
   "description": "Cross-platform expense report compiler, receipt scanner, and company spreadsheet companion.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f4efea",
-  "theme_color": "#f4efea",
+  "background_color": "#F3F6F2",
+  "theme_color": "#F3F6F2",
   "orientation": "any",
   "icons": [
     { "src": "./icons/icon-192-receipt-scan.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

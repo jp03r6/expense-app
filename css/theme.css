@@ -5,26 +5,14 @@
    Figtree type, burnt orange only where something needs attention.
    Sits last so it wins over older rules above without rewriting them.
    ========================================================================== */
-:root {
-  --paper: #f4efea;
-  --accent-ink: #a8401a;
-  --accent-bg: #fdf0e8;
-  --card-shadow: 0 1px 2px rgba(70, 45, 25, 0.05), 0 12px 32px rgba(70, 45, 25, 0.08);
-  --pill: 999px;
-}
-[data-theme="dark"] {
-  --paper: #15110f;
-  --accent-ink: #f0a37f;
-  --accent-bg: #3a2418;
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
-}
+:root { --pill: 999px; }
 
 body { font-weight: 400; }
 h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.01em; }
 
-/* One visible focus ring everywhere, in the accent color */
+/* One visible focus ring everywhere, in the focus color */
 :where(button, a, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -144,7 +132,7 @@ html:not(.is-phone) .app-header .sync-badge.syncing,
 html:not(.is-phone) .app-header .sync-badge.synced { color: var(--text-main); }
 .sync-badge.synced .sync-indicator { background: var(--text-main); }
 .sync-badge.syncing .sync-indicator,
-.sync-badge.online .sync-indicator { background: var(--accent); }
+.sync-badge.online .sync-indicator { background: var(--primary); }
 
 /* The one white workspace on paper */
 html:not(.is-phone) .app-container {
@@ -292,8 +280,8 @@ html:not(.is-phone) .receipt-card-footer {
   border: 1px solid var(--border);
 }
 .receipt-type-badge.type-pdf {
-  background: var(--accent-bg);
-  color: var(--accent-ink);
+  background: var(--surface-2);
+  color: var(--text);
 }
 
 /* Ledger, range, PDF and settings cards */
@@ -338,8 +326,7 @@ html:not(.is-phone) .ledger-table th {
 }
 .form-input:focus,
 .table-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgb(217 85 31 / 0.15);
+  border-color: var(--primary);
 }
 
 /* Modals */
@@ -373,7 +360,7 @@ html:not(.is-phone) .ledger-table th {
 .toast { border-radius: 14px; }
 
 /* Phone: keep it simple, just pick up the warm palette and type */
-html.is-phone .ph-snap { box-shadow: 0 8px 24px rgba(31, 24, 20, 0.22); }
+html.is-phone .ph-snap { box-shadow: var(--shadow-snap); }
 html.is-phone .mt-fab { border-radius: var(--pill); }
 .ph-money, .mt-led-total, .ph-month-total { font-variant-numeric: tabular-nums; }
 
@@ -398,14 +385,14 @@ html:not(.is-phone) .report-hero-count-label {
   font-weight: 500;
 }
 html:not(.is-phone) .pdf-preview-panel {
-  background: #ebe4dd;
+  background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 20px;
 }
-html[data-theme="dark"]:not(.is-phone) .pdf-preview-panel { background: #27211d; }
+html[data-theme="dark"]:not(.is-phone) .pdf-preview-panel { background: var(--surface-2); }
 html:not(.is-phone) .pdf-preview-toolbar { color: var(--text-main); font-weight: 500; }
 html:not(.is-phone) .pdf-canvas-container {
-  box-shadow: 0 1px 2px rgba(70, 45, 25, 0.06), 0 16px 40px rgba(70, 45, 25, 0.16);
+  box-shadow: var(--shadow-float);
 }
 
 /* ==========================================================================
@@ -439,7 +426,7 @@ html.show-sign-in body {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 24px;
-  box-shadow: var(--card-shadow, 0 1px 2px rgba(70, 45, 25, 0.05), 0 12px 32px rgba(70, 45, 25, 0.08));
+  box-shadow: var(--shadow-card);
   padding: 32px 28px;
   animation: sign-in-enter 0.45s ease both;
 }
@@ -477,9 +464,9 @@ html.show-sign-in body {
 }
 .sign-in-page .form-input:focus,
 .sign-in-page .form-input:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-color: var(--accent);
+  border-color: var(--primary);
   box-shadow: none;
 }
 .sign-in-submit {
