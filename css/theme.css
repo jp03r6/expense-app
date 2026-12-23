@@ -741,3 +741,24 @@ html[data-theme="dark"]:not(.is-phone) .tab-btn.active .badge-count,
   background: var(--surface-2);
   color: var(--text);
 }
+
+/* ---- Scan Green category and status colors (Design Studio spec, step 7) ---- */
+.category-badge {
+  border: 0;
+  border-radius: var(--radius-xs);
+  padding: 2px 8px;
+  font-size: var(--text-label);
+  line-height: var(--lh-label);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+/* PDF mark: neutral, not the old burnt-orange */
+.receipt-type-badge.type-pdf,
+[data-theme="dark"] .type-pdf {
+  background: var(--surface-2);
+  color: var(--text);
+}
+[data-theme="dark"] .type-img {
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
