@@ -641,3 +641,32 @@ svg[fill="currentColor"] {
 .ph-sheet-option svg[fill="currentColor"] { color: var(--primary); }
 .phone-home .ph-snap svg[fill="currentColor"] { width: 52px; height: 52px; }
 .dropzone svg[fill="currentColor"], .upload-dropzone svg[fill="currentColor"] { width: 40px; height: 40px; color: var(--primary); }
+
+/* ---- Scan Green radius scale (Design Studio spec, step 5 and section 2.7) ----
+   6 px tags, 8 px small tiles and chips, 12 px buttons, inputs, cards and lists,
+   16 px Snap button, dialogs and sheet top corners. Full round only for
+   switches and round icon buttons. */
+:root { --pill: var(--radius-md); }
+.btn { border-radius: var(--radius-md); }
+.btn-sm { border-radius: var(--radius-md); }
+.range-chip { border-radius: var(--radius-sm); }
+html.is-phone .mt-fab { border-radius: var(--radius-md); }
+.category-badge, .receipt-type-badge { border-radius: var(--radius-xs); }
+.sync-badge, .stats-pill, .stats-pill #headerTotal { border-radius: var(--radius-sm); }
+.badge-count { border-radius: var(--radius-xs); }
+
+/* Cards and lists: 12 px, one thin line, no shadow */
+html:not(.is-phone) .app-container { border-radius: var(--radius-lg); box-shadow: none; border: 1px solid var(--border); }
+html:not(.is-phone) .receipt-card,
+html:not(.is-phone) .report-hero,
+html:not(.is-phone) .ledger-container,
+html:not(.is-phone) .date-range-card,
+html:not(.is-phone) .settings-card,
+html:not(.is-phone) .pdf-settings-panel,
+html:not(.is-phone) .pdf-preview-panel,
+.receipt-card, .ledger-container, .date-range-card, .settings-card, .pdf-settings-panel {
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+html:not(.is-phone) .receipt-card:hover { transform: none; }
+.layout-card { border-radius: var(--radius-md); }

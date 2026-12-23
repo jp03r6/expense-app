@@ -28,7 +28,7 @@ html.is-phone .mobile-nav-bar {
   --ph-s1: 8px;
   --ph-s2: 16px;
   --ph-s3: 24px;
-  --ph-r: 18px;
+  --ph-r: var(--radius-md);
 }
 .phone-home {
   display: none;
