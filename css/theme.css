@@ -2,7 +2,7 @@
 /* ==========================================================================
    Julio style layer (Dec 2026 redesign)
    Warm paper page, one white rounded workspace, dark pill tabs and buttons,
-   Figtree type, burnt orange only where something needs attention.
+   Libre Franklin type (Scan Green, Dec 23, 2026).
    Sits last so it wins over older rules above without rewriting them.
    ========================================================================== */
 :root { --pill: 999px; }
