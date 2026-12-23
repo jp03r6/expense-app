@@ -1059,9 +1059,8 @@ html.is-phone .ph-sheet,
   color: var(--text);
 }
 .toast-ic { width: 20px; height: 20px; flex: none; }
-.toast.success .toast-ic { color: var(--success); }
-.toast.error .toast-ic { color: var(--error); }
-[data-theme="dark"] .toast.success .toast-ic { color: var(--success); }
+.toast.success .toast-ic { color: var(--toast-success-ic); }
+.toast.error .toast-ic { color: var(--toast-error-ic); }
 html.is-phone .toast-container { bottom: calc(72px + 16px + env(safe-area-inset-bottom, 0px)); }
 
 /* ---- Scan Green empty states (Design Studio spec, step 12, section 4.7) ---- */

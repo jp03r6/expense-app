@@ -37,6 +37,9 @@
   --scrim: rgba(11, 31, 23, 0.48);
   --snap-bg: #0F3D2E;
   --snap-fg: #FFFFFF;
+  /* Toast icons sit on the dark toast in both themes (spec section 9.1) */
+  --toast-success-ic: #7ED3A3;
+  --toast-error-ic: #F2A29B;
 
   /* Category tags */
   --cat-meals-fg: #8A4B12;      --cat-meals-bg: #FBEADA;
