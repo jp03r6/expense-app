@@ -63,7 +63,12 @@ Sign-in on any other address will fail. A Firebase Hosting preview channel URL m
 │   ├── dark-mode.css          # Dark mode
 │   ├── sync-qr.css            # QR code and scanner
 │   ├── phone-home.css         # Phone home screen
-│   ├── phone-tabs.css         # Phone tabs, sheets, sign-in panel
+│   ├── phone-tabs.css         # Shared phone layout, bottom bar, sheets
+│   ├── phone-tab-receipts.css # Phone Receipts tab and detail sheet
+│   ├── phone-tab-ledger.css   # Phone Ledger tab
+│   ├── phone-tab-pdf.css      # Phone PDF tab
+│   ├── phone-tab-sheets.css   # Fields in phone sheets, range presets
+│   ├── phone-tab-settings.css # Phone Settings, Sync card, sign-in panel
 │   └── theme.css              # Julio style layer (must stay last)
 ├── js/
 │   ├── boot.js                # First-paint classes (phone home, sign-in, theme)
