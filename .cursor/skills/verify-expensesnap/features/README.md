@@ -27,14 +27,13 @@ This directory is the maintained source for verifying what a person can do in Ex
 
 ## Features
 
-- [Sign in](./sign-in.md): wrong password, right password, who-am-I in Settings, staying signed in after reload.
+- [Sign in](./sign-in.md): wrong password, right password, who-am-I in Settings, staying signed in after reload. Also checks that Settings has no old device-to-device Sync section (removed in v32) and that the Settings Version label matches sw.js.
 - [Add a receipt from a photo](./add-receipt-photo.md): choose an image, preview, fill the form, save, see it in the list and in Firestore.
 - [Add a receipt from a PDF](./add-receipt-pdf.md): text PDF and image-only PDF, preview from pdf.js, save, stored in Firestore.
 - [Make the expense report](./make-report.md): pick dates, preview, download the PDF report, check its contents.
 
 ## Not mapped yet
 
-- Sync between devices (off by default, public HiveMQ relay, needs two devices).
 - Ledger exports (Copy for Excel, .xlsx, .csv).
 - Backup export and restore.
 - Edit, rotate and delete a receipt.

@@ -159,7 +159,6 @@ Object.assign(ExpenseApp.prototype, {
           if (field === 'amount') val = parseFloat(val) || 0;
 
           const updated = await window.store.updateReceipt(r.id, { [field]: val });
-          if (updated) window.cloudSyncManager.broadcastReceiptUpdated(updated);
           this.showToast('Ledger updated', 'info');
         });
       });
@@ -168,7 +167,6 @@ Object.assign(ExpenseApp.prototype, {
       tr.querySelector('.btn-table-del').addEventListener('click', async () => {
         if (confirm(`Remove this receipt?`)) {
           await window.store.deleteReceipt(r.id);
-          window.cloudSyncManager.broadcastReceiptDeleted(r.id);
         }
       });
 

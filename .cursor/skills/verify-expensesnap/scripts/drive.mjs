@@ -143,6 +143,13 @@ const FEATURE = {
     const who = await waitFor(async () => (await page.locator('#accountWho:visible, #mAccountSlot:visible').first().innerText().catch(() => '')).includes(EMAIL));
     check(F, vp, 'Settings says who is signed in', who);
     await shot('settings-account');
+    // The old device-to-device Sync (public relay, QR pairing) was removed in v32.
+    const syncLeft = await page.locator('#toggleSync, #syncDeskHome, #mSecSync, #mSyncSlot, #syncPairingArea, #modalQrScanner').count()
+      + await page.getByText('Sync between devices').count();
+    check(F, vp, 'Settings has no old device-to-device Sync section', syncLeft === 0, `${syncLeft} leftover elements`);
+    const ver = await page.evaluate(async () => ((await (await fetch('./sw.js')).text()).match(/APP_VERSION = '(\d+)'/) || [])[1]);
+    const label = (await page.locator('#mAppVersion').textContent()).trim();
+    check(F, vp, 'Settings Version label matches sw.js APP_VERSION', label === 'v' + ver, `${label} vs v${ver}`);
     const users = await (await fetch(`http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/projects/${PROJECT}/accounts:query`, { method: 'POST', headers: { Authorization: 'Bearer owner', 'content-type': 'application/json' }, body: '{}' })).json();
     check(F, vp, 'auth emulator knows this uid (second view)', (users.userInfo || []).some((u) => u.localId === uid && u.email === EMAIL), uid);
     await page.reload();

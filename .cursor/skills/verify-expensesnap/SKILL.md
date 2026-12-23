@@ -90,6 +90,7 @@ A pass needs both views of the same fact: what the UI shows, and what Firestore 
 - The local server adds the two emulator origins to `connect-src`. Everything else in the CSP is the live policy.
 - The emulator does not enforce the live password policy (8+ characters) or sign-in rate limits.
 - Chromium with a Pixel 5 profile is not an iPhone or a real Pixel. The camera is replaced by a file chooser. Safari is untested.
-- Not driven: Sync (off by default, uses the public HiveMQ relay), offline mode and service-worker updates, install-to-home-screen, backup restore, QR scan.
+- Not driven: offline mode and service-worker updates, install-to-home-screen, backup restore.
+- The old device-to-device Sync (public relay, QR pairing) was removed in v32. Settings must not show a "Sync between devices" section; devices sync only through the signed-in Firebase account.
 
 Keep the feature map honest with `/maintain-verification-skill`.

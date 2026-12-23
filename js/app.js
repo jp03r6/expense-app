@@ -2,8 +2,8 @@
  * ExpenseSnap - Main UI Application Controller
  */
 
-// Phone vs laptop: narrow or touch screens get the phone layouts (home screen,
-// Sync scan-first). Must match the check in index.html's <head>.
+// Phone vs laptop: narrow or touch screens get the phone layouts (home screen).
+// Must match the check in index.html's <head>.
 const PHONE_QUERY = '(max-width: 768px), (pointer: coarse)';
 
 const MOON_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
@@ -36,7 +36,6 @@ class ExpenseApp {
   async init() {
     // 1. Initialize IndexedDB Store
     await window.store.init();
-    await window.cloudSyncManager.init();
     // Accounts: never waits for the network (see js/cloud-account.js)
     if (window.accountManager) await window.accountManager.init();
 
@@ -76,22 +75,9 @@ class ExpenseApp {
 
     // 5. Initial Data Load
     await this.refreshAll();
-    if (window.cloudSyncManager._linkProblem) this.showToast(window.cloudSyncManager._linkProblem, 'error');
 
-    // 6. Setup Cloud Sync & QR Pairing
-    window.cloudSyncManager.onStatusChange((status) => {
-      this.handleSyncStatusChange(status);
-    });
-    this.setupSyncDeviceLayout();
-    this.renderQrCode();
+    // 6. Phone home screen
     this.setupPhoneHome();
-
-    // A pairing link (?room=...) saves the room code, but never turns Sync on
-    // by itself. Point the user at the switch instead.
-    if (new URLSearchParams(window.location.search).has('room') && !window.cloudSyncManager.isEnabled()) {
-      this.showFullApp('tab-settings');
-      this.showToast('Room code saved. Turn on Sync to connect.', 'info');
-    }
   }
 
   initTheme() {
@@ -244,7 +230,6 @@ class ExpenseApp {
           paymentMethod,
           notes
         });
-        if (updated) window.cloudSyncManager.broadcastReceiptUpdated(updated);
         this.showToast('Receipt updated', 'success');
       } else {
         // Add new receipt
@@ -258,10 +243,9 @@ class ExpenseApp {
           paymentMethod,
           notes,
           // Receipts are one list now; the stored reportId just keeps older
-          // versions and sync working.
+          // versions working.
           reportId: window.store.activeReportId
         });
-        if (added) window.cloudSyncManager.broadcastReceiptAdded(added);
         this.showToast('Receipt saved', 'success');
       }
 
@@ -346,73 +330,13 @@ class ExpenseApp {
       }
     });
 
-    // Sync Badge in Header
+    // Header badge: account status, opens Settings
     const syncBadge = document.getElementById('syncBadge');
     if (syncBadge) {
       syncBadge.addEventListener('click', () => {
         this.switchTab('tab-settings');
-        this.renderQrCode();
       });
     }
-
-    // In-App QR Scanner Trigger & Close
-    ['btnOpenQrScanner', 'btnScanLaptopQr'].forEach(id => {
-      const btn = document.getElementById(id);
-      if (btn) btn.addEventListener('click', () => this.startQrScanner());
-    });
-    const btnCloseQr = document.getElementById('btnCloseQrScanner');
-    if (btnCloseQr) {
-      btnCloseQr.addEventListener('click', () => this.stopQrScanner());
-    }
-    const btnCancelScan = document.getElementById('btnCancelScan');
-    if (btnCancelScan) {
-      btnCancelScan.addEventListener('click', () => this.stopQrScanner());
-    }
-
-    // Multi-Device Cloud Sync Controls
-    const toggleSync = document.getElementById('toggleSync');
-    if (toggleSync) {
-      toggleSync.addEventListener('change', async () => {
-        const on = toggleSync.checked;
-        await window.cloudSyncManager.setEnabled(on);
-        if (on) {
-          this.renderQrCode();
-          this.showToast('Sync is on. Messages are encrypted end to end.', 'info');
-        } else {
-          this.showToast('Sync is off. Receipts stay on this device.', 'info');
-        }
-      });
-    }
-
-    document.getElementById('btnCopyPairLink').addEventListener('click', () => {
-      const link = window.cloudSyncManager.getPairingLink();
-      navigator.clipboard.writeText(link);
-      this.showToast('Sync link copied. Open it on your other device.', 'success');
-    });
-
-    const btnNewRoom = document.getElementById('btnNewRoomCode');
-    if (btnNewRoom) {
-      btnNewRoom.addEventListener('click', () => {
-        const newCode = window.cloudSyncManager.generateRoomCode();
-        window.cloudSyncManager.setRoomCode(newCode);
-        this.renderQrCode();
-        this.showToast('New room code made. Pair your other devices again.', 'info');
-      });
-    }
-
-    document.getElementById('btnJoinRoom').addEventListener('click', () => {
-      const code = document.getElementById('inputJoinRoom').value.trim();
-      if (code) {
-        try {
-          window.cloudSyncManager.setRoomCode(code);
-        } catch (err) {
-          this.showToast(err.message, 'error');
-          return;
-        }
-        this.renderQrCode();
-        this.showToast('Paired. This device joined the sync room.', 'success');
-      }
-    });
 
     // Backup & Restore
     document.getElementById('btnExportBackup').addEventListener('click', () => this.exportBackup());
@@ -548,9 +472,7 @@ class ExpenseApp {
       this.schedulePdfPreviewRefresh(true);
     }
 
-    // If Settings tab selected, re-render QR code
     if (tabId === 'tab-settings') {
-      this.renderQrCode();
       this.renderPhoneSettings();
     }
   }
@@ -577,10 +499,6 @@ class ExpenseApp {
   }
 
   _dismissModal(modal) {
-    if (modal.id === 'modalQrScanner') {
-      this.stopQrScanner(); // also turns the camera off
-      return;
-    }
     modal.classList.remove('open');
     if (modal.id === 'modalRange') this._onRangeSheetClosed();
     if (modal.id === 'modalAddReceipt') {
@@ -795,14 +713,15 @@ class ExpenseApp {
 
   // Only our own photo data (data:image/... or blob:) may be used as a
   // picture address. Anything else (for example a crafted value from a
-  // backup file or the sync relay) shows no picture instead.
+  // backup file) shows no picture instead.
   _safeImg(src) {
     const s = typeof src === 'string' ? src : '';
     return /^(data:image\/[a-z0-9.+-]+;base64,|blob:)/i.test(s) ? this._escape(s) : '';
   }
 }
 
-// The header's default label is "Local Mode". Signed-out people never see
+// The header's default label is "Local Mode" (left over from the old relay
+// Sync). Signed-out people never see
 // the header (the sign-in page covers it). If this device already has an
 // account, correct the label now — before init() waits on the database —
 // so "Local Mode" never flashes after a refresh.

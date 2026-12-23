@@ -22,3 +22,9 @@ try {
     document.documentElement.classList.add('show-sign-in');
   }
 } catch (e) {}
+// Leftovers from the old device-to-device Sync (removed in v32): its on/off
+// choice, room code and device id. Nothing reads them now; clear them so
+// they don't sit on the device. Wrapped so a blocked storage never stops startup.
+try {
+  ['expensesnap_sync_enabled', 'expensesnap_room_id', 'expensesnap_device_id'].forEach((k) => localStorage.removeItem(k));
+} catch (e) {}

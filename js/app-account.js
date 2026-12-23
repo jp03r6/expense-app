@@ -61,9 +61,6 @@ Object.assign(ExpenseApp.prototype, {
     });
 
     if (am.isSignedIn()) {
-      // The account replaces the old live relay Sync
-      ['syncDeskHome', 'mSecSync', 'mSyncSlot'].forEach(id => { const el = $(id); if (el) el.hidden = true; });
-      if (window.cloudSyncManager.isEnabled()) window.cloudSyncManager.setEnabled(false);
       am.localOnlyReceiptCount().then((n) => {
         if (n > 0) {
           $('btnMoveLocal').textContent = `Move ${n} receipt${n === 1 ? '' : 's'} from this device into my account`;

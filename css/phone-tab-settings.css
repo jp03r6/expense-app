@@ -1,5 +1,5 @@
-/* phone-tab-settings.css - Phone Settings tab, the Sync card in it, and the account (sign-in) panel. Was part of phone-tabs.css. */
-/* Settings (phone): bottom bar label, grouped list rows, Sync card */
+/* phone-tab-settings.css - Phone Settings tab and the account (sign-in) panel. Was part of phone-tabs.css. */
+/* Settings (phone): bottom bar label, grouped list rows */
 .nav-label-phone,
 .m-icon {
   display: none;
@@ -112,126 +112,6 @@ label.mt-li:active {
   color: var(--ph-muted);
 }
 
-/* The real Sync controls, when they sit in the phone Settings card */
-html.is-phone #mSyncSlot .m-icon {
-  display: inline-flex;
-}
-html.is-phone #mSyncSlot svg.m-icon {
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-}
-html.is-phone #mSyncSlot .emo {
-  display: none;
-}
-#mSyncSlot .sync-toggle-row {
-  gap: 12px;
-  min-height: 64px;
-  padding: 10px 16px;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-}
-#mSyncSlot .sync-toggle-text {
-  flex: 1;
-}
-#mSyncSlot .sync-toggle-title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--ph-text);
-}
-#mSyncSlot .sync-toggle-hint {
-  color: var(--ph-muted);
-}
-#mSyncSlot #syncPairingArea {
-  margin: 0;
-  padding: 16px;
-  border-top: 1px solid var(--ph-line);
-}
-#mSyncSlot #syncPairingArea[hidden] {
-  display: none;
-}
-#mSyncSlot .sync-scan-big {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 56px;
-  border-radius: var(--ph-r);
-  border-color: var(--ph-primary);
-  background: var(--ph-primary);
-  color: var(--ph-on-primary);
-  font-family: inherit;
-  font-size: 1.0625rem;
-  box-shadow: none;
-}
-#mSyncSlot .sync-main-help {
-  color: var(--ph-muted);
-}
-#mSyncSlot .sync-warning {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 16px;
-  padding: 12px;
-  border-radius: var(--ph-r);
-  text-align: left;
-  font-size: 0.875rem;
-}
-#mSyncSlot .sync-warning[hidden] {
-  display: none;
-}
-#mSyncSlot .sync-warning svg.m-icon {
-  margin-top: 1px;
-}
-#mSyncSlot .sync-other {
-  margin-top: 8px;
-}
-#mSyncSlot .sync-other > summary {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  color: var(--ph-primary);
-}
-#mSyncSlot .sync-other-body {
-  background: var(--ph-bg);
-  border-color: var(--ph-line);
-  border-radius: var(--ph-r);
-  padding: 16px;
-}
-#mSyncSlot .qr-code-box {
-  margin-bottom: 0;
-  max-width: 100%;
-}
-#mSyncSlot .join-room-row {
-  flex-wrap: wrap;
-}
-#mSyncSlot .join-room-row .form-input {
-  flex: 1 1 100%;
-}
-#mSyncSlot .join-room-row .form-input {
-  min-height: 44px;
-  font-size: 1rem;
-}
-#mSyncSlot .join-room-row .btn {
-  flex: none;
-  min-height: 44px;
-  flex: 1 1 100%;
-  justify-content: center;
-  background: var(--ph-primary);
-  border-color: var(--ph-primary);
-}
-#mSyncSlot .sync-other-actions .btn {
-  flex: 1 1 140px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-radius: var(--ph-r);
-}
-
 /* phone-only icons never render on laptop */
 html:not(.is-phone) .m-icon{display:none!important}
 
@@ -240,8 +120,7 @@ html:not(.is-phone) #modalBackup{align-items:center;padding:24px}
 html:not(.is-phone) #modalBackup .ph-sheet{border-radius:20px}
 
 /* ---- Account (sign in) ---- */
-#accountDeskHome[hidden], #mAccountSection[hidden], #syncDeskHome[hidden],
-#mSecSync[hidden], #mSyncSlot[hidden], .account-panel [hidden] { display: none !important; }
+#accountDeskHome[hidden], #mAccountSection[hidden], .account-panel [hidden] { display: none !important; }
 .account-panel { display: flex; flex-direction: column; gap: 10px; }
 #mAccountSlot .account-panel { padding: 14px 16px; }
 .account-intro, .account-who, .account-status { color: var(--text-muted); font-size: 0.875rem; margin: 0; }

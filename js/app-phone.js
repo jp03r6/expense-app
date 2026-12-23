@@ -174,16 +174,6 @@ Object.assign(ExpenseApp.prototype, {
       const target = phone ? accountPhone : accountDesk;
       if (accountPanel.parentElement !== target) target.appendChild(accountPanel);
     }
-    // Sync controls: the real switch row and pairing area live in the phone
-    // Settings card on phones, and in the laptop's Sync box otherwise.
-    const syncRow = document.querySelector('label.sync-toggle-row[for="toggleSync"]');
-    const pairing = document.getElementById('syncPairingArea');
-    const syncPhone = document.getElementById('mSyncSlot');
-    const syncDesk = document.getElementById('syncDeskHome');
-    if (syncRow && pairing && syncPhone && syncDesk) {
-      const target = phone ? syncPhone : syncDesk;
-      if (syncRow.parentElement !== target) { target.appendChild(syncRow); target.appendChild(pairing); }
-    }
     const preview = document.getElementById('pdfPreviewPanel');
     const phoneSlot = document.getElementById('mPdfPreviewSlot');
     const deskSlot = document.getElementById('pdfPreviewHome');
