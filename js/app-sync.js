@@ -19,7 +19,13 @@ Object.assign(ExpenseApp.prototype, {
         boxes.some(box => box.getClientRects().length > 0)) {
       window.loadQrCode()
         .then(() => this.renderQrCode())
-        .catch(() => { this._qrCodeFailed = true; this.renderQrCode(); });
+        .catch(() => {
+          // Show the plain link this time, but let a later renderQrCode() call
+          // (for example after coming back online) try loading qrcode again.
+          this._qrCodeFailed = true;
+          this.renderQrCode();
+          this._qrCodeFailed = false;
+        });
       return;
     }
     boxes.forEach(box => {

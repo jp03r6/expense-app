@@ -127,8 +127,14 @@ Object.assign(ExpenseApp.prototype, {
       const arrayBuffer = await blob.arrayBuffer();
       if (requestId !== this.previewRequestId) return;
 
-      this.previewPdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise;
-      if (requestId !== this.previewRequestId) return;
+      // Load into a local variable first. If a newer preview started while this
+      // PDF was loading, throw this one away instead of replacing the newer one.
+      const loadedPdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise;
+      if (requestId !== this.previewRequestId) {
+        loadedPdfDoc.destroy();
+        return;
+      }
+      this.previewPdfDoc = loadedPdfDoc;
 
       this.previewTotalPages = this.previewPdfDoc.numPages;
       this.previewCurrentPage = 1;
@@ -187,6 +193,9 @@ Object.assign(ExpenseApp.prototype, {
     const seq = this.previewDrawSeq = (this.previewDrawSeq || 0) + 1;
     const outdated = () => seq !== this.previewDrawSeq || requestId !== this.previewRequestId;
 
+    // Stay inside the loaded PDF, so a page number left over from a longer
+    // preview never asks for a page that does not exist.
+    pageNum = Math.min(Math.max(1, pageNum || 1), this.previewPdfDoc.numPages);
     const page = await this.previewPdfDoc.getPage(pageNum);
     if (outdated()) return;
 

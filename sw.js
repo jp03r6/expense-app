@@ -9,8 +9,8 @@
 // - When a new version of this file installs, it takes over right away,
 //   deletes the old saved copies, and reloads any open ExpenseSnap tabs once
 //   so old code never runs against the new page.
-const APP_VERSION = '30';
-const CACHE_NAME = 'expensesnap-v31';
+const APP_VERSION = '31';
+const CACHE_NAME = 'expensesnap-v32';
 // Tab and home-screen icons now have a solid light background (Dec 22, 2026).
 // Changing this file makes installed apps save the new icons.
 // Tab icon lines are now dark, and the gaps in the dial and the small
@@ -24,6 +24,9 @@ const CACHE_NAME = 'expensesnap-v31';
 // logos. Icon files are named *-receipt-scan.png and the one in-app logo is
 // images/logo-receipt-scan.webp, so devices fetch them fresh. The saved-copy
 // name moves to expensesnap-v31. Settings shows v30 (Dec 23, 2026).
+// Removed the unused old receipt icon (icons/icon.svg) and the camera icons and
+// logos (Dec 23, 2026). The saved-copy name moves to expensesnap-v32. Settings
+// shows v31.
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -47,6 +50,11 @@ const ASSETS_TO_CACHE = [
   `./css/sync-qr.css?v=${APP_VERSION}`,
   `./css/phone-home.css?v=${APP_VERSION}`,
   `./css/phone-tabs.css?v=${APP_VERSION}`,
+  `./css/phone-tab-receipts.css?v=${APP_VERSION}`,
+  `./css/phone-tab-ledger.css?v=${APP_VERSION}`,
+  `./css/phone-tab-pdf.css?v=${APP_VERSION}`,
+  `./css/phone-tab-sheets.css?v=${APP_VERSION}`,
+  `./css/phone-tab-settings.css?v=${APP_VERSION}`,
   `./css/theme.css?v=${APP_VERSION}`,
   `./js/boot.js?v=${APP_VERSION}`,
   `./js/pdfjs-loader.js?v=${APP_VERSION}`,
@@ -78,6 +86,17 @@ const LAZY_VENDOR = [
   './vendor/qrcode.min.js',
   './vendor/jsqr.min.js'
 ];
+// The 4 on-demand libraries live in their own saved copy that is NOT deleted
+// when the app version changes, so PDF export, Excel export and QR codes keep
+// working offline right after an update. Its name follows the libraries
+// themselves (a fingerprint of the 4 files), not APP_VERSION: change it only
+// when one of those files changes.
+const VENDOR_CACHE_PREFIX = 'expensesnap-vendor-';
+const VENDOR_CACHE_NAME = VENDOR_CACHE_PREFIX + '2ae81b5a67';
+
+function isLazyVendor(url) {
+  return LAZY_VENDOR.some((path) => url.pathname.endsWith(path.slice(1)));
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -93,7 +112,26 @@ self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     const oldKeys = keys.filter((key) => key.startsWith('expensesnap-') && key !== CACHE_NAME);
-    await Promise.all(oldKeys.map((key) => caches.delete(key)));
+
+    // Keep the on-demand libraries through the update: copy any saved in an
+    // older app cache (or an older vendor cache) into the current vendor cache
+    // before those old caches are deleted.
+    const vendorCache = await caches.open(VENDOR_CACHE_NAME);
+    for (const url of LAZY_VENDOR) {
+      if (await vendorCache.match(url)) continue;
+      for (const key of oldKeys) {
+        // An older vendor cache means the libraries themselves changed: don't copy it.
+        if (key.startsWith(VENDOR_CACHE_PREFIX)) continue;
+        const hit = await (await caches.open(key)).match(url);
+        if (hit) {
+          await vendorCache.put(url, hit);
+          break;
+        }
+      }
+    }
+
+    const toDelete = oldKeys.filter((key) => key !== VENDOR_CACHE_NAME);
+    await Promise.all(toDelete.map((key) => caches.delete(key)));
     await self.clients.claim();
 
     // Upgrading from an older version: reload open windows once so they
@@ -116,7 +154,7 @@ self.addEventListener('message', (event) => {
   // still work offline, without competing with the first page load.
   if (event.data === 'CACHE_LAZY_VENDOR') {
     event.waitUntil((async () => {
-      const cache = await caches.open(CACHE_NAME);
+      const cache = await caches.open(VENDOR_CACHE_NAME);
       for (const url of LAZY_VENDOR) {
         if (await cache.match(url)) continue;
         try {
@@ -153,10 +191,15 @@ async function networkFirst(request) {
   }
 }
 
-async function cacheFirst(request) {
-  const cache = await caches.open(CACHE_NAME);
+async function cacheFirst(request, cacheName = CACHE_NAME) {
+  const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
   if (cached) return cached;
+  // Libraries saved by an older app version may still sit in the app cache.
+  if (cacheName !== CACHE_NAME) {
+    const older = await (await caches.open(CACHE_NAME)).match(request);
+    if (older) return older;
+  }
   const fresh = await fetch(request);
   if (fresh && fresh.ok && (fresh.type === 'basic' || fresh.type === 'cors')) {
     cache.put(request, fresh.clone());
@@ -176,7 +219,9 @@ self.addEventListener('fetch', (event) => {
   }
   if (url.origin !== self.location.origin) return; // let the browser handle other sites
 
-  if (isVendorOrIcon(url)) {
+  if (isLazyVendor(url)) {
+    event.respondWith(cacheFirst(request, VENDOR_CACHE_NAME));
+  } else if (isVendorOrIcon(url)) {
     event.respondWith(cacheFirst(request));
   } else {
     event.respondWith(networkFirst(request));

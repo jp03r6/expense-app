@@ -1,0 +1,74 @@
+/* phone-tab-sheets.css - Fields inside phone sheets, and range presets on the Ledger and PDF tabs. Was part of phone-tabs.css. */
+/* Fields inside sheets */
+.ph-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ph-field label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ph-muted);
+}
+.ph-field input {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--ph-line);
+  border-radius: var(--ph-r);
+  background: var(--ph-surface);
+  color: var(--ph-text);
+  font: inherit;
+  font-size: 1rem;
+}
+.ph-field input:focus {
+  outline: 0;
+  border-color: var(--ph-primary);
+  box-shadow: 0 0 0 3px var(--ph-primary-wash);
+}
+.ph-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+.ph-switch-row .ph-sheet-text small {
+  color: var(--ph-muted);
+}
+.mt .sync-switch:checked,
+.ph-sheet .sync-switch:checked {
+  background: var(--ph-primary);
+}
+
+/* Range presets right on the Ledger and PDF tabs (wrap, never scroll sideways) */
+.mt-chips-months {
+  margin-top: 8px;
+}
+.mt-range-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  color: var(--ph-muted);
+}
+.mt-range-text {
+  overflow-wrap: anywhere;
+}
+.mt-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ph-primary);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+

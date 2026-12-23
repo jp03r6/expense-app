@@ -38,6 +38,7 @@ The app only talks to the emulators on `localhost` with `?emulator` in the URL. 
 
 - both processes are alive and each port is held by a process this run started;
 - served `sw.js` `APP_VERSION` equals the checkout's (prints the git short hash);
+- the Settings Version label `#mAppVersion` in the checkout's `index.html` equals `v` plus `APP_VERSION` from `sw.js` (the label is typed into the page, so it can be missed when the version changes);
 - CSP, `X-Content-Type-Options`, `X-Frame-Options` headers present;
 - `.cursor/` returns 404 (so this skill is never deployed);
 - auth and Firestore emulators answer, project is `demo-expensesnap`, test user exists.
@@ -70,7 +71,7 @@ A pass needs both views of the same fact: what the UI shows, and what Firestore 
 
 ## Live smoke (read-only)
 
-`scripts/live-smoke.sh` checks https://expensesnap-jp.web.app with GET and HEAD only: no sign-in, no writes. It confirms the live `sw.js` version equals this checkout's, the security headers, that `firebase.json`, `firestore.rules`, `README.md`, `server.py`, `start.bat` are not served, and that the sign-in page renders with no CSP errors (screenshot in `<evidence>/live-smoke/`). A version mismatch right after merging to main just means it is not deployed yet.
+`scripts/live-smoke.sh` checks https://expensesnap-jp.web.app with GET and HEAD only: no sign-in, no writes. It confirms the live `sw.js` version equals this checkout's, that the live Settings label `#mAppVersion` equals `v` plus the live `APP_VERSION`, the security headers, that `firebase.json`, `firestore.rules`, `README.md`, `server.py`, `start.bat` are not served, and that the sign-in page renders with no CSP errors (screenshot in `<evidence>/live-smoke/`). A version mismatch right after merging to main just means it is not deployed yet.
 
 ## Helpers
 

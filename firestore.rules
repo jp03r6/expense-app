@@ -33,12 +33,14 @@ service cloud.firestore {
     // A count of saved file pieces: a whole number from 0 to 32.
     // (The app caps one save at 9 MB, which is at most 14 pieces per file.)
     function optPieces(m, k) {
-      return !(k in m) || (m[k] is number && m[k] >= 0 && m[k] <= 32);
+      return !(k in m) || (m[k] is int && m[k] >= 0 && m[k] <= 32);
     }
 
     function validReport(id) {
       let d = request.resource.data;
       return d.keys().size() <= 30
+        && d.keys().hasOnly(['id', 'title', 'submitterName', 'department', 'currency',
+                             'receiptOrder', 'pdfSettings', 'createdAt', 'updatedAt'])
         && d.id == id
         && optString(d, 'title', 300)
         && optString(d, 'submitterName', 300)
@@ -56,6 +58,10 @@ service cloud.firestore {
     function validReceipt(id) {
       let d = request.resource.data;
       return d.keys().size() <= 40
+        && d.keys().hasOnly(['id', 'reportId', 'type', 'fileName', 'fileSize', 'mimeType',
+                             'date', 'merchant', 'category', 'paymentMethod', 'amount',
+                             'currency', 'notes', 'rotation', 'enhanceContrast', 'pageCount',
+                             'createdAt', 'updatedAt', 'fileParts', 'fileHash'])
         && d.id == id
         && !('dataUrl' in d) && !('thumbnailDataUrl' in d) && !('rawArrayBuffer' in d)
         && optString(d, 'reportId', 120)
