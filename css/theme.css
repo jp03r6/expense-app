@@ -1063,3 +1063,23 @@ html.is-phone .ph-sheet,
 .toast.error .toast-ic { color: var(--error); }
 [data-theme="dark"] .toast.success .toast-ic { color: var(--success); }
 html.is-phone .toast-container { bottom: calc(72px + 16px + env(safe-area-inset-bottom, 0px)); }
+
+/* ---- Scan Green empty states (Design Studio spec, step 12, section 4.7) ---- */
+.empty-ic {
+  display: block;
+  width: 40px;
+  height: 40px;
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+}
+/* Phone lists: left-aligned */
+html.is-phone .mt-empty {
+  text-align: left;
+  padding: 24px var(--screen-edge);
+}
+html.is-phone .mt-empty .mt-actions { justify-content: flex-start; }
+.ph-empty { font-size: var(--text-small); }
+.mt-empty b { font-size: var(--text-h3); font-weight: 600; }
+.mt-empty span { font-size: var(--text-small); }
+/* Desktop empty panel: centered */
+.empty-state .empty-ic { margin-left: auto; margin-right: auto; }
