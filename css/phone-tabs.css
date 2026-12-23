@@ -13,8 +13,8 @@ html.is-phone .nav-tabs,
 html.is-phone .fab-btn {
   display: none !important;
 }
-html.is-phone:not([data-theme="dark"]) body {
-  background: #f4efea;
+html.is-phone body {
+  background: var(--bg);
 }
 html.is-phone .app-container {
   padding: 0 0 calc(var(--nav-height) + 24px + env(safe-area-inset-bottom, 0px));

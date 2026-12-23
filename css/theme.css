@@ -670,3 +670,74 @@ html:not(.is-phone) .pdf-preview-panel,
 }
 html:not(.is-phone) .receipt-card:hover { transform: none; }
 .layout-card { border-radius: var(--radius-md); }
+
+/* ---- Scan Green navigation (Design Studio spec, step 6 and section 4.5) ---- */
+/* Phone bottom bar: 72 px plus safe area, active icon on a 44 x 28 px tile */
+html.is-phone .mobile-nav-bar {
+  height: calc(72px + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+html.is-phone .mobile-nav-item {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+html.is-phone .mobile-nav-item svg {
+  width: 22px;
+  height: 22px;
+  padding: 3px 11px;
+  border-radius: var(--radius-sm);
+}
+html.is-phone .mobile-nav-item.active,
+html.show-home .mobile-nav-bar #navHome { color: var(--primary); }
+html.is-phone .mobile-nav-item.active svg,
+html.show-home .mobile-nav-bar #navHome svg { background: var(--nav-active-bg); }
+html.show-home .mobile-nav-bar .mobile-nav-item.active:not(#navHome) { color: var(--text-muted); }
+
+/* Desktop header: surface with a 1 px bottom line */
+html:not(.is-phone) .app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  max-width: none;
+  padding: 0 max(28px, calc((100% - 1280px) / 2 + 28px));
+}
+html:not(.is-phone) .app-container {
+  background: transparent;
+  border: 0;
+  margin-top: 0;
+}
+
+/* Desktop tabs: underline style instead of dark pills */
+html:not(.is-phone) .nav-tabs {
+  align-self: stretch;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0;
+  gap: var(--space-2);
+}
+html:not(.is-phone) .tab-btn {
+  border-radius: 0;
+  padding: 10px 14px;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+html:not(.is-phone) .tab-btn:hover { color: var(--text); background: transparent; }
+html:not(.is-phone) .tab-btn.active {
+  background: transparent;
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  font-weight: 600;
+}
+html:not(.is-phone) .tab-btn.active .badge-count,
+html[data-theme="dark"]:not(.is-phone) .tab-btn.active .badge-count,
+.badge-count {
+  background: var(--surface-2);
+  color: var(--text);
+}
