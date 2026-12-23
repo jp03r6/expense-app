@@ -555,25 +555,24 @@ html.show-sign-in body {
 .ledger-table td.ledger-empty { text-align: center; color: var(--text-muted); padding: 30px; }
 .ledger-table td.td-index { font-weight: 700; color: var(--primary); text-align: center; }
 
-/* ---- Logo (Dec 22, 2026): Julio's black line-drawn camera with green accents ---- */
-/* Light mode uses the logo exactly as supplied. Dark mode swaps in copies where
-   the black lines and "EXPENSE SNAP" text are the dark-theme text color
-   (#f4efea); the green parts stay green and the background stays transparent. */
-img.logo-for-dark { display: none; }
-[data-theme="dark"] img.logo-for-light { display: none; }
-[data-theme="dark"] img.logo-for-dark { display: block; }
+/* ---- Logo (Dec 23, 2026): Julio's receipt-scan design, a cream receipt with
+   mint scan corners on a dark green tile (#0f3d2e). The tile brings its own
+   background, so one image reads in both light and dark mode. ---- */
 
-/* Sign-in page: the full logo, wording included, so the "ExpenseSnap" heading
-   is kept only for screen readers (sr-only). */
+/* Sign-in page: the tile, then the app name as real text underneath, in the
+   same stacked layout the old full logo had. */
 .sign-in-logo {
   display: block;
-  width: min(268px, 77%);
+  width: 104px;
   height: auto;
-  margin: 0 auto 20px;
+  margin: 4px auto 14px;
+}
+.sign-in-title {
+  text-align: center;
+  margin-bottom: 4px;
 }
 
-/* Header and phone home: just the camera, in place of the old receipt icon.
-   The camera is wide, so the box follows its shape instead of a square. */
+/* Header and phone home: the square tile beside the app name. */
 .brand-icon,
 html:not(.is-phone) .brand-icon,
 .app-header .brand-icon {

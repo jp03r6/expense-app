@@ -8,9 +8,9 @@
   "theme_color": "#f4efea",
   "orientation": "any",
   "icons": [
-    { "src": "./icons/icon-192-camera.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icons/icon-512-camera.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icons/icon-192-maskable-camera.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "./icons/icon-512-maskable-camera.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "./icons/icon-192-receipt-scan.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512-receipt-scan.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-192-maskable-receipt-scan.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/icon-512-maskable-receipt-scan.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
