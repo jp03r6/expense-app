@@ -1143,3 +1143,6 @@ html:not(.is-phone) .pdf-preview-toolbar { color: var(--text); }
   position: absolute;
   inset: -8px 0;
 }
+
+/* v34 review: desktop Ledger Payment Method select fits "Corporate Card" */
+html:not(.is-phone) .ledger-table select[data-field="paymentMethod"] { min-width: 152px; }
