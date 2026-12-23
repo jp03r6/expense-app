@@ -9,8 +9,8 @@
 // - When a new version of this file installs, it takes over right away,
 //   deletes the old saved copies, and reloads any open ExpenseSnap tabs once
 //   so old code never runs against the new page.
-const APP_VERSION = '32';
-const CACHE_NAME = 'expensesnap-v33';
+const APP_VERSION = '33';
+const CACHE_NAME = 'expensesnap-v34';
 // Tab and home-screen icons now have a solid light background (Dec 22, 2026).
 // Changing this file makes installed apps save the new icons.
 // Tab icon lines are now dark, and the gaps in the dial and the small
@@ -44,12 +44,12 @@ const ASSETS_TO_CACHE = [
   `./css/receipts.css?v=${APP_VERSION}`,
   `./css/ledger.css?v=${APP_VERSION}`,
   `./css/pdf-report.css?v=${APP_VERSION}`,
-  `./css/settings-sync.css?v=${APP_VERSION}`,
+  `./css/toggle-switch.css?v=${APP_VERSION}`,
   `./css/date-range.css?v=${APP_VERSION}`,
   `./css/modals.css?v=${APP_VERSION}`,
   `./css/responsive.css?v=${APP_VERSION}`,
   `./css/dark-mode.css?v=${APP_VERSION}`,
-  `./css/sync-qr.css?v=${APP_VERSION}`,
+  `./css/motion-and-switch-dark.css?v=${APP_VERSION}`,
   `./css/phone-home.css?v=${APP_VERSION}`,
   `./css/phone-tabs.css?v=${APP_VERSION}`,
   `./css/phone-tab-receipts.css?v=${APP_VERSION}`,

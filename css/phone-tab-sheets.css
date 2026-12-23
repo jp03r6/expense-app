@@ -38,8 +38,8 @@
 .ph-switch-row .ph-sheet-text small {
   color: var(--ph-muted);
 }
-.mt .sync-switch:checked,
-.ph-sheet .sync-switch:checked {
+.mt .toggle-switch:checked,
+.ph-sheet .toggle-switch:checked {
   background: var(--ph-primary);
 }
 

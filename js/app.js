@@ -720,8 +720,7 @@ class ExpenseApp {
   }
 }
 
-// The header's default label is "Local Mode" (left over from the old relay
-// Sync). Signed-out people never see
+// The header's default label is "Local Mode". Signed-out people never see
 // the header (the sign-in page covers it). If this device already has an
 // account, correct the label now — before init() waits on the database —
 // so "Local Mode" never flashes after a refresh.

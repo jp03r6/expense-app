@@ -59,12 +59,12 @@ The older device-to-device Sync, which sent receipts through a free public relay
 │   ├── receipts.css           # Receipts screen
 │   ├── ledger.css             # Ledger screen
 │   ├── pdf-report.css         # PDF report screen
-│   ├── settings-sync.css      # On/off switch style (Dark mode, PDF cover)
+│   ├── toggle-switch.css      # On/off switch style (Dark mode, PDF cover)
 │   ├── date-range.css         # Date range picker (Ledger and PDF)
 │   ├── modals.css             # Modals, upload, toasts, navigation
 │   ├── responsive.css         # Phones and small tablets
 │   ├── dark-mode.css          # Dark mode
-│   ├── sync-qr.css            # Reduced motion, dark-mode switch color
+│   ├── motion-and-switch-dark.css # Reduced motion, dark-mode switch color
 │   ├── phone-home.css         # Phone home screen
 │   ├── phone-tabs.css         # Shared phone layout, bottom bar, sheets
 │   ├── phone-tab-receipts.css # Phone Receipts tab and detail sheet
