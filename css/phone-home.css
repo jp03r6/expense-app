@@ -343,3 +343,90 @@ html.is-phone .app-container {
 @media (prefers-reduced-motion: reduce) {
   .ph-sheet { transition: none; transform: none; }
 }
+
+/* ---- Scan Green phone Home (Design Studio spec, step 3 and section 4) ---- */
+.ph-top { padding: var(--space-6) var(--screen-edge) var(--space-4); }
+.ph-brand { font-weight: 700; }
+
+/* Month total: no card, left-aligned on the background */
+.ph-month {
+  margin: 0 var(--screen-edge);
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.ph-month small {
+  font-weight: 500;
+  font-size: var(--text-small);
+  line-height: var(--lh-small);
+}
+.ph-month-total { margin-top: var(--space-1); }
+
+/* Snap: the one loud thing on the screen. Dark green in both themes,
+   mint corner brackets (22 x 22 px, 3 px thick, 10 px from each corner). */
+.ph-snap {
+  position: relative;
+  margin: var(--space-6) var(--screen-edge) var(--space-4);
+  min-height: 196px;
+  border-radius: var(--radius-lg);
+  background: var(--snap-bg);
+  color: var(--snap-fg);
+  box-shadow: var(--shadow-snap);
+}
+.ph-snap:active { background: var(--primary-hover); }
+[data-theme="dark"] .ph-snap { border: 1px solid var(--border); }
+[data-theme="dark"] .ph-snap:active { background: var(--snap-bg); }
+.ph-snap::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  pointer-events: none;
+  --c: var(--accent);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / 22px 3px no-repeat,
+    linear-gradient(var(--c), var(--c)) left top / 3px 22px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 22px 3px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 3px 22px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 22px 3px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 3px 22px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 22px 3px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 3px 22px no-repeat;
+}
+.phone-home .ph-snap svg { width: 52px; height: 52px; }
+.ph-snap-title { font-size: 1.5rem; font-weight: 700; }
+
+/* Upload: secondary button */
+.ph-alt { margin: 0 var(--screen-edge); }
+.ph-btn {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--primary);
+  font-weight: 600;
+}
+.ph-btn:active { background: var(--surface-2); }
+
+/* Recent: one bordered list */
+.ph-recent { margin: var(--space-6) var(--screen-edge) var(--space-6); }
+.ph-recent h3 {
+  font-size: var(--text-h3);
+  line-height: var(--lh-h3);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+#phRecentList:not(:empty) {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.ph-row {
+  padding: 13px var(--space-4);
+  min-height: 64px;
+  border-bottom: 1px solid var(--border);
+}
+.ph-row:last-child { border-bottom: 0; }
+.ph-row b { font-weight: 600; font-size: 0.9375rem; }
+.ph-row small { font-size: var(--text-label); }
+.ph-row .ph-money { font-size: var(--text-amount); font-weight: 600; }
