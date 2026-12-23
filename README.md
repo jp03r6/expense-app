@@ -41,6 +41,9 @@ Sign-in on any other address will fail. A Firebase Hosting preview channel URL m
 - **PDF report**: full page, 2 per page, or 4 per page. Optional cover sheet with a Notes column (one row per receipt), your name, department, and the total.
 - **Spreadsheet**: copy for Excel, download `.xlsx`, or download CSV.
 - **Backup**: export or restore everything to a JSON file.
+- **Account sync**: signed-in devices share the same receipts through your Firebase account.
+
+The older device-to-device Sync, which sent receipts through a free public relay and paired devices with a QR code, was removed in v32. Devices now sync only through the signed-in account.
 
 ## Project structure
 
@@ -56,39 +59,37 @@ Sign-in on any other address will fail. A Firebase Hosting preview channel URL m
 │   ├── receipts.css           # Receipts screen
 │   ├── ledger.css             # Ledger screen
 │   ├── pdf-report.css         # PDF report screen
-│   ├── settings-sync.css      # Settings and Sync card
+│   ├── settings-sync.css      # On/off switch style (Dark mode, PDF cover)
 │   ├── date-range.css         # Date range picker (Ledger and PDF)
 │   ├── modals.css             # Modals, upload, toasts, navigation
 │   ├── responsive.css         # Phones and small tablets
 │   ├── dark-mode.css          # Dark mode
-│   ├── sync-qr.css            # QR code and scanner
+│   ├── sync-qr.css            # Reduced motion, dark-mode switch color
 │   ├── phone-home.css         # Phone home screen
 │   ├── phone-tabs.css         # Shared phone layout, bottom bar, sheets
 │   ├── phone-tab-receipts.css # Phone Receipts tab and detail sheet
 │   ├── phone-tab-ledger.css   # Phone Ledger tab
 │   ├── phone-tab-pdf.css      # Phone PDF tab
 │   ├── phone-tab-sheets.css   # Fields in phone sheets, range presets
-│   ├── phone-tab-settings.css # Phone Settings, Sync card, sign-in panel
+│   ├── phone-tab-settings.css # Phone Settings, sign-in panel
 │   └── theme.css              # Julio style layer (must stay last)
 ├── js/
 │   ├── boot.js                # First-paint classes (phone home, sign-in, theme)
-│   ├── vendor-loader.js       # Loads pdf-lib, Excel, QR libraries only when needed
+│   ├── vendor-loader.js       # Loads pdf-lib and Excel libraries only when needed
 │   ├── app.js                 # UI core: startup, theme, events, tabs, modals, backup, helpers
 │   ├── app-account.js         # Account panel
-│   ├── app-sync.js            # Sync screen and QR scanner
 │   ├── app-phone.js           # Phone home, phone tabs, phone Settings
 │   ├── app-receipts.js        # Receipts screen
 │   ├── app-ledger.js          # Ledger screen
 │   ├── app-pdf-report.js      # PDF report screen
 │   ├── store.js               # On-device database
 │   ├── cloud-account.js       # Email sign-in and cloud copy
-│   ├── firebase-config.js     # Optional device-to-device Sync (not in the UI)
 │   ├── pdfjs-loader.js        # Loads PDF.js (an ES module) and sets window.pdfjsLib
 │   ├── receipt-manager.js
 │   ├── pdf-compiler.js
 │   └── spreadsheet-helper.js
 ├── icons/                       # Receipt-scan tab and home-screen icons
-└── vendor/                    # PDF, Excel, fonts, and QR libraries
+└── vendor/                    # PDF, Excel, and font libraries
 ```
 
 ## How the code is organized

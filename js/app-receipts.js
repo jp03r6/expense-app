@@ -174,7 +174,6 @@ Object.assign(ExpenseApp.prototype, {
       dataUrl: opt.dataUrl,
       thumbnailDataUrl: opt.thumbnailUrl
     });
-    if (updated) window.cloudSyncManager.broadcastReceiptUpdated(updated);
     this.showToast('Receipt rotated 90°', 'info');
     return updated;
   },
@@ -182,7 +181,6 @@ Object.assign(ExpenseApp.prototype, {
   async deleteReceiptWithConfirm(r) {
     if (!confirm(`Delete this receipt?`)) return false;
     await window.store.deleteReceipt(r.id);
-    window.cloudSyncManager.broadcastReceiptDeleted(r.id);
     this.showToast('Receipt removed', 'info');
     return true;
   },
@@ -330,7 +328,7 @@ Object.assign(ExpenseApp.prototype, {
       return `<div class="mt-group-h"><span>${this._escape(g.key ? this._monthName(g.key) : 'No date')}</span><span>${g.items.length} · ${this._money(sum)}</span></div><div class="mt-list">${rows}</div>`;
     }).join('');
 
-    // Keep an open detail sheet in step with edits made elsewhere (e.g. sync)
+    // Keep an open detail sheet in step with edits made elsewhere (e.g. from the account)
     if (this.detailReceiptId && document.getElementById('modalReceiptDetail').classList.contains('open')) {
       const r = this._detailReceipt();
       if (r) this._fillReceiptDetail(r);

@@ -62,12 +62,3 @@
   min-height: 44px;
 }
 
-.join-room-row {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-.join-room-row .form-input {
-  flex: 1;
-  min-width: 0;
-}

@@ -9,8 +9,8 @@
 // - When a new version of this file installs, it takes over right away,
 //   deletes the old saved copies, and reloads any open ExpenseSnap tabs once
 //   so old code never runs against the new page.
-const APP_VERSION = '31';
-const CACHE_NAME = 'expensesnap-v32';
+const APP_VERSION = '32';
+const CACHE_NAME = 'expensesnap-v33';
 // Tab and home-screen icons now have a solid light background (Dec 22, 2026).
 // Changing this file makes installed apps save the new icons.
 // Tab icon lines are now dark, and the gaps in the dial and the small
@@ -27,6 +27,8 @@ const CACHE_NAME = 'expensesnap-v32';
 // Removed the unused old receipt icon (icons/icon.svg) and the camera icons and
 // logos (Dec 23, 2026). The saved-copy name moves to expensesnap-v32. Settings
 // shows v31.
+// Retired the old device-to-device Sync (public relay, QR pairing). The
+// saved-copy name moves to expensesnap-v33. Settings shows v32 (Dec 23, 2026).
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -62,12 +64,10 @@ const ASSETS_TO_CACHE = [
   `./js/receipt-manager.js?v=${APP_VERSION}`,
   `./js/pdf-compiler.js?v=${APP_VERSION}`,
   `./js/spreadsheet-helper.js?v=${APP_VERSION}`,
-  `./js/firebase-config.js?v=${APP_VERSION}`,
   `./js/cloud-account.js?v=${APP_VERSION}`,
   `./js/app.js?v=${APP_VERSION}`,
   `./js/vendor-loader.js?v=${APP_VERSION}`,
   `./js/app-account.js?v=${APP_VERSION}`,
-  `./js/app-sync.js?v=${APP_VERSION}`,
   `./js/app-phone.js?v=${APP_VERSION}`,
   `./js/app-receipts.js?v=${APP_VERSION}`,
   `./js/app-ledger.js?v=${APP_VERSION}`,
@@ -75,24 +75,23 @@ const ASSETS_TO_CACHE = [
   './vendor/pdfjs/pdf.min.js',
   './vendor/pdfjs/pdf.worker.min.js',
   './vendor/fonts/figtree-latin.woff2',
-  './vendor/mqttws31.min.js', // saved for offline use; only loaded when Sync is on
   // Loaded on demand (js/vendor-loader.js). Saved here at install so they keep
   // working offline, but fetched one at a time, after the page has loaded, so
   // they never slow down the first visit (see the install handler).
 ];
 const LAZY_VENDOR = [
   './vendor/pdf-lib.min.js',
-  './vendor/xlsx.full.min.js',
-  './vendor/qrcode.min.js',
-  './vendor/jsqr.min.js'
+  './vendor/xlsx.full.min.js'
 ];
-// The 4 on-demand libraries live in their own saved copy that is NOT deleted
-// when the app version changes, so PDF export, Excel export and QR codes keep
+// The 2 on-demand libraries live in their own saved copy that is NOT deleted
+// when the app version changes, so PDF export and Excel export keep
 // working offline right after an update. Its name follows the libraries
-// themselves (a fingerprint of the 4 files), not APP_VERSION: change it only
+// themselves (a fingerprint of the files: the first 10 hex digits of the
+// SHA-256 of `sha256sum` output for the LAZY_VENDOR files, in list order),
+// not APP_VERSION: change it only
 // when one of those files changes.
 const VENDOR_CACHE_PREFIX = 'expensesnap-vendor-';
-const VENDOR_CACHE_NAME = VENDOR_CACHE_PREFIX + '2ae81b5a67';
+const VENDOR_CACHE_NAME = VENDOR_CACHE_PREFIX + 'ced2e905d4';
 
 function isLazyVendor(url) {
   return LAZY_VENDOR.some((path) => url.pathname.endsWith(path.slice(1)));
@@ -120,8 +119,28 @@ self.addEventListener('activate', (event) => {
     for (const url of LAZY_VENDOR) {
       if (await vendorCache.match(url)) continue;
       for (const key of oldKeys) {
-        // An older vendor cache means the libraries themselves changed: don't copy it.
+        // An older vendor cache means the library list changed: don't copy it yet (see below).
         if (key.startsWith(VENDOR_CACHE_PREFIX)) continue;
+        const hit = await (await caches.open(key)).match(url);
+        if (hit) {
+          await vendorCache.put(url, hit);
+          break;
+        }
+      }
+    }
+
+    // The library list changed (for example the QR libraries were dropped in
+    // v32), so the vendor cache got a new name. Fetch the libraries fresh while
+    // online, so a changed library is never kept stale. Only if that fails
+    // (offline) copy them from the older vendor cache, so offline use still works.
+    for (const url of LAZY_VENDOR) {
+      if (await vendorCache.match(url)) continue;
+      try {
+        await vendorCache.add(new Request(url, { cache: 'reload' }));
+        continue;
+      } catch (e) { /* offline: fall back to the older vendor cache */ }
+      for (const key of oldKeys) {
+        if (!key.startsWith(VENDOR_CACHE_PREFIX)) continue;
         const hit = await (await caches.open(key)).match(url);
         if (hit) {
           await vendorCache.put(url, hit);
@@ -150,7 +169,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
   // The page sends this a few seconds after it has loaded. Save the on-demand
-  // libraries one at a time, so PDF reports, Excel export and Sync QR codes
+  // libraries one at a time, so PDF reports and Excel export
   // still work offline, without competing with the first page load.
   if (event.data === 'CACHE_LAZY_VENDOR') {
     event.waitUntil((async () => {
@@ -178,8 +197,7 @@ async function networkFirst(request) {
     // instead of trusting a possibly stale copy in the HTTP cache.
     const fresh = await fetch(request, { cache: 'no-cache' });
     if (fresh && fresh.ok && fresh.type === 'basic') {
-      // Pages are saved under one plain name, never with the address's
-      // ?query (a sync link's room code must not be kept in the cache).
+      // Pages are saved under one plain name, never with the address's ?query.
       cache.put(request.mode === 'navigate' ? './index.html' : request, fresh.clone());
     }
     return fresh;

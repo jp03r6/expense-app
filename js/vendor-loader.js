@@ -1,11 +1,10 @@
 /**
  * ExpenseSnap - Load big helper libraries only when they are needed.
  *
- * pdf-lib (making PDF reports), SheetJS (Excel export), qrcode and jsQR
- * (the old device-to-device Sync) used to load in <head> before the page
- * could appear, even on the sign-in page. Now each one is downloaded the
+ * pdf-lib (making PDF reports) and SheetJS (Excel export) used to load in
+ * <head> before the page could appear, even on the sign-in page. Now each one is downloaded the
  * first time a feature asks for it:
- *   window.loadPdfLib()  window.loadXlsx()  window.loadQrCode()  window.loadJsQr()
+ *   window.loadPdfLib()  window.loadXlsx()
  * Each returns a Promise that resolves when the library is ready.
  */
 (function () {
@@ -31,8 +30,6 @@
 
   window.loadPdfLib = () => loadScript('vendor/pdf-lib.min.js', () => !!window.PDFLib);
   window.loadXlsx = () => loadScript('vendor/xlsx.full.min.js', () => !!window.XLSX);
-  window.loadQrCode = () => loadScript('vendor/qrcode.min.js', () => !!window.QRCode);
-  window.loadJsQr = () => loadScript('vendor/jsqr.min.js', () => !!window.jsQR);
 
   // A few seconds after the page has loaded, ask the service worker to save the
   // on-demand libraries for offline use (see sw.js, CACHE_LAZY_VENDOR).

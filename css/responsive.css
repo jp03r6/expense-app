@@ -6,7 +6,7 @@
     grid-template-columns: 1fr;
   }
 
-  /* One-row header: brand, total, theme, sync (no report picker any more) */
+  /* One-row header: brand, total, theme, account status (no report picker any more) */
   .app-header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto auto;
@@ -61,7 +61,7 @@
     justify-content: center;
     padding: 10px;
   }
-  /* Status text is already on the Sync tab; keep just the dot in the header */
+  /* On phones the header shows just the account status dot */
   .app-header #syncText {
     position: absolute;
     width: 1px;
@@ -161,8 +161,7 @@
   .btn-sm,
   .btn-icon,
   .form-input,
-  .table-input,
-  .join-room-row .btn {
+  .table-input {
     min-height: 44px;
     min-width: 44px;
   }
@@ -177,10 +176,6 @@
 
   .form-row {
     grid-template-columns: 1fr;
-  }
-
-  .join-room-row {
-    flex-wrap: wrap;
   }
 
   /* Modal: fit within the screen, including iPhone notches */

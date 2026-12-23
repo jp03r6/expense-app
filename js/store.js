@@ -1,12 +1,12 @@
 /**
- * ExpenseSnap - Storage & State Management (IndexedDB + Cloud Sync)
+ * ExpenseSnap - Storage & State Management (IndexedDB, copied to the account's cloud)
  */
 
 // Starter report id used in account mode (see _ensureDefaultReport)
 const ACCOUNT_DEFAULT_REPORT_ID = 'rep_main';
 
 // Receipts and reports that arrive from outside this app's own forms (a
-// backup file or the device-to-device Sync relay) are checked before they
+// backup file) are checked before they
 // are saved: ids must be simple, text fields must be text of a sane length,
 // money must be a number, and file fields must be real photo/PDF data.
 // Anything that fails is dropped or blanked, never shown as page code.
@@ -553,31 +553,13 @@ class ExpenseStore {
     this.notify('receipt:deleted', { receiptId, reportId });
   }
 
-  async setReceiptOrder(reportId, orderedIds) {
-    const report = await this.getReport(reportId);
-    if (!report) return;
-
-    report.receiptOrder = orderedIds;
-    report.updatedAt = Date.now();
-
-    await new Promise((resolve, reject) => {
-      const tx = this.db.transaction('reports', 'readwrite');
-      const store = tx.objectStore('reports');
-      const req = store.put(report);
-      req.onsuccess = () => resolve();
-      req.onerror = () => reject(req.error);
-    });
-
-    this.notify('receipts:reordered', { reportId, orderedIds });
-  }
-
   // --- Account cloud copy (js/cloud-account.js) ---
   // Writes changes that came FROM the cloud straight into this device's copy.
   // Sends 'cloud:applied' (not the usual add/update events), so these
   // changes are never sent back up to the cloud.
   async applyCloudChanges({ putReports = [], putReceipts = [], delReports = [], delReceipts = [] }) {
     if (!putReports.length && !putReceipts.length && !delReports.length && !delReceipts.length) return;
-    // Same checks as Sync and backups, so odd cloud data can never become page code
+    // Same checks as backups, so odd cloud data can never become page code
     putReports = putReports.map(cleanIncomingReport).filter(Boolean);
     putReceipts = putReceipts.map(cleanIncomingReceipt).filter(Boolean);
     await new Promise((resolve, reject) => {
@@ -607,80 +589,6 @@ class ExpenseStore {
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
     });
-  }
-
-  // --- Real-Time Sync Ingestion ---
-  async upsertReceiptFromSync(incoming) {
-    const receipt = cleanIncomingReceipt(incoming);
-    if (!receipt) return;
-    const reportId = receipt.reportId || this.activeReportId;
-    const report = await this.getReport(reportId);
-
-    const tx = this.db.transaction(['receipts', 'reports'], 'readwrite');
-    tx.objectStore('receipts').put(receipt);
-
-    if (report) {
-      if (!report.receiptOrder) report.receiptOrder = [];
-      if (!report.receiptOrder.includes(receipt.id)) {
-        report.receiptOrder.push(receipt.id);
-        report.updatedAt = Date.now();
-        tx.objectStore('reports').put(report);
-      }
-    }
-
-    await new Promise((resolve, reject) => {
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
-
-    this.notify('receipt:sync_upsert', receipt);
-  }
-
-  async deleteReceiptFromSync(receiptId) {
-    const receipt = await this.getReceipt(receiptId);
-    if (!receipt) return;
-    const reportId = receipt.reportId;
-    const report = await this.getReport(reportId);
-
-    const tx = this.db.transaction(['receipts', 'reports'], 'readwrite');
-    tx.objectStore('receipts').delete(receiptId);
-
-    if (report && report.receiptOrder) {
-      report.receiptOrder = report.receiptOrder.filter(id => id !== receiptId);
-      report.updatedAt = Date.now();
-      tx.objectStore('reports').put(report);
-    }
-
-    await new Promise((resolve, reject) => {
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
-
-    this.notify('receipt:sync_deleted', { receiptId, reportId });
-  }
-
-  async applyFullSync(incomingReport, incomingReceipts) {
-    const report = cleanIncomingReport(incomingReport);
-    if (!report) return;
-    const receipts = Array.isArray(incomingReceipts) ? incomingReceipts.map(cleanIncomingReceipt).filter(Boolean) : [];
-    const tx = this.db.transaction(['reports', 'receipts'], 'readwrite');
-    const reportStore = tx.objectStore('reports');
-    const receiptStore = tx.objectStore('receipts');
-
-    reportStore.put(report);
-    if (receipts && Array.isArray(receipts)) {
-      for (const r of receipts) {
-        receiptStore.put(r);
-      }
-    }
-
-    await new Promise((resolve, reject) => {
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
-
-    await this.setActiveReport(report.id);
-    this.notify('sync:full_applied', { report, receipts });
   }
 
   // --- Backup & Restore ---

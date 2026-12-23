@@ -292,12 +292,10 @@
       switch (event) {
         case 'receipt:added':
         case 'receipt:updated':
-        case 'receipt:sync_upsert':
           this._mark('receipts', data.id, 'put');
           this._mark('reports', data.reportId, 'put');
           break;
         case 'receipt:deleted':
-        case 'receipt:sync_deleted':
           this._mark('receipts', data.receiptId, 'del');
           this._mark('reports', data.reportId, 'put');
           break;
@@ -305,15 +303,11 @@
         case 'report:updated':
           this._mark('reports', data.id, 'put');
           break;
-        case 'receipts:reordered':
-          this._mark('reports', data.reportId, 'put');
-          break;
         case 'report:deleted':
           this._mark('reports', data.reportId, 'del');
           (data.receiptIds || []).forEach(id => this._mark('receipts', id, 'del'));
           break;
         case 'backup:restored':
-        case 'sync:full_applied':
           (await window.store.getAllReports()).forEach(r => this._mark('reports', r.id, 'put'));
           (await window.store.getAllReceipts()).forEach(r => this._mark('receipts', r.id, 'put'));
           break;
