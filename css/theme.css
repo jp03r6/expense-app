@@ -1083,3 +1083,44 @@ html.is-phone .mt-empty .mt-actions { justify-content: flex-start; }
 .mt-empty span { font-size: var(--text-small); }
 /* Desktop empty panel: centered */
 .empty-state .empty-ic { margin-left: auto; margin-right: auto; }
+
+/* ---- Scan Green dark mode pass and leftover colors (Design Studio spec, step 13) ---- */
+/* Switches: on = primary, off = border-strong */
+.toggle-switch { background: var(--border-strong); }
+.toggle-switch:checked,
+.mt .toggle-switch:checked,
+.ph-sheet .toggle-switch:checked { background: var(--primary); }
+[data-theme="dark"] .toggle-switch:not(:checked) { background: var(--border-strong); }
+
+/* Settings rows: icon without a colored tile */
+.mt-li-ic { background: transparent; color: var(--text-muted); width: 24px; height: 24px; }
+/* Settings section headings: sentence case, not all caps (spec section 8) */
+.mt-section {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--text-h3);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Receipt thumbnails sit on surface-2 */
+.receipt-thumb-wrapper, .table-thumb { background: var(--surface-2); }
+.mt-thumb, .ph-detail-photo { background: var(--surface-2); }
+.receipt-type-badge.type-img { background: var(--surface-2); color: var(--text-muted); }
+.ph-action.danger,
+[data-theme="dark"] .ph-action.danger { color: var(--error); }
+
+/* Status badge */
+.sync-badge.syncing { background: var(--surface-2); color: var(--text); }
+.sync-indicator { background: var(--text-muted); }
+
+/* PDF preview area */
+.pdf-preview-panel,
+html:not(.is-phone) .pdf-preview-panel,
+html[data-theme="dark"]:not(.is-phone) .pdf-preview-panel { background: var(--surface-2); }
+.pdf-preview-toolbar,
+html:not(.is-phone) .pdf-preview-toolbar { color: var(--text); }
+.pdf-preview-updating { background: var(--scrim); color: #FFFFFF; }
+
+/* Dark mode: solid destructive stays readable */
+[data-theme="dark"] .btn-danger { background: var(--surface); color: var(--error); }
