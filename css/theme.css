@@ -1123,3 +1123,23 @@ html:not(.is-phone) .pdf-preview-toolbar { color: var(--text); }
 
 /* Dark mode: solid destructive stays readable */
 [data-theme="dark"] .btn-danger { background: var(--surface); color: var(--error); }
+
+/* ---- v34 review: invisible 44 px hit areas (spec section 9.5) ----
+   Chips stay 36 px tall and switches 28 px tall, but taps count within
+   44 px. Chip rows have an 8 px row gap, so hit areas of stacked rows
+   meet but do not overlap. The switch knob uses ::after, so its hit
+   area uses ::before. */
+.mt-chip {
+  position: relative;
+}
+.mt-chip::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+.mt-chips { row-gap: 8px; }
+.toggle-switch::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
