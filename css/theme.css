@@ -762,3 +762,123 @@ html[data-theme="dark"]:not(.is-phone) .tab-btn.active .badge-count,
   background: var(--surface-2);
   color: var(--text-muted);
 }
+
+/* ---- Scan Green buttons and inputs (Design Studio spec, step 8, sections 4.1 and 4.2) ---- */
+.btn {
+  min-height: 48px;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.btn-sm { min-height: 40px; }
+.btn-primary,
+.btn-success {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  box-shadow: none;
+}
+.btn-primary:hover,
+.btn-success:hover,
+.btn-primary:active,
+.btn-success:active {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+.btn-secondary {
+  background: var(--surface);
+  color: var(--primary);
+  border: 1px solid var(--border-strong);
+}
+.btn-secondary:hover,
+.btn-secondary:active { background: var(--surface-2); border-color: var(--border-strong); }
+/* Destructive: outlined error; solid only inside a delete confirmation */
+.btn-danger-soft,
+.btn-danger {
+  background: var(--surface);
+  color: var(--error);
+  border: 1px solid var(--error);
+  box-shadow: none;
+}
+.btn-danger-soft:hover,
+.btn-danger:hover { background: var(--error-bg); color: var(--error); }
+
+/* Disabled */
+.btn:disabled,
+.btn[aria-disabled="true"],
+.mt-btn:disabled,
+.mt-big-btn:disabled,
+#btnCompilePdf:disabled,
+.sign-in-submit:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+  border-color: var(--disabled-bg);
+  box-shadow: none;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* Focus ring */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Text inputs and selects */
+.form-input,
+.report-select,
+select.form-input {
+  min-height: 48px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  padding: 0 14px;
+  color: var(--text);
+}
+.form-input::placeholder { color: var(--text-muted); opacity: 1; }
+.form-input:focus,
+.table-input:focus,
+.report-select:focus {
+  border-color: var(--primary);
+  box-shadow: none;
+}
+.form-input:disabled,
+.report-select:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+}
+.field-label {
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+/* Category filter chips and date range chips: 8 px corners, secondary style */
+.mt-chip,
+.range-chip {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--primary);
+  font-weight: 600;
+}
+.mt-chip { min-height: 36px; }
+.mt-chip[aria-pressed="true"],
+.range-chip[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.mt-chip[aria-pressed="true"] .n,
+.range-chip[aria-pressed="true"] .range-chip-count { color: var(--on-primary); }
+
+/* File picker / dropzone */
+.dropzone, .upload-dropzone {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.dropzone:hover, .dropzone.drag-over {
+  background: var(--surface-2);
+  border-color: var(--primary);
+}
+.dropzone-title { font-size: var(--text-body); font-weight: 600; }
+.dropzone-hint { font-size: var(--text-small); color: var(--text-muted); }
