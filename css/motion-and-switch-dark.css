@@ -19,7 +19,7 @@
   }
 }
 
-[data-theme="dark"] .sync-switch:not(:checked) {
+[data-theme="dark"] .toggle-switch:not(:checked) {
   background: #655b54;
 }
 
