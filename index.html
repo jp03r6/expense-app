@@ -11,30 +11,30 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ExpenseSnap">
   <link rel="manifest" href="manifest.json">
-  <!-- Browser tab icon: black camera on a solid light background (#f4efea),
-       so one icon reads on light, dark and black tabs. -->
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-camera.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-camera.png">
+  <!-- Browser tab and home-screen icons: Julio's receipt-scan design, a cream
+       receipt with mint scan corners on dark green (#0f3d2e). -->
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-receipt-scan.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-receipt-scan.png">
   
-  <link rel="stylesheet" href="css/base.css?v=29">
-  <link rel="stylesheet" href="css/receipts.css?v=29">
-  <link rel="stylesheet" href="css/ledger.css?v=29">
-  <link rel="stylesheet" href="css/pdf-report.css?v=29">
-  <link rel="stylesheet" href="css/settings-sync.css?v=29">
-  <link rel="stylesheet" href="css/date-range.css?v=29">
-  <link rel="stylesheet" href="css/modals.css?v=29">
-  <link rel="stylesheet" href="css/responsive.css?v=29">
-  <link rel="stylesheet" href="css/dark-mode.css?v=29">
-  <link rel="stylesheet" href="css/sync-qr.css?v=29">
-  <link rel="stylesheet" href="css/phone-home.css?v=29">
-  <link rel="stylesheet" href="css/phone-tabs.css?v=29">
-  <link rel="stylesheet" href="css/theme.css?v=29">
-  <script src="js/boot.js?v=29"></script>
+  <link rel="stylesheet" href="css/base.css?v=30">
+  <link rel="stylesheet" href="css/receipts.css?v=30">
+  <link rel="stylesheet" href="css/ledger.css?v=30">
+  <link rel="stylesheet" href="css/pdf-report.css?v=30">
+  <link rel="stylesheet" href="css/settings-sync.css?v=30">
+  <link rel="stylesheet" href="css/date-range.css?v=30">
+  <link rel="stylesheet" href="css/modals.css?v=30">
+  <link rel="stylesheet" href="css/responsive.css?v=30">
+  <link rel="stylesheet" href="css/dark-mode.css?v=30">
+  <link rel="stylesheet" href="css/sync-qr.css?v=30">
+  <link rel="stylesheet" href="css/phone-home.css?v=30">
+  <link rel="stylesheet" href="css/phone-tabs.css?v=30">
+  <link rel="stylesheet" href="css/theme.css?v=30">
+  <script src="js/boot.js?v=30"></script>
 
-  <script type="module" src="js/pdfjs-loader.js?v=29"></script>
+  <script type="module" src="js/pdfjs-loader.js?v=30"></script>
   <!-- vendor/pdf-lib.min.js, xlsx.full.min.js, qrcode.min.js and jsqr.min.js are
        loaded only when first needed (see js/vendor-loader.js), so the sign-in page appears sooner -->
-  <script src="js/vendor-loader.js?v=29"></script>
+  <script src="js/vendor-loader.js?v=30"></script>
   <!-- vendor/mqttws31.min.js (sync) is loaded only when Sync is turned on -->
 </head>
 <body>
@@ -42,9 +42,8 @@
   <!-- Signed-out landing. The form keeps the same ids the account code uses. -->
   <section id="accountSignedOut" class="sign-in-page" aria-labelledby="signInTitle">
     <div class="sign-in-card" data-enter>
-      <img class="sign-in-logo logo-for-light" src="images/logo-full.webp" width="565" height="400" alt="" aria-hidden="true">
-      <img class="sign-in-logo logo-for-dark" src="images/logo-full-dark.webp" width="565" height="400" alt="" aria-hidden="true">
-      <h1 id="signInTitle" class="sign-in-title sr-only">ExpenseSnap</h1>
+      <img class="sign-in-logo" src="images/logo-receipt-scan.webp" width="320" height="320" alt="" aria-hidden="true">
+      <h1 id="signInTitle" class="sign-in-title">ExpenseSnap</h1>
       <p class="sign-in-lead">Save work receipts to your account and open them on your phone or laptop.</p>
       <form id="accountForm" class="account-form sign-in-form" novalidate>
         <div class="sign-in-field">
@@ -68,8 +67,7 @@
   <section id="phoneHome" class="phone-home" aria-label="ExpenseSnap home">
     <div class="ph-top">
       <div class="ph-brand">
-        <img class="brand-logo logo-for-light" src="images/logo-camera.webp" width="201" height="98" alt="" aria-hidden="true">
-        <img class="brand-logo logo-for-dark" src="images/logo-camera-dark.webp" width="201" height="98" alt="" aria-hidden="true">
+        <img class="brand-logo" src="images/logo-receipt-scan.webp" width="320" height="320" alt="" aria-hidden="true">
         <span>ExpenseSnap</span>
       </div>
     </div>
@@ -227,7 +225,7 @@
   <header class="app-header">
     <div class="header-left">
       <a href="#" class="brand">
-        <span class="brand-icon" aria-hidden="true"><img class="brand-logo logo-for-light" src="images/logo-camera.webp" width="201" height="98" alt=""><img class="brand-logo logo-for-dark" src="images/logo-camera-dark.webp" width="201" height="98" alt=""></span>
+        <span class="brand-icon" aria-hidden="true"><img class="brand-logo" src="images/logo-receipt-scan.webp" width="320" height="320" alt=""></span>
         <span>ExpenseSnap</span>
       </a>
     </div>
@@ -627,7 +625,7 @@
             <div class="mt-li mt-li-static">
               <span class="mt-li-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
               <span class="mt-li-main"><b>Version</b></span>
-              <span class="mt-li-value" id="mAppVersion">v29</span>
+              <span class="mt-li-value" id="mAppVersion">v30</span>
             </div>
             <div class="mt-li mt-li-static">
               <span class="mt-li-ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
@@ -871,18 +869,18 @@
   <div id="toastContainer" class="toast-container"></div>
 
   <!-- Application Logic Modules -->
-  <script src="js/store.js?v=29"></script>
-  <script src="js/receipt-manager.js?v=29"></script>
-  <script src="js/pdf-compiler.js?v=29"></script>
-  <script src="js/spreadsheet-helper.js?v=29"></script>
-  <script src="js/firebase-config.js?v=29"></script>
-  <script src="js/cloud-account.js?v=29"></script>
-  <script src="js/app.js?v=29"></script>
-  <script src="js/app-account.js?v=29"></script>
-  <script src="js/app-sync.js?v=29"></script>
-  <script src="js/app-phone.js?v=29"></script>
-  <script src="js/app-receipts.js?v=29"></script>
-  <script src="js/app-ledger.js?v=29"></script>
-  <script src="js/app-pdf-report.js?v=29"></script>
+  <script src="js/store.js?v=30"></script>
+  <script src="js/receipt-manager.js?v=30"></script>
+  <script src="js/pdf-compiler.js?v=30"></script>
+  <script src="js/spreadsheet-helper.js?v=30"></script>
+  <script src="js/firebase-config.js?v=30"></script>
+  <script src="js/cloud-account.js?v=30"></script>
+  <script src="js/app.js?v=30"></script>
+  <script src="js/app-account.js?v=30"></script>
+  <script src="js/app-sync.js?v=30"></script>
+  <script src="js/app-phone.js?v=30"></script>
+  <script src="js/app-receipts.js?v=30"></script>
+  <script src="js/app-ledger.js?v=30"></script>
+  <script src="js/app-pdf-report.js?v=30"></script>
 </body>
 </html>
