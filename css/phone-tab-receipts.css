@@ -6,15 +6,16 @@
   gap: 10px;
   min-height: 48px;
   padding: 0 14px;
-  border: 1px solid var(--ph-line);
+  border: 1px solid var(--border-strong);
   border-radius: var(--ph-r);
   background: var(--ph-surface);
   color: var(--ph-muted);
   cursor: text;
 }
 .mt-search:focus-within {
-  border-color: var(--ph-primary);
-  box-shadow: 0 0 0 3px var(--ph-primary-wash);
+  border-color: var(--primary);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 .mt-search input {
   flex: 1;
