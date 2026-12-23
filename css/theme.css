@@ -569,3 +569,55 @@ html:not(.is-phone) .brand-icon,
 }
 .brand-logo { display: block; width: auto; height: 100%; }
 .ph-brand .brand-logo { height: 35px; }
+
+/* ---- Scan Green type scale (Design Studio spec, section 2.6), Libre Franklin ---- */
+body {
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+}
+h1, h2, h3, h4 { font-weight: 700; }
+
+/* H1: screen titles */
+.page-title,
+html.is-phone .mt-top h1,
+html.is-phone .mt h1,
+.sign-in-title {
+  font-size: var(--text-h1);
+  line-height: var(--lh-h1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+/* H2: section titles and dialog titles */
+.card-title,
+.modal-header h3,
+.ph-sheet-title,
+.mt-section,
+.settings-section-title {
+  font-size: var(--text-h2);
+  line-height: var(--lh-h2);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+/* Display: big totals */
+.ph-month-total,
+html:not(.is-phone) .report-hero-total {
+  font-size: var(--text-display);
+  line-height: var(--lh-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+/* Labels: field labels, tags */
+.field-label {
+  font-size: var(--text-label);
+  line-height: var(--lh-label);
+  font-weight: 500;
+}
+/* Buttons */
+.btn { font-size: var(--text-body); font-weight: 600; }
+
+/* Tabular numbers everywhere money appears */
+.ph-money, .mt-led-total, .ph-month-total, .receipt-amount, .report-hero-total,
+#headerTotal, .ledger-table td, .ph-detail-amount, .mt-money, .mt-bars .amt {
+  font-variant-numeric: tabular-nums;
+}

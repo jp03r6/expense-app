@@ -4,11 +4,11 @@
    .phone-home so the rest of the app is not restyled yet.
    ========================================================================== */
 @font-face {
-  font-family: 'Figtree';
+  font-family: "Libre Franklin";
   font-style: normal;
-  font-weight: 300 900;
+  font-weight: 400 700;
   font-display: swap;
-  src: url('../vendor/fonts/figtree-latin.woff2') format('woff2');
+  src: url("../vendor/fonts/libre-franklin-latin.woff2") format("woff2");
 }
 
 .phone-home,

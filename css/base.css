@@ -46,7 +46,7 @@
   --cat-other-fg: #52635A;      --cat-other-bg: #EAF0EB;
 
   /* Type */
-  --font-sans: "Figtree", system-ui, "Segoe UI", Arial, sans-serif;
+  --font-sans: "Libre Franklin", system-ui, "Segoe UI", Arial, sans-serif;
   --text-display: 2.75rem;   /* 44px */  --lh-display: 1.1;
   --text-h1: 1.75rem;        /* 28px */  --lh-h1: 1.2;
   --text-h2: 1.375rem;       /* 22px */  --lh-h2: 1.25;
