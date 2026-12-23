@@ -989,3 +989,77 @@ html.is-phone .mt-row {
   color: var(--text-muted);
 }
 .ledger-table td { font-variant-numeric: tabular-nums; }
+
+/* ---- Scan Green dialogs, sheets and toasts (Design Studio spec, step 11, section 4.6) ---- */
+.modal-overlay {
+  background: var(--scrim);
+  backdrop-filter: none;
+}
+.modal-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+  max-width: 560px;
+}
+.modal-card.modal-card-800 { max-width: 800px; }
+.modal-header h3 {
+  font-size: var(--text-h2);
+  line-height: var(--lh-h2);
+  font-weight: 700;
+}
+
+/* Phone sheets */
+html.is-phone .ph-sheet,
+.ph-sheet {
+  background: var(--surface);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: var(--shadow-float);
+  padding: var(--space-6) var(--screen-edge) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.ph-sheet-grab {
+  width: 36px;
+  height: 4px;
+  background: var(--border-strong);
+}
+.ph-sheet-title { font-size: var(--text-h2); line-height: var(--lh-h2); font-weight: 700; }
+/* Sheet options: plain rows with a 24 px icon, not outlined boxes */
+.ph-sheet .ph-sheet-option {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  padding: 12px 4px;
+}
+.ph-sheet .ph-sheet-option + .ph-sheet-option { border-top: 1px solid var(--border); border-radius: 0; }
+.ph-sheet .ph-sheet-option:active { background: var(--surface-2); }
+.ph-sheet-option svg[fill="currentColor"] { color: var(--primary); }
+.ph-sheet-primary { border-radius: var(--radius-md); font-weight: 600; }
+.ph-field label { font-size: var(--text-label); font-weight: 500; color: var(--text); }
+.ph-field input { border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); }
+
+/* Toasts */
+.toast,
+.toast.success,
+.toast.info,
+.toast.error {
+  background: var(--text);
+  color: var(--surface);
+  border-left: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+  font-size: var(--text-small);
+  font-weight: 500;
+  padding: var(--space-4);
+}
+[data-theme="dark"] .toast,
+[data-theme="dark"] .toast.success,
+[data-theme="dark"] .toast.info,
+[data-theme="dark"] .toast.error {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.toast-ic { width: 20px; height: 20px; flex: none; }
+.toast.success .toast-ic { color: var(--success); }
+.toast.error .toast-ic { color: var(--error); }
+[data-theme="dark"] .toast.success .toast-ic { color: var(--success); }
+html.is-phone .toast-container { bottom: calc(72px + 16px + env(safe-area-inset-bottom, 0px)); }
