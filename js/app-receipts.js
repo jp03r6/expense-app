@@ -131,7 +131,7 @@ Object.assign(ExpenseApp.prototype, {
           </div>
           <div class="card-actions">
             <button class="btn btn-secondary btn-sm btn-edit" type="button">Edit</button>
-            <button class="btn btn-danger-soft btn-sm btn-delete" type="button">Delete</button>
+            <button class="btn btn-ghost-danger btn-sm btn-delete" type="button">Delete</button>
           </div>
         </div>
       `;

@@ -930,3 +930,62 @@ html.show-sign-in body, .sign-in-page { background: var(--bg); }
 @media (max-width: 420px) {
   .sign-in-card { border-radius: var(--radius-lg); }
 }
+
+/* ---- Scan Green lists and desktop receipt cards (Design Studio spec, step 10, sections 4.3 and 4.4) ---- */
+/* Phone lists: one bordered container, rows separated by 1 px lines */
+html.is-phone .mt-list {
+  margin: 0 var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+html.is-phone .mt-row {
+  padding: 13px var(--space-4);
+  min-height: 64px;
+}
+.mt-row + .mt-row { border-top: 1px solid var(--border); }
+.mt-row-t b { font-size: 0.9375rem; font-weight: 600; }
+.mt-row-t small { font-size: var(--text-label); }
+.mt-money {
+  font-size: var(--text-amount);
+  font-weight: 600;
+  color: var(--text);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.mt-thumb {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.mt-led-total {
+  font-size: var(--text-display);
+  line-height: var(--lh-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Desktop receipt cards */
+.receipt-thumb-wrapper { background: var(--surface-2); }
+.receipt-thumb { border-radius: var(--radius-sm); }
+.receipt-amount {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* Delete is a ghost button in error text, so it does not pull the eye */
+.btn-ghost-danger {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--error);
+  box-shadow: none;
+}
+.btn-ghost-danger:hover { background: var(--error-bg); color: var(--error); }
+
+/* Ledger table */
+.ledger-table th {
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.ledger-table td { font-variant-numeric: tabular-nums; }
