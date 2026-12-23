@@ -621,3 +621,23 @@ html:not(.is-phone) .report-hero-total {
 #headerTotal, .ledger-table td, .ph-detail-amount, .mt-money, .mt-bars .amt {
   font-variant-numeric: tabular-nums;
 }
+
+/* ---- Phosphor Regular icons (Design Studio spec, section 3) ----
+   Phosphor icons are filled shapes, so the old outline-stroke rules
+   (fill: none; stroke) would hide them. */
+svg[fill="currentColor"] {
+  fill: currentColor;
+  stroke: none;
+}
+.btn svg[fill="currentColor"], .btn-icon svg[fill="currentColor"], .btn-round svg[fill="currentColor"],
+.phone-home svg[fill="currentColor"], .mt svg[fill="currentColor"], .ph-sheet svg[fill="currentColor"] {
+  width: 20px;
+  height: 20px;
+}
+.ph-sheet-option svg[fill="currentColor"], .mt-li-ic svg[fill="currentColor"] {
+  width: 24px;
+  height: 24px;
+}
+.ph-sheet-option svg[fill="currentColor"] { color: var(--primary); }
+.phone-home .ph-snap svg[fill="currentColor"] { width: 52px; height: 52px; }
+.dropzone svg[fill="currentColor"], .upload-dropzone svg[fill="currentColor"] { width: 40px; height: 40px; color: var(--primary); }
