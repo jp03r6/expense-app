@@ -82,7 +82,7 @@ Sign-in on any other address will fail. A Firebase Hosting preview channel URL m
 │   ├── receipt-manager.js
 │   ├── pdf-compiler.js
 │   └── spreadsheet-helper.js
-├── icons/icon.svg
+├── icons/                       # Receipt-scan tab and home-screen icons
 └── vendor/                    # PDF, Excel, fonts, and QR libraries
 ```
 

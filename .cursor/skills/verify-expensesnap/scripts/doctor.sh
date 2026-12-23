@@ -21,6 +21,11 @@ want="$(grep -o "APP_VERSION = '[0-9]*'" "$REPO/sw.js" | grep -o '[0-9]*')"
 got="$(curl -fs "http://127.0.0.1:$SITE_PORT/sw.js" | grep -o "APP_VERSION = '[0-9]*'" | grep -o '[0-9]*')"
 [ -n "$want" ] && [ "$want" = "$got" ] && ok "served sw.js APP_VERSION $got matches checkout ($(git -C "$REPO" rev-parse --short HEAD))" || no "served version '$got' != checkout '$want'"
 
+# Settings label in the local checkout must equal "v" + APP_VERSION from the checkout's sw.js.
+pair="$(settings_version_pair "$(cat "$REPO/sw.js")" "$(cat "$REPO/index.html")")"
+label="${pair%%|*}"; expect="${pair##*|}"
+[ -n "$label" ] && [ "$expect" != v ] && [ "$label" = "$expect" ] && ok "local checkout: Settings #mAppVersion '$label' matches sw.js APP_VERSION ($expect)" || no "local checkout: Settings #mAppVersion '$label' != '$expect' (v + APP_VERSION in sw.js)"
+
 hdr="$(curl -fsI "http://127.0.0.1:$SITE_PORT/")"
 for h in content-security-policy x-content-type-options x-frame-options; do echo "$hdr" | grep -qi "^$h:" && ok "header $h present" || no "header $h missing"; done
 code="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$SITE_PORT/.cursor/skills/verify-expensesnap/SKILL.md")"

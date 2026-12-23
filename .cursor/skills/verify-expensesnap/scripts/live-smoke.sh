@@ -9,7 +9,12 @@ hdr="$(curl -fsI "$LIVE_URL/")"
 for h in content-security-policy x-content-type-options x-frame-options referrer-policy permissions-policy cross-origin-opener-policy strict-transport-security; do
   echo "$hdr" | grep -qi "^$h:" && ok "header $h" || no "header $h missing"
 done
+live_sw="$(curl -fs "$LIVE_URL/sw.js")"
 html="$(curl -fs "$LIVE_URL/")"
+# Settings label on the live page must equal "v" + APP_VERSION from the live sw.js.
+pair="$(settings_version_pair "$live_sw" "$html")"
+label="${pair%%|*}"; expect="${pair##*|}"
+[ -n "$label" ] && [ "$expect" != v ] && [ "$label" = "$expect" ] && ok "live: Settings #mAppVersion '$label' matches live sw.js APP_VERSION ($expect)" || no "live: Settings #mAppVersion '$label' != '$expect' (v + live APP_VERSION)"
 echo "$html" | grep -q 'id="accountForm"' && ok "page has the sign-in form" || no "sign-in form missing from index.html"
 for f in firebase.json firestore.rules README.md server.py start.bat .firebaserc; do
   c="$(curl -s -o /dev/null -w '%{http_code}' "$LIVE_URL/$f")"

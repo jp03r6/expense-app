@@ -9,8 +9,8 @@
 // - When a new version of this file installs, it takes over right away,
 //   deletes the old saved copies, and reloads any open ExpenseSnap tabs once
 //   so old code never runs against the new page.
-const APP_VERSION = '30';
-const CACHE_NAME = 'expensesnap-v31';
+const APP_VERSION = '31';
+const CACHE_NAME = 'expensesnap-v32';
 // Tab and home-screen icons now have a solid light background (Dec 22, 2026).
 // Changing this file makes installed apps save the new icons.
 // Tab icon lines are now dark, and the gaps in the dial and the small
@@ -24,6 +24,9 @@ const CACHE_NAME = 'expensesnap-v31';
 // logos. Icon files are named *-receipt-scan.png and the one in-app logo is
 // images/logo-receipt-scan.webp, so devices fetch them fresh. The saved-copy
 // name moves to expensesnap-v31. Settings shows v30 (Dec 23, 2026).
+// Removed the unused old receipt icon (icons/icon.svg) and the camera icons and
+// logos (Dec 23, 2026). The saved-copy name moves to expensesnap-v32. Settings
+// shows v31.
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
