@@ -70,7 +70,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.01em; }
 .btn-round {
   width: 44px; height: 44px; min-height: 44px;
   padding: 0;
-  border-radius: var(--pill);
+  border-radius: 999px;
   display: inline-flex; align-items: center; justify-content: center;
 }
 .btn-round {
@@ -1082,6 +1082,8 @@ html.is-phone .mt-empty .mt-actions { justify-content: flex-start; }
 .mt-empty span { font-size: var(--text-small); }
 /* Desktop empty panel: centered */
 .empty-state .empty-ic { margin-left: auto; margin-right: auto; }
+/* Beat the 20px .phone-home/.mt icon rule above so empty-state icons stay 40px */
+.phone-home svg.empty-ic, .mt svg.empty-ic { width: 40px; height: 40px; }
 
 /* ---- Scan Green dark mode pass and leftover colors (Design Studio spec, step 13) ---- */
 /* Switches: on = primary, off = border-strong */
