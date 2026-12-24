@@ -9,8 +9,8 @@
 // - When a new version of this file installs, it takes over right away,
 //   deletes the old saved copies, and reloads any open ExpenseSnap tabs once
 //   so old code never runs against the new page.
-const APP_VERSION = '34';
-const CACHE_NAME = 'expensesnap-v35';
+const APP_VERSION = '35';
+const CACHE_NAME = 'expensesnap-v36';
 // Tab and home-screen icons now have a solid light background (Dec 22, 2026).
 // Changing this file makes installed apps save the new icons.
 // Tab icon lines are now dark, and the gaps in the dial and the small
@@ -30,7 +30,7 @@ const CACHE_NAME = 'expensesnap-v35';
 // Retired the old device-to-device Sync (public relay, QR pairing). The
 // saved-copy name moves to expensesnap-v33. Settings shows v32 (Dec 23, 2026).
 // Scan Green redesign: Libre Franklin replaces Figtree. The saved-copy name
-// moves to expensesnap-v35. Settings shows v34 (Dec 23, 2026).
+// moves to expensesnap-v36. Settings shows v35 (Dec 24, 2026).
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
